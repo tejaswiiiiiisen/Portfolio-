@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, MotionValue } from "framer-motion";
 import { ArrowRight, Github, ExternalLink } from "lucide-react";
+import { asset } from "@/utils/assetPath";
 
 export interface ProjectItem {
   id: number;
@@ -451,7 +452,7 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
                 >
                   <div className="w-full h-full rounded-2xl overflow-hidden bg-black/60 relative">
                     <img
-                      src={projects[activeIdx - 2].image}
+                      src={asset(projects[activeIdx - 2].image)}
                       alt="Project preview"
                       className="w-full h-full object-cover opacity-50"
                     />
@@ -467,7 +468,7 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
                 >
                   <div className="w-full h-full rounded-2xl overflow-hidden bg-black/50 relative border border-amber-500/30">
                     <img
-                      src={projects[activeIdx - 1].image}
+                      src={asset(projects[activeIdx - 1].image)}
                       alt="Project preview"
                       className="w-full h-full object-cover opacity-70"
                     />
@@ -506,7 +507,7 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
                   <div className="relative rounded-xl border-2 border-[#ff9900]/85 shadow-[0_0_24px_rgba(255,153,0,0.65),inset_0_0_28px_rgba(255,153,0,0.5)] overflow-hidden aspect-[16/10] bg-black">
                     {/* Project Screen Image (Octocat or project screenshot) */}
                     <img
-                      src={currentProject.image}
+                      src={asset(currentProject.image)}
                       alt={currentProject.titleWhite}
                       className="w-full h-full object-cover object-center transform group-hover/card:scale-105 transition-transform duration-700"
                     />

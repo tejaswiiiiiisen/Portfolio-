@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Github, Play, ArrowRight, ArrowLeft, ExternalLink, ChevronDown, Bot, Sparkles, Layers } from "lucide-react";
+import { asset } from "@/utils/assetPath";
 
 interface FeaturedProject {
   id: string;
@@ -303,7 +304,7 @@ export default function FeaturedProjectsCarousel() {
                   >
                     {/* Screen Image / Digital Dashboard Preview */}
                     <img
-                      src={project.image}
+                      src={asset(project.image)}
                       alt={project.titleWhite}
                       className="w-full h-full object-cover object-center rounded-xl"
                     />
