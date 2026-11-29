@@ -21,8 +21,21 @@ interface FeaturedProject {
 
 const featuredProjectsList: FeaturedProject[] = [
   {
-    id: "taskflow-kanban",
+    id: "hrms-platform",
     number: "01",
+    titleWhite: "HRMS",
+    titleOrange: "PLATFORM",
+    subtitle: "Centralized human resource management & workforce operations platform",
+    image: "/projects/hrms-preview.jpg",
+    accentColor: "#ff7a18",
+    glowColor: "rgba(255, 122, 24, 0.5)",
+    tags: ["Stack // MERN", "HRMS // Enterprise", "Auth // RBAC"],
+    githubUrl: "https://github.com/tejaswisen",
+    liveUrl: "https://tejaswisen.dev",
+  },
+  {
+    id: "taskflow-kanban",
+    number: "02",
     titleWhite: "TASKFLOW",
     titleOrange: "KANBAN",
     subtitle: "Agile project orchestration tool with optimistic UI drag-and-drop",
@@ -35,7 +48,7 @@ const featuredProjectsList: FeaturedProject[] = [
   },
   {
     id: "ai-chate",
-    number: "02",
+    number: "03",
     titleWhite: "AI CHATBOT /",
     titleOrange: "AI CHATE",
     subtitle: "DevConnect autonomous agent collaborative workspace",

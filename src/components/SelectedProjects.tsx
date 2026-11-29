@@ -22,11 +22,27 @@ export interface ProjectItem {
 
 export const projects10Data: ProjectItem[] = [
   {
-    id: 1,
+    id: 0,
     number: "01",
+    titleWhite: "HRMS",
+    titleOrange: "PLATFORM",
+    cardTitle: "01. HRMS (HUMAN RESOURCE MANAGEMENT)",
+    subtitle: "Centralized platform designed to simplify HR management, attendance, leaves & payroll",
+    category: "Full-Stack",
+    description:
+      "HRMS is a centralized platform designed to simplify HR management by helping HR managers manage employees, attendance, leaves, payroll, and performance while allowing employees to access and manage their daily work activities efficiently.",
+    image: "/projects/hrms-preview.jpg",
+    tags: ["Stack // MERN", "HRMS // Enterprise", "Auth // JWT", "UI // Tailwind"],
+    mockupAccent: "#ff7a18",
+    githubUrl: "https://github.com/tejaswisen",
+    liveUrl: "https://tejaswisen.dev",
+  },
+  {
+    id: 1,
+    number: "02",
     titleWhite: "TASKFLOW",
     titleOrange: "KANBAN",
-    cardTitle: "01. TASKFLOW KANBAN",
+    cardTitle: "02. TASKFLOW KANBAN",
     subtitle: "Agile project orchestration tool with optimistic UI drag-and-drop",
     category: "Full-Stack",
     description:
