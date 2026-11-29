@@ -61,7 +61,7 @@ export const doorCategories: DoorCategory[] = [
         company: "CENTRALIZED HR MANAGEMENT PLATFORM // FULL-STACK",
         image: "/projects/hrms-preview.jpg",
         githubUrl: "https://github.com/tejaswisen",
-        liveUrl: "https://tejaswisen.dev",
+        liveUrl: "https://tejaswiiiiiisen.github.io/HRMS-project-/",
         bullets: [
           "HRMS is a centralized platform designed to simplify HR management by helping HR managers manage employees, attendance, leaves, payroll, and performance while allowing employees to access and manage their daily work activities efficiently.",
           "Streamlined end-to-end workforce operations featuring granular role-based access control (RBAC), biometric check-in sync, real-time leave approvals, and automated payroll pipelines.",
@@ -1591,7 +1591,7 @@ export default function DoorsPortal() {
                                       rel="noopener noreferrer"
                                       className="inline-flex items-center gap-1.5 px-5 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-sm font-mono font-bold text-white bg-black/85 border border-amber-500/40 shadow-[0_0_12px_rgba(245,158,11,0.15)] hover:border-amber-400 hover:text-amber-300 hover:shadow-[0_0_22px_rgba(245,158,11,0.35)] transition-all hover:scale-105 active:scale-95"
                                     >
-                                      <span>View</span>
+                                      <span>{activeCategory.id === "projects" ? "Visit Now" : "View"}</span>
                                       <span className="text-amber-400 text-sm">↗</span>
                                     </a>
                                   )}

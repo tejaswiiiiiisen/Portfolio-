@@ -35,7 +35,7 @@ export const projects10Data: ProjectItem[] = [
     tags: ["Stack // MERN", "HRMS // Enterprise", "Auth // JWT", "UI // Tailwind"],
     mockupAccent: "#ff7a18",
     githubUrl: "https://github.com/tejaswisen",
-    liveUrl: "https://tejaswisen.dev",
+    liveUrl: "https://tejaswiiiiiisen.github.io/HRMS-project-/",
   },
   {
     id: 1,

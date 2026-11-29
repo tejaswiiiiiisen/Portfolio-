@@ -31,7 +31,7 @@ const featuredProjectsList: FeaturedProject[] = [
     glowColor: "rgba(255, 122, 24, 0.5)",
     tags: ["Stack // MERN", "HRMS // Enterprise", "Auth // RBAC"],
     githubUrl: "https://github.com/tejaswisen",
-    liveUrl: "https://tejaswisen.dev",
+    liveUrl: "https://tejaswiiiiiisen.github.io/HRMS-project-/",
   },
   {
     id: "taskflow-kanban",
