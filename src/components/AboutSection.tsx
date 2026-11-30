@@ -1,7 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "framer-motion";
 import { asset } from "@/utils/assetPath";
 import {
   Sparkles,
@@ -10,6 +11,7 @@ import {
   ArrowUpRight,
   Mail,
   Briefcase,
+  Github,
   GraduationCap,
   Code,
   Calendar,
@@ -22,6 +24,16 @@ import {
 } from "lucide-react";
 
 export default function AboutSection() {
+  const roles = ["Video Editor", "Web Developer", "Backend Developer", "UI/UX Designer"];
+  const [activeRole, setActiveRole] = useState(0);
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveRole((current) => (current + 1) % roles.length);
+    }, 3000);
+    return () => window.clearInterval(timer);
+  }, [roles.length]);
+
   const techPills = [
     "Node.js",
     "Express.js",
@@ -239,7 +251,7 @@ export default function AboutSection() {
                 {/* RIGHT COLUMN: Bio Text & Details */}
                 <div className="lg:col-span-7 flex flex-col justify-center space-y-6 text-neutral-300">
                   {/* Header Tagline */}
-                  <div>
+                  <div className="relative">
                     <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-amber-400 font-semibold mb-2">
                       <GraduationCap className="w-4 h-4 text-amber-400" />
                       <span>BCA · DEZYNE ÉCOLE COLLEGE</span>
@@ -247,6 +259,34 @@ export default function AboutSection() {
                     <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-white tracking-tight">
                       Building Scalable Systems & Behind-The-Scenes Logic
                     </h3>
+                    <div className="mt-4 sm:mt-0 sm:absolute sm:-top-24 sm:right-0">
+                      <div className="relative rounded-xl bg-gradient-to-br from-amber-300 via-amber-500 to-amber-900 p-[1px] shadow-[0_10px_30px_rgba(245,158,11,0.2)]">
+                        <div className="relative flex min-w-[250px] items-center gap-3 overflow-hidden rounded-[11px] border border-white/10 bg-gradient-to-br from-[#17181c] via-[#0b0c0f] to-[#17120b] px-4 py-3">
+                          <div className="pointer-events-none absolute inset-x-3 top-0 h-px bg-gradient-to-r from-transparent via-amber-200/70 to-transparent" />
+                          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-amber-300/40 bg-amber-400/10 text-amber-300 shadow-[inset_0_0_12px_rgba(245,158,11,0.12)]">
+                            <Terminal className="h-5 w-5" />
+                          </span>
+                          <div className="min-w-0">
+                            <div className="mb-1 text-[9px] font-mono uppercase tracking-[0.22em] text-amber-300/75">Creative & Development</div>
+                            <div className="relative h-5 overflow-hidden text-sm font-bold text-white">
+                              <AnimatePresence mode="wait" initial={false}>
+                                <motion.span
+                                  key={roles[activeRole]}
+                                  initial={{ opacity: 0, y: 10 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  exit={{ opacity: 0, y: -10 }}
+                                  transition={{ duration: 0.22 }}
+                                  className="absolute inset-0 flex items-center whitespace-nowrap"
+                                >
+                                  {roles[activeRole]}
+                                </motion.span>
+                              </AnimatePresence>
+                            </div>
+                          </div>
+                          <span className="ml-auto h-2 w-2 shrink-0 rounded-full bg-amber-400 shadow-[0_0_10px_rgba(251,191,36,0.8)] animate-pulse" />
+                        </div>
+                      </div>
+                    </div>
                   </div>
 
                   {/* Paragraph 1 */}
@@ -261,7 +301,7 @@ export default function AboutSection() {
 
                   {/* Paragraph 3 */}
                   <p className="text-sm sm:text-base leading-relaxed text-neutral-300">
-                    I enjoy solving problems, understanding system architecture, writing clean and structured code, and continuously improving my technical skills. I&apos;m currently looking for an <strong className="text-white font-semibold underline decoration-amber-400 underline-offset-4">Internship or Junior Backend Developer opportunity</strong> where I can contribute to real-world projects, learn from experienced developers, and grow as a backend engineer.
+                    I enjoy solving problems, understanding system architecture, writing clean and structured code, and continuously improving my technical skills.
                   </p>
 
                   {/* Tech Pills */}
@@ -300,6 +340,15 @@ export default function AboutSection() {
                     >
                       <Briefcase className="w-4 h-4 text-amber-400" />
                       <span>LinkedIn Profile</span>
+                    </a>
+                    <a
+                      href="https://github.com/tejaswiiiiiisen"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 hover:border-white/30 text-white font-mono text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95"
+                    >
+                      <Github className="w-4 h-4 text-neutral-200" />
+                      <span>GitHub Profile</span>
                     </a>
                   </div>
 

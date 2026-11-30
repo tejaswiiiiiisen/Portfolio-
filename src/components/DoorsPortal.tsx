@@ -12,6 +12,7 @@ import {
   ChevronRight,
   Clock,
   Layers,
+  Github,
 } from "lucide-react";
 
 export interface TimelineMilestone {
@@ -27,6 +28,7 @@ export interface TimelineMilestone {
   githubUrl?: string;
   linkedinUrl?: string;
   liveUrl?: string;
+  youtubeUrl?: string;
   modules?: { title: string; desc: string }[];
 }
 
@@ -60,7 +62,7 @@ export const doorCategories: DoorCategory[] = [
         role: "HRMS (Human Resource Management System)",
         company: "CENTRALIZED HR MANAGEMENT PLATFORM // FULL-STACK",
         image: "/projects/hrms-preview.jpg",
-        githubUrl: "https://github.com/tejaswisen",
+        githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/HRMS-project-/",
         bullets: [
           "HRMS is a centralized platform designed to simplify HR management by helping HR managers manage employees, attendance, leaves, payroll, and performance while allowing employees to access and manage their daily work activities efficiently.",
@@ -77,8 +79,8 @@ export const doorCategories: DoorCategory[] = [
         role: "Whitelabeling (Website Customization Platform)",
         company: "WHITE-LABEL CMS & NO-CODE ENGINE // FULL-STACK",
         image: "/projects/whitelabeling-preview.jpg",
-        githubUrl: "https://github.com/tejaswisen",
-        liveUrl: "https://tejaswisen.dev",
+        githubUrl: "https://github.com/tejaswiiiiiisen",
+        liveUrl: "https://tejaswiiiiiisen.github.io/WhiteLabeling/",
         bullets: [
           "A smart platform that allows businesses to customize and manage websites under their own brand. It supports both code and no-code customization, enabling developers and non-technical users to modify website content, images, logos, colors, and forms without building everything from scratch.",
           "Engineered multi-tenant white-label architecture with dynamic theme token engines, custom domain DNS mapping, and instant client asset injection.",
@@ -94,8 +96,8 @@ export const doorCategories: DoorCategory[] = [
         role: "Hotel Management System",
         company: "CENTRALIZED MULTI-HOTEL PLATFORM // FULL-STACK",
         image: "/projects/hotel-management-preview.jpg",
-        githubUrl: "https://github.com/tejaswisen",
-        liveUrl: "https://tejaswisen.dev",
+        githubUrl: "https://github.com/tejaswiiiiiisen",
+        liveUrl: "https://tejaswiiiiiisen.github.io/Hotel-Management-System/#/login",
         bullets: [
           "A centralized hotel management platform that allows a single organization to manage multiple hotels from one dashboard. It enables administrators to monitor hotel operations, manage employees, track room availability, handle client details, orders, bookings, check-ins, and check-outs while maintaining complete control over all hotel activities.",
           "Centralized multi-property inventory management with real-time room availability grids, dynamic pricing engines, and instantaneous booking confirmations.",
@@ -111,8 +113,8 @@ export const doorCategories: DoorCategory[] = [
         role: "Smart Salon Management System",
         company: "SALON OPERATIONS & APPOINTMENT SCHEDULER // FULL-STACK",
         image: "/projects/smart-salon-preview.jpg",
-        githubUrl: "https://github.com/tejaswisen",
-        liveUrl: "https://tejaswisen.dev",
+        githubUrl: "https://github.com/tejaswiiiiiisen",
+        liveUrl: "https://tejaswiiiiiisen.github.io/Nexora-Hair-Studio/",
         bullets: [
           "Smart Salon Management System is a modern platform designed to simplify and manage daily salon operations. It helps salon owners manage appointments, customer records, staff details, services, billing, payments, and booking schedules from a single dashboard.",
           "The platform makes salon management easier, improves customer experience, tracks business performance, and keeps all salon activities organized and efficient.",
@@ -128,8 +130,8 @@ export const doorCategories: DoorCategory[] = [
         role: "BookStore (Online Book Shopping Platform)",
         company: "E-COMMERCE & DIGITAL BOOKSTORE // FULL-STACK",
         image: "/projects/bookstore-preview.jpg",
-        githubUrl: "https://github.com/tejaswisen",
-        liveUrl: "https://tejaswisen.dev",
+        githubUrl: "https://github.com/tejaswiiiiiisen",
+        liveUrl: "https://tejaswiiiiiisen.github.io/BookStore/",
         bullets: [
           "BookStore is an online book shopping platform where users can explore books, view details, search for their favourite titles, and purchase books through a simple and user-friendly interface.",
           "Designed with intuitive catalog search, genre categorization, rich book detail previews, and seamless shopping cart management.",
@@ -145,8 +147,9 @@ export const doorCategories: DoorCategory[] = [
         role: "Laptop Assistant (Smart Desktop AI Agent)",
         company: "INTELLIGENT DESKTOP AUTOMATION // AI & PYTHON",
         image: "/projects/laptop-assistant-preview.jpg",
-        githubUrl: "https://github.com/tejaswisen",
+        githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswisen.dev",
+        youtubeUrl: "https://youtu.be/mbvlXdWlE0U",
         bullets: [
           "Laptop Assistant is an all-in-one smart desktop assistant designed to handle everyday tasks such as WhatsApp messaging, voice and video calling, sending emails, opening applications, managing files, browsing the internet, setting reminders, and controlling laptop operations through simple voice or text commands.",
           "Features real-time speech recognition, voice synthesis, multi-app desktop process automation, and contextual conversational comprehension.",
@@ -154,37 +157,33 @@ export const doorCategories: DoorCategory[] = [
         ],
       },
       {
-        id: "proj-01",
+        id: "proj-malik-brothers",
         year: "2026",
         watermarkYear: "2026",
         dateRange: "OCT 2025 — PRESENT",
         stepNumber: "07",
-        role: "Real-Time User & Performance Analytics Dashboard",
-        company: "PERSONAL PROJECT // FULL-STACK DEVELOPMENT",
-        image: "/projects/analytics-dashboard.png",
-        githubUrl: "https://github.com/tejaswisen/analytics-dashboard",
-        liveUrl: "https://tejaswisen.dev",
+        role: "Malik Brother",
+        company: "FOOD DELIVERY & HOME SERVICES // MULTI-SERVICE PLATFORM",
+        image: "https://static.wixstatic.com/media/6d68e6_fa271568d5164594a0d6ccbc5bfbded2~mv2.jpg/v1/fill/w_751%2Ch_500%2Cal_c%2Clg_1%2Cq_85/6d68e6_fa271568d5164594a0d6ccbc5bfbded2~mv2.jpg",
+        githubUrl: "https://github.com/tejaswiiiiiisen/Malik-brothers",
+        liveUrl: "https://tejaswiiiiiisen.github.io/Malik-brothers/",
         bullets: [
-          "Designing and building a comprehensive user analytics platform focused on tracking high-volume web metrics in real-time.",
-          "Integrating complex visual charts including load time vs. bounce rate histograms, start render vs. bounce rate curves, and traffic/session length monitoring systems.",
-          "Developing a robust backend with optimized querying to process multi-dimensional data, instantly visualizing bounce rates, page views (LUX), session lengths, and user traffic.",
+          "Malik Brother is a multi-service platform that allows customers to order food for home delivery and book various home services conveniently. It connects customers with service providers, making everyday needs like food delivery, home maintenance, and other household services accessible through a single platform.",
         ],
       },
       {
-        id: "proj-02",
+        id: "proj-netflix",
         year: "2026",
         watermarkYear: "2026",
-        dateRange: "AUG 2025 — OCT 2025",
+        dateRange: "2026 — PRESENT",
         stepNumber: "08",
-        role: "Taskflow Kanban Engine",
-        company: "ENTERPRISE PROJECT ORCHESTRATION",
-        image: "/projects/kanban-board-preview.jpg",
-        githubUrl: "https://github.com/tejaswisen/taskflow-kanban",
-        liveUrl: "https://tejaswisen.dev",
+        role: "Netflix Streaming Platform",
+        company: "MOVIES & SERIES // STREAMING EXPERIENCE",
+        image: "/projects/netflix-preview.svg",
+        githubUrl: "https://github.com/tejaswiiiiiisen",
+        liveUrl: "https://tejaswiiiiiisen.github.io/Netflixx-/",
         bullets: [
-          "Agile project orchestration platform featuring optimistic UI drag-and-drop task cards, granular role-based access, and real-time WebSocket telemetry.",
-          "Engineered with Next.js 14 App Router, Redux Toolkit, Node.js microservices, and custom Tailwind design systems.",
-          "Integrated sub-second activity audit streams, optimistic mutations, and automated sprint velocity calculators.",
+          "Netflix-inspired streaming platform to explore movies and web series, browse categories, and view title details in a smooth, responsive experience.",
         ],
       },
       {
@@ -193,15 +192,30 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2025",
         dateRange: "MAY 2025 — JUL 2025",
         stepNumber: "09",
-        role: "AI Chatbot / DevConnect Autonomous Agent",
-        company: "COLLABORATIVE AI WORKSPACE // GEMINI API",
-        image: "/projects/aichat-preview.jpg",
-        githubUrl: "https://github.com/tejaswisen/devconnect-ai",
+        role: "AI Chatbot",
+        company: "INTELLIGENT CONVERSATIONAL ASSISTANT",
+        image: "https://mir-s3-cdn-cf.behance.net/project_modules/fs/298982144900743.6294f733cde9c.jpg",
+        githubUrl: "https://github.com/tejaswiiiiiisen/devconnect-ai",
+        liveUrl: "https://tejaswiiiiiisen.github.io/Ai-chatbot/",
+        bullets: [
+          "An intelligent AI-powered chatbot that can do much more than just answer questions. It can understand user queries, engage in natural conversations, provide helpful suggestions, solve problems, generate content, and assist users with different tasks through smart and interactive communication.",
+        ],
+      },
+      {
+        id: "proj-02",
+        year: "2026",
+        watermarkYear: "2026",
+        dateRange: "AUG 2025 — OCT 2025",
+        stepNumber: "10",
+        role: "Taskflow Kanban Engine",
+        company: "ENTERPRISE PROJECT ORCHESTRATION",
+        image: "/projects/kanban-board-preview.jpg",
+        githubUrl: "https://github.com/tejaswiiiiiisen/taskflow-kanban",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
-          "Multi-agent autonomous collaborative workspace powered by Google Gemini 1.5 Pro and Next.js Server Actions.",
-          "Streaming markdown code syntax highlighting, automated test generation, and multi-turn conversational memory.",
-          "Sub-100ms streaming token latency with WebSocket channels and vector semantic similarity caching.",
+          "Agile project orchestration platform featuring optimistic UI drag-and-drop task cards, granular role-based access, and real-time WebSocket telemetry.",
+          "Engineered with Next.js 14 App Router, Redux Toolkit, Node.js microservices, and custom Tailwind design systems.",
+          "Integrated sub-second activity audit streams, optimistic mutations, and automated sprint velocity calculators.",
         ],
       },
       {
@@ -209,11 +223,11 @@ export const doorCategories: DoorCategory[] = [
         year: "2025",
         watermarkYear: "2025",
         dateRange: "FEB 2025 — APR 2025",
-        stepNumber: "10",
+        stepNumber: "11",
         role: "Nexus API Gateway & Token Bucket Router",
         company: "HIGH-THROUGHPUT MICROSERVICE ROUTING",
         image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswisen/nexus-api-gateway",
+        githubUrl: "https://github.com/tejaswiiiiiisen/nexus-api-gateway",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
           "Enterprise routing layer handling 250k+ req/sec with Redis sliding-window token bucket throttling and distributed JWT validation.",
@@ -226,11 +240,11 @@ export const doorCategories: DoorCategory[] = [
         year: "2025",
         watermarkYear: "2025",
         dateRange: "NOV 2024 — JAN 2025",
-        stepNumber: "11",
+        stepNumber: "12",
         role: "Kinetic 3D Portfolio & Spatial Experience",
         company: "GPU-ACCELERATED CREATIVE WEB // THREE.JS",
         image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswisen/kinetic-3d-portfolio",
+        githubUrl: "https://github.com/tejaswiiiiiisen/kinetic-3d-portfolio",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
           "Cinematic scrollytelling web experience featuring physics-driven 3D coordinate meshes and custom fragment shaders.",
@@ -243,11 +257,11 @@ export const doorCategories: DoorCategory[] = [
         year: "2024",
         watermarkYear: "2024",
         dateRange: "AUG 2024 — OCT 2024",
-        stepNumber: "12",
+        stepNumber: "13",
         role: "PulsePay FinTech Transaction Analytics",
         company: "FINANCIAL DATA SUITE // REACT NATIVE",
         image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswisen/pulsepay-fintech",
+        githubUrl: "https://github.com/tejaswiiiiiisen/pulsepay-fintech",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
           "Cross-platform personal finance analytics app handling multi-currency conversions and real-time expense graphing.",
@@ -260,11 +274,11 @@ export const doorCategories: DoorCategory[] = [
         year: "2024",
         watermarkYear: "2024",
         dateRange: "JUN 2024 — AUG 2024",
-        stepNumber: "13",
+        stepNumber: "14",
         role: "OmniStore Headless Global E-Commerce",
         company: "SUB-SECOND COMMERCE // NEXT.JS & STRIPE",
         image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswisen/omnistore-platform",
+        githubUrl: "https://github.com/tejaswiiiiiisen/omnistore-platform",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
           "Modern edge-rendered digital storefront with instant checkout state management and international currency conversions.",
@@ -277,11 +291,11 @@ export const doorCategories: DoorCategory[] = [
         year: "2024",
         watermarkYear: "2024",
         dateRange: "MAR 2024 — MAY 2024",
-        stepNumber: "14",
+        stepNumber: "15",
         role: "Chronos Algorithmic Trading Terminal",
         company: "HIGH-FREQUENCY VISUALIZATION // CANVAS",
         image: "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswisen/chronos-terminal",
+        githubUrl: "https://github.com/tejaswiiiiiisen/chronos-terminal",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
           "Next-generation financial analytics suite streaming 100,000+ real-time tick points per second with zero UI jank.",
@@ -294,11 +308,11 @@ export const doorCategories: DoorCategory[] = [
         year: "2024",
         watermarkYear: "2024",
         dateRange: "JAN 2024 — MAR 2024",
-        stepNumber: "15",
+        stepNumber: "16",
         role: "Aether Autonomous Drone Telemetry HUD",
         company: "REALTIME GEOSPATIAL COMMAND // MAPBOX",
         image: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswisen/aether-telemetry",
+        githubUrl: "https://github.com/tejaswiiiiiisen/aether-telemetry",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
           "Geospatial drone mission controller rendering 3D flight paths, obstacle avoidance boundaries, and live camera streams.",
@@ -311,11 +325,11 @@ export const doorCategories: DoorCategory[] = [
         year: "2023",
         watermarkYear: "2023",
         dateRange: "OCT 2023 — DEC 2023",
-        stepNumber: "16",
+        stepNumber: "17",
         role: "Neura Spatial WebGL Synthesizer",
         company: "GENERATIVE SOUND MESH // WEB AUDIO API",
         image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswisen/neura-synth",
+        githubUrl: "https://github.com/tejaswiiiiiisen/neura-synth",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
           "Real-time 3D generative audio visualizer combining Web Audio API frequency analysis with GLSL fragment shaders.",
@@ -328,11 +342,11 @@ export const doorCategories: DoorCategory[] = [
         year: "2023",
         watermarkYear: "2023",
         dateRange: "JUL 2023 — SEP 2023",
-        stepNumber: "17",
+        stepNumber: "18",
         role: "Kinetix Kinetic Design System",
         company: "TACTILE COMPONENT LIBRARY // TAILWIND",
         image: "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswisen/kinetix-ui",
+        githubUrl: "https://github.com/tejaswiiiiiisen/kinetix-ui",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
           "Modular open-source UI ecosystem featuring physics-based spring animations, cursor magnetics, and glass refraction.",
@@ -345,11 +359,11 @@ export const doorCategories: DoorCategory[] = [
         year: "2023",
         watermarkYear: "2023",
         dateRange: "APR 2023 — JUN 2023",
-        stepNumber: "18",
+        stepNumber: "19",
         role: "DevConnect Collaboration Workspace",
         company: "REAL-TIME PEER PROGRAMMING // WEBRTC",
         image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswisen/devconnect",
+        githubUrl: "https://github.com/tejaswiiiiiisen/devconnect",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
           "Interactive pair-programming platform with collaborative code editor, WebRTC video/audio, and live syntax highlighting.",
@@ -362,11 +376,11 @@ export const doorCategories: DoorCategory[] = [
         year: "2023",
         watermarkYear: "2023",
         dateRange: "JAN 2023 — MAR 2023",
-        stepNumber: "19",
+        stepNumber: "20",
         role: "Smart Library IoT Asset Inventory",
         company: "DISTRIBUTED CATALOG // JAVA & SPRING",
         image: "https://images.unsplash.com/photo-1507842229451-7f01be7fe7ab?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswisen/smart-library",
+        githubUrl: "https://github.com/tejaswiiiiiisen/smart-library",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
           "Multi-threaded asset tracking and physical inventory management handling 500,000+ cataloged university resources.",
@@ -379,11 +393,11 @@ export const doorCategories: DoorCategory[] = [
         year: "2022",
         watermarkYear: "2022",
         dateRange: "AUG 2022 — NOV 2022",
-        stepNumber: "20",
+        stepNumber: "21",
         role: "PixelArcade Retro Canvas Physics Engine",
         company: "ARCADE GAME ENGINE // HTML5 CANVAS",
         image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswisen/pixel-arcade",
+        githubUrl: "https://github.com/tejaswiiiiiisen/pixel-arcade",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
           "Developed retro arcade canvas physics engines including Brick Breaker with dynamic paddle momentum and collision detection.",
@@ -396,11 +410,11 @@ export const doorCategories: DoorCategory[] = [
         year: "2022",
         watermarkYear: "2022",
         dateRange: "FEB 2022 — JUL 2022",
-        stepNumber: "21",
+        stepNumber: "22",
         role: "Strata Generative 3D Audio Visualizer",
         company: "COMPUTATIONAL LANDSCAPES // WEBGL",
         image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswisen/strata-visualizer",
+        githubUrl: "https://github.com/tejaswiiiiiisen/strata-visualizer",
         liveUrl: "https://tejaswisen.dev",
         bullets: [
           "Developed the Strata spatial audiovisual identity, transforming frequency audio waves into generative 3D wireframe landscapes.",
@@ -443,7 +457,7 @@ export const doorCategories: DoorCategory[] = [
           "Credential ID: 2AnFWEwWqB5LT73Zp // Issued by Forage.",
         ],
         image: "/certificates/jpmorgan-swe.png",
-        linkedinUrl: "https://www.linkedin.com/in/tejaswi-sen/",
+        linkedinUrl: "https://www.linkedin.com/feed/foryou/",
         liveUrl: "/certificates/jpmorgan-swe.png",
       },
       {
@@ -460,7 +474,7 @@ export const doorCategories: DoorCategory[] = [
           "Credential ID: 3cM8MmrSongftMEXq // Issued by Forage.",
         ],
         image: "/certificates/walmart-advanced-swe.jpg",
-        linkedinUrl: "https://www.linkedin.com/in/tejaswi-sen/",
+        linkedinUrl: "https://www.linkedin.com/feed/foryou/",
         liveUrl: "/certificates/walmart-advanced-swe.jpg",
       },
       {
@@ -477,7 +491,7 @@ export const doorCategories: DoorCategory[] = [
           "Credential ID: 9XmNTWMF85sGxbobc // Issued by Forage.",
         ],
         image: "/certificates/commonwealth-bank-swe.png",
-        linkedinUrl: "https://www.linkedin.com/in/tejaswi-sen/",
+        linkedinUrl: "https://www.linkedin.com/feed/foryou/",
         liveUrl: "/certificates/commonwealth-bank-swe.png",
       },
       {
@@ -494,7 +508,7 @@ export const doorCategories: DoorCategory[] = [
           "Credential ID: BjwAXGAKpXQqzdu8 // Issued by Forage.",
         ],
         image: "/certificates/deloitte-data-analytics.png",
-        linkedinUrl: "https://www.linkedin.com/in/tejaswi-sen/",
+        linkedinUrl: "https://www.linkedin.com/feed/foryou/",
         liveUrl: "/certificates/deloitte-data-analytics.png",
       },
       {
@@ -511,7 +525,7 @@ export const doorCategories: DoorCategory[] = [
           "Credential Verified: Public Google Cloud Profile for Tejaswi Sen.",
         ],
         image: "/certificates/google-cloud-mlops.png",
-        linkedinUrl: "https://www.linkedin.com/in/tejaswi-sen/",
+        linkedinUrl: "https://www.linkedin.com/feed/foryou/",
         liveUrl: "/certificates/google-cloud-mlops.png",
       },
       {
@@ -528,7 +542,7 @@ export const doorCategories: DoorCategory[] = [
           "Credential Verified: AWS Training & Certification Directorate.",
         ],
         image: "/certificates/aws-prompt-engineering.jpg",
-        linkedinUrl: "https://www.linkedin.com/in/tejaswi-sen/",
+        linkedinUrl: "https://www.linkedin.com/feed/foryou/",
         liveUrl: "/certificates/aws-prompt-engineering.jpg",
       },
       {
@@ -545,7 +559,7 @@ export const doorCategories: DoorCategory[] = [
           "Credential ID: gwSbQz9taYDgdM42q // Issued by Forage.",
         ],
         image: "/certificates/datacom-cloud.jpg",
-        linkedinUrl: "https://www.linkedin.com/in/tejaswi-sen/",
+        linkedinUrl: "https://www.linkedin.com/feed/foryou/",
         liveUrl: "/certificates/datacom-cloud.jpg",
       },
       {
@@ -562,7 +576,7 @@ export const doorCategories: DoorCategory[] = [
           "Certificate No.: MAC/CET/2026/26 // Signed by HR Manager Divya Gahlot.",
         ],
         image: "/certificates/macenza-internship.jpg",
-        linkedinUrl: "https://www.linkedin.com/in/tejaswi-sen/",
+        linkedinUrl: "https://www.linkedin.com/feed/foryou/",
         liveUrl: "/certificates/macenza-internship.jpg",
       },
       {
@@ -579,7 +593,7 @@ export const doorCategories: DoorCategory[] = [
           "Awarded with appreciation by Lead Organizer Anand Upadhyay.",
         ],
         image: "/certificates/wordcamp-rajasthan.jpg",
-        linkedinUrl: "https://www.linkedin.com/in/tejaswi-sen/",
+        linkedinUrl: "https://www.linkedin.com/feed/foryou/",
         liveUrl: "/certificates/wordcamp-rajasthan.jpg",
       },
     ],
@@ -607,7 +621,7 @@ export const doorCategories: DoorCategory[] = [
           "I gained practical exposure to the software development lifecycle, project structuring, debugging, and understanding business requirements. This internship helped me strengthen my technical knowledge, improve my problem-solving abilities, and gain experience in building functional, scalable, and user-friendly web applications.",
         ],
         image: "/experience/macenza-internship-ceremony.jpg",
-        linkedinUrl: "https://www.linkedin.com/in/tejaswi-sen/",
+        linkedinUrl: "https://www.linkedin.com/feed/foryou/",
         liveUrl: "/certificates/macenza-internship.jpg",
       },
       {
@@ -654,92 +668,12 @@ export const doorCategories: DoorCategory[] = [
             desc: "Worked on user authentication and authorization functionality, including login and registration workflows, handling user credentials, managing sessions or authentication mechanisms, and implementing role-based access control to ensure users could access the appropriate application features.",
           },
         ],
-        linkedinUrl: "https://www.linkedin.com/in/tejaswi-sen/",
+        linkedinUrl: "https://www.linkedin.com/feed/foryou/",
         liveUrl: "/certificates/macenza-internship.jpg",
       },
     ],
   },
-  {
-    id: "skills",
-    name: "Skills",
-    doorColor: "#D97724", // Warm Orange
-    lightAccent: "#fb923c",
-    shadowColor: "rgba(217, 119, 36, 0.4)",
-    subtitle: "Core technical competencies, programming languages, cloud systems, and developer tooling.",
-    skills: ["TypeScript / Node.js / Python", "React / Next.js / Three.js", "Docker / AWS / Kubernetes", "PostgreSQL / MongoDB / Redis"],
-    milestones: [
-      {
-        id: "skill-2026",
-        year: "2026",
-        watermarkYear: "2026",
-        dateRange: "OCT 2025 — PRESENT",
-        stepNumber: "01",
-        role: "Cloud Architecture & DevOps Systems",
-        company: "INFRASTRUCTURE & ORCHESTRATION",
-        bullets: [
-          "Docker containerization, Kubernetes cluster orchestration, AWS (ECS, Lambda, S3, CloudFront), and GitHub Actions CI/CD.",
-          "Infrastructure as Code with Terraform, Redis sliding-window caching, and Apache Kafka event-driven streaming.",
-          "Automated canary deployments, zero-downtime rolling upgrades, and distributed telemetry observability.",
-        ],
-      },
-      {
-        id: "skill-2025",
-        year: "2025",
-        watermarkYear: "2025",
-        dateRange: "2024 — 2025",
-        stepNumber: "02",
-        role: "Full-Stack Web & Real-Time Engineering",
-        company: "RUNTIMES & FRAMEWORKS",
-        bullets: [
-          "Production TypeScript, Next.js 14 App Router, React Server Components (RSC), and Turbopack bundler pipelines.",
-          "Real-time communication protocols: WebSockets, WebRTC peer-to-peer data channels, and Server-Sent Events (SSE).",
-          "Enterprise state management: Redux Toolkit, Zustand, TanStack React Query, and Jotai.",
-        ],
-      },
-      {
-        id: "skill-2024",
-        year: "2024",
-        watermarkYear: "2024",
-        dateRange: "2023 — 2024",
-        stepNumber: "03",
-        role: "Database Architecture & Performance Engineering",
-        company: "DATA SYSTEMS & STORAGE",
-        bullets: [
-          "Relational schema modeling, foreign key constraints, connection pooling with Prisma & Drizzle ORM.",
-          "NoSQL aggregation pipelines, sharded replica clusters, and distributed transactions.",
-          "Query profiling with EXPLAIN ANALYZE, composite B-tree indexing, and cache eviction strategies.",
-        ],
-      },
-      {
-        id: "skill-2023",
-        year: "2023",
-        watermarkYear: "2023",
-        dateRange: "2022 — 2023",
-        stepNumber: "04",
-        role: "Creative Web & GPU Shaders",
-        company: "3D & MOTION GRAPHICS",
-        bullets: [
-          "Physics-driven 3D coordinate particle networks, raymarching shaders, and custom GLSL fragment lighting models.",
-          "120 FPS hardware acceleration, smooth scroll hijacking, and GSAP Flip / ScrollTrigger animations.",
-          "Web Audio API procedural sound synthesizers and responsive canvas rendering.",
-        ],
-      },
-      {
-        id: "skill-2022",
-        year: "2022",
-        watermarkYear: "2022",
-        dateRange: "2019 — 2023",
-        stepNumber: "05",
-        role: "Computer Science Foundations & Algorithms",
-        company: "CORE ALGORITHMIC LOGIC",
-        bullets: [
-          "Deep algorithmic foundations: Dynamic Programming, Graph Traversal, Computational Complexity (Big O).",
-          "Object-Oriented Design Patterns: Factory, Observer, Singleton, Adapter, and Clean Architecture.",
-          "Low-level memory management and concurrency primitives in C++ and Java.",
-        ],
-      },
-    ],
-  },
+
 ];
 
 export default function DoorsPortal() {
@@ -984,8 +918,8 @@ export default function DoorsPortal() {
           </p>
         </div>
 
-        {/* 4 Minimalist Rounded-Arch 3D Doors Side-by-Side */}
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 md:gap-10 max-w-6xl mx-auto px-4">
+        {/* 3 Minimalist Rounded-Arch 3D Doors Side-by-Side */}
+        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 max-w-5xl mx-auto px-4">
           {doorCategories.map((cat) => {
             const isHovered = hoveredDoor === cat.id;
             const isThisActiveDoor = activeDoorId === cat.id;
@@ -1107,6 +1041,79 @@ export default function DoorsPortal() {
               })}
             </div>
       </motion.div>
+
+      {/* Featured Isabella project shown below the doors on the landing view */}
+      <div className="relative z-10 w-full px-0 pb-20 -mt-10 sm:-mt-12">
+        <div className="w-full rounded-none border-y border-amber-400/35 bg-[#08080a] p-3 shadow-[0_0_42px_rgba(245,158,11,0.12),0_28px_80px_rgba(0,0,0,0.7)] sm:p-4 lg:p-5">
+          <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-7">
+          <div className="flex flex-col overflow-hidden rounded-[28px] border border-amber-400/35 bg-[#09090b] shadow-[0_0_35px_rgba(245,158,11,0.12),0_24px_70px_rgba(0,0,0,0.65)]">
+            <a
+              href="https://youtu.be/mbvlXdWlE0U?si=NRzx0dEeqyGPfEwW"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Watch Isabella AI desktop voice assistant video on YouTube"
+              className="group/video relative block aspect-video min-h-[240px] overflow-hidden bg-black ring-1 ring-inset ring-amber-300/20 lg:aspect-auto lg:flex-1"
+            >
+              <img
+                src="https://img.youtube.com/vi/mbvlXdWlE0U/hqdefault.jpg"
+                alt="Isabella AI desktop voice assistant video thumbnail"
+                className="absolute inset-0 h-full w-full object-cover grayscale transition-all duration-500 group-hover/video:scale-105 group-hover/video:grayscale-0"
+              />
+              <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover/video:bg-black/5">
+                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-amber-200/70 bg-amber-500 text-black shadow-[0_0_28px_rgba(245,158,11,0.55)] transition-transform group-hover/video:scale-110">
+                  <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-current" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                </span>
+              </div>
+              <span className="absolute bottom-4 left-4 rounded-full border border-amber-300/30 bg-black/75 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-amber-100 backdrop-blur-sm">
+                Watch project video
+              </span>
+            </a>
+            <div className="border-t border-white/10 px-5 py-4">
+              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">Isabella AI · Project video</span>
+            </div>
+          </div>
+          <div className="flex flex-col p-6 sm:p-8 lg:p-10">
+              <div className="mb-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-amber-400">
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-400 shadow-[0_0_10px_#fbbf24]" />
+                Featured desktop project
+              </div>
+              <h3 className="text-2xl font-bold leading-tight tracking-tight text-white sm:text-3xl lg:text-[2.5rem]">
+                Isabella AI <span className="text-amber-400">— Desktop Voice Assistant</span>
+              </h3>
+              <p className="mt-5 flex-1 text-sm leading-7 text-neutral-300 sm:text-[15px] sm:leading-8">
+                Built a standalone, Siri-inspired desktop voice assistant designed to run quietly in the Windows background outside the browser environment. Engineered with an interactive glowing orb UI, natural voice recognition, and speech synthesis, Isabella converts spoken commands into real-time OS-level actions—including launching applications, searching local files, sending WhatsApp messages and voice calls, automating Gmail workflows, playing YouTube media, checking weather updates, and executing system controls like shutdown. Integrated AI-driven intent parsing with system tray background execution and global shortcut activation for seamless, hands-free productivity.
+              </p>
+            <div className="mt-6 flex flex-wrap gap-2">
+              {["Python", "Voice Recognition", "AI Automation", "Windows Desktop"].map((tag) => (
+                <span key={tag} className="rounded-full border border-amber-400/20 bg-black/40 px-3 py-1.5 font-mono text-[10px] text-neutral-200">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <a
+                href="https://youtu.be/mbvlXdWlE0U?si=NRzx0dEeqyGPfEwW"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-amber-400 to-amber-500 px-6 py-3 text-xs font-bold uppercase tracking-wider text-black shadow-[0_8px_24px_rgba(245,158,11,0.28)] transition hover:brightness-110 hover:shadow-[0_8px_28px_rgba(245,158,11,0.45)]"
+              >
+                <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                YouTube
+              </a>
+              <a
+                href="https://github.com/tejaswiiiiiisen"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 bg-white/[0.03] px-6 py-3 text-xs font-bold uppercase tracking-wider text-white transition hover:border-amber-400/50 hover:bg-amber-400/[0.08]"
+              >
+                <Github className="h-4 w-4" />
+                GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+        </div>
+      </div>
 
       {/* =========================================================================
          SCREEN 2: 100% LOCKED LEFT PANEL + INDEPENDENT SCROLLING RIGHT PANEL
@@ -1623,7 +1630,7 @@ export default function DoorsPortal() {
                                   {activeCategory.id === "experience" ? (
                                     <>
                                       <a
-                                        href={milestone.linkedinUrl || "https://www.linkedin.com/in/tejaswi-sen/"}
+                                        href={milestone.linkedinUrl || "https://www.linkedin.com/feed/foryou/"}
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-xs sm:text-sm font-mono font-bold text-white bg-[#0A66C2] hover:bg-[#004182] border border-blue-400/60 shadow-[0_0_18px_rgba(10,102,194,0.5)] transition-all hover:scale-105 active:scale-95"
@@ -1644,20 +1651,31 @@ export default function DoorsPortal() {
                                       </a>
                                     </>
                                   ) : activeCategory.id === "projects" ? (
-                                    <a
-                                      href={milestone.githubUrl || "https://github.com/tejaswisen"}
-                                      target="_blank"
-                                      rel="noopener noreferrer"
-                                      className="inline-flex items-center gap-2 px-5 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-sm font-mono font-bold text-white bg-black/85 border border-amber-500/40 shadow-[0_0_12px_rgba(245,158,11,0.15)] hover:border-amber-400 hover:text-amber-300 hover:shadow-[0_0_22px_rgba(245,158,11,0.35)] transition-all hover:scale-105 active:scale-95"
-                                    >
-                                      <svg className="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="currentColor">
-                                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
-                                      </svg>
-                                      <span>GitHub</span>
-                                    </a>
+                                    <>
+                                      <a
+                                        href={milestone.githubUrl || "https://github.com/tejaswiiiiiisen"}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-2 px-5 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-sm font-mono font-bold text-white bg-black/85 border border-amber-500/40 shadow-[0_0_12px_rgba(245,158,11,0.15)] hover:border-amber-400 hover:text-amber-300 hover:shadow-[0_0_22px_rgba(245,158,11,0.35)] transition-all hover:scale-105 active:scale-95"
+                                      >
+                                        <Github className="w-4 h-4" />
+                                        <span>GitHub</span>
+                                      </a>
+                                      {milestone.youtubeUrl && (
+                                        <a
+                                          href={milestone.youtubeUrl}
+                                          target="_blank"
+                                          rel="noopener noreferrer"
+                                          className="inline-flex items-center gap-2 px-5 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-sm font-mono font-bold text-white bg-red-950/60 border border-red-400/40 shadow-[0_0_12px_rgba(239,68,68,0.18)] hover:border-red-400 hover:bg-red-900/60 transition-all hover:scale-105 active:scale-95"
+                                        >
+                                          <span>YouTube</span>
+                                          <span className="text-red-300">▶</span>
+                                        </a>
+                                      )}
+                                    </>
                                   ) : (
                                     <a
-                                      href={milestone.linkedinUrl || "https://www.linkedin.com/in/tejaswi-sen/"}
+                                      href={milestone.linkedinUrl || "https://www.linkedin.com/feed/foryou/"}
                                       target="_blank"
                                       rel="noopener noreferrer"
                                       className="inline-flex items-center gap-2 px-5 py-2 sm:px-6 sm:py-2.5 rounded-full text-xs sm:text-sm font-mono font-bold text-white bg-black/85 border border-amber-500/40 shadow-[0_0_12px_rgba(245,158,11,0.15)] hover:border-amber-400 hover:text-amber-300 hover:shadow-[0_0_22px_rgba(245,158,11,0.35)] transition-all hover:scale-105 active:scale-95"

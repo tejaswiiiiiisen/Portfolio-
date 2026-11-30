@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence, MotionValue } from "framer-motion";
-import { ArrowRight, Github, ExternalLink } from "lucide-react";
+import { ArrowRight, Github, ExternalLink, Youtube } from "lucide-react";
 import { asset } from "@/utils/assetPath";
 
 export interface ProjectItem {
@@ -19,6 +19,7 @@ export interface ProjectItem {
   mockupAccent: string;
   githubUrl: string;
   liveUrl: string;
+  youtubeUrl?: string;
 }
 
 export const projects10Data: ProjectItem[] = [
@@ -35,7 +36,7 @@ export const projects10Data: ProjectItem[] = [
     image: "/projects/hrms-preview.jpg",
     tags: ["Stack // MERN", "HRMS // Enterprise", "Auth // JWT", "UI // Tailwind"],
     mockupAccent: "#ff7a18",
-    githubUrl: "https://github.com/tejaswisen",
+    githubUrl: "https://github.com/tejaswiiiiiisen",
     liveUrl: "https://tejaswiiiiiisen.github.io/HRMS-project-/",
   },
   {
@@ -51,8 +52,8 @@ export const projects10Data: ProjectItem[] = [
     image: "/projects/whitelabeling-preview.jpg",
     tags: ["No-Code // CMS", "Multi-Tenant", "Core // Next.js", "UI // Tailwind"],
     mockupAccent: "#38bdf8",
-    githubUrl: "https://github.com/tejaswisen",
-    liveUrl: "https://tejaswisen.dev",
+    githubUrl: "https://github.com/tejaswiiiiiisen",
+    liveUrl: "https://tejaswiiiiiisen.github.io/WhiteLabeling/",
   },
   {
     id: 98,
@@ -67,8 +68,8 @@ export const projects10Data: ProjectItem[] = [
     image: "/projects/hotel-management-preview.jpg",
     tags: ["Full-Stack", "Multi-Hotel", "Bookings // POS", "UI // Tailwind"],
     mockupAccent: "#f59e0b",
-    githubUrl: "https://github.com/tejaswisen",
-    liveUrl: "https://tejaswisen.dev",
+    githubUrl: "https://github.com/tejaswiiiiiisen",
+    liveUrl: "https://tejaswiiiiiisen.github.io/Hotel-Management-System/#/login",
   },
   {
     id: 97,
@@ -83,8 +84,8 @@ export const projects10Data: ProjectItem[] = [
     image: "/projects/smart-salon-preview.jpg",
     tags: ["Full-Stack", "Salon Operations", "Billing & Bookings", "UI // Tailwind"],
     mockupAccent: "#ec4899",
-    githubUrl: "https://github.com/tejaswisen",
-    liveUrl: "https://tejaswisen.dev",
+    githubUrl: "https://github.com/tejaswiiiiiisen",
+    liveUrl: "https://tejaswiiiiiisen.github.io/Nexora-Hair-Studio/",
   },
   {
     id: 96,
@@ -99,8 +100,8 @@ export const projects10Data: ProjectItem[] = [
     image: "/projects/bookstore-preview.jpg",
     tags: ["E-Commerce", "Book Catalog", "Cart & Checkout", "UI // Tailwind"],
     mockupAccent: "#d97706",
-    githubUrl: "https://github.com/tejaswisen",
-    liveUrl: "https://tejaswisen.dev",
+    githubUrl: "https://github.com/tejaswiiiiiisen",
+    liveUrl: "https://tejaswiiiiiisen.github.io/BookStore/",
   },
   {
     id: 95,
@@ -115,24 +116,25 @@ export const projects10Data: ProjectItem[] = [
     image: "/projects/laptop-assistant-preview.jpg",
     tags: ["AI Agent", "Python // Automation", "Voice & Chat", "Desktop OS"],
     mockupAccent: "#f97316",
-    githubUrl: "https://github.com/tejaswisen",
+    githubUrl: "https://github.com/tejaswiiiiiisen",
     liveUrl: "https://tejaswisen.dev",
+    youtubeUrl: "https://youtu.be/mbvlXdWlE0U",
   },
   {
     id: 1,
     number: "07",
-    titleWhite: "TASKFLOW",
-    titleOrange: "KANBAN",
-    cardTitle: "07. TASKFLOW KANBAN",
-    subtitle: "Agile project orchestration tool with optimistic UI drag-and-drop",
+    titleWhite: "MALIK",
+    titleOrange: "BROTHER",
+    cardTitle: "07. MALIK BROTHER",
+    subtitle: "Food delivery and home services in one convenient platform",
     category: "Full-Stack",
     description:
-      "Agile project orchestration tool with optimistic UI drag-and-drop card reordering, granular role-based access control, sprint velocity trackers, and real-time activity audit streams.",
-    image: "/projects/octocat-screen.jpg",
-    tags: ["Stack // MERN", "Auth // JWT", "State // Redux", "UI // Tailwind"],
-    mockupAccent: "#ff8800",
-    githubUrl: "https://github.com",
-    liveUrl: "https://github.com",
+      "Malik Brother is a multi-service platform that allows customers to order food for home delivery and book various home services conveniently. It connects customers with service providers, making everyday needs like food delivery, home maintenance, and other household services accessible through a single platform.",
+    image: "/projects/malik-brothers-preview.jpg",
+    tags: ["Food Delivery", "Home Services", "Service Marketplace", "On-Demand Platform"],
+    mockupAccent: "#ef4444",
+    githubUrl: "https://github.com/tejaswiiiiiisen/Malik-brothers",
+    liveUrl: "https://tejaswiiiiiisen.github.io/Malik-brothers/",
   },
   {
     id: 2,
@@ -402,7 +404,7 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
   const [manualIdx, setManualIdx] = useState<number>(0);
   const [isManual, setIsManual] = useState<boolean>(false);
 
-  const projects = projects10Data;
+  const projects = projects10Data.slice(0, 7);
 
   // Track scroll progress to update active card index automatically
   useEffect(() => {
@@ -476,45 +478,8 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
           <div className="flex flex-col items-center">
             {/* 3D-Layered Futuristic Smart Monitor Setup */}
             <div className="relative w-[320px] sm:w-[370px] lg:w-[410px] min-h-[340px] flex items-center justify-center">
-              {/* Card 3 (Background Layered Monitor 2) */}
-              {activeIdx > 1 && (
-                <div
-                  onClick={() => handleSelectCard(activeIdx - 2)}
-                  className="absolute inset-x-2 top-0 h-[260px] rounded-3xl border border-white/10 bg-gradient-to-b from-[#2e3138] to-[#121316] p-2 shadow-2xl cursor-pointer transition-all duration-500 opacity-30 transform -translate-y-10 scale-[0.86] overflow-hidden"
-                >
-                  <div className="w-full h-full rounded-2xl overflow-hidden bg-black/60 relative">
-                    <img
-                      src={asset(projects[activeIdx - 2].image)}
-                      alt="Project preview"
-                      className="w-full h-full object-cover opacity-50"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Card 2 (Background Layered Monitor 1) */}
-              {activeIdx > 0 && (
-                <div
-                  onClick={() => handleSelectCard(activeIdx - 1)}
-                  className="absolute inset-x-1 top-0 h-[280px] rounded-3xl border border-white/15 bg-gradient-to-b from-[#3a3e47] to-[#17181c] p-2.5 shadow-2xl cursor-pointer transition-all duration-500 opacity-60 transform -translate-y-5 scale-[0.93] overflow-hidden"
-                >
-                  <div className="w-full h-full rounded-2xl overflow-hidden bg-black/50 relative border border-amber-500/30">
-                    <img
-                      src={asset(projects[activeIdx - 1].image)}
-                      alt="Project preview"
-                      className="w-full h-full object-cover opacity-70"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Card 1: THE FOREGROUND RETRO-STYLE METALLIC TV DISPLAY (as seen in image_6.png) */}
-              <motion.div
-                key={currentProject.id}
-                initial={{ opacity: 0.6, y: 35, scale: 0.96 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: -25, scale: 0.95 }}
-                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
+              {/* Fixed TV frame; only its screen image changes with scroll. */}
+              <div
                 className="relative w-full rounded-3xl bg-gradient-to-b from-[#565b66] via-[#33373f] to-[#1a1b1f] p-3 sm:p-3.5 border-2 border-[#6c7280] shadow-[0_28px_65px_rgba(0,0,0,0.95),0_0_35px_rgba(255,140,0,0.22)] transition-all z-10 group/card"
                 style={{
                   transform: "perspective(1200px) rotateY(7deg) rotateX(2deg)",
@@ -532,6 +497,11 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
 
                 {/* Top Metallic Bevel Highlight */}
                 <div className="absolute inset-x-6 top-1 h-[1px] bg-gradient-to-r from-transparent via-white/50 to-transparent pointer-events-none" />
+
+                {/* Blinking red TV status light */}
+                <div className="absolute top-4 right-5 z-20 flex h-2.5 w-2.5 items-center justify-center rounded-full bg-red-950 shadow-[0_0_10px_rgba(239,68,68,0.55)]">
+                  <span className="h-1.5 w-1.5 rounded-full bg-red-500 animate-pulse shadow-[0_0_8px_rgba(239,68,68,0.95)]" />
+                </div>
 
                 {/* Recessed Screen Cavity */}
                 <div className="relative rounded-2xl bg-[#0c0d10] p-2.5 sm:p-3 border border-black/90 shadow-[inset_0_4px_16px_rgba(0,0,0,0.95)]">
@@ -568,6 +538,19 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
                     <span>GitHub</span>
                   </a>
 
+                  {currentProject.youtubeUrl && (
+                    <a
+                      href={currentProject.youtubeUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Watch on YouTube"
+                      className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-lg bg-[#291313] border border-red-400/25 hover:border-red-400/60 text-xs font-mono font-medium text-red-200 transition-all group/btn"
+                    >
+                      <Youtube className="w-3.5 h-3.5 text-red-400" />
+                      <span>YouTube</span>
+                    </a>
+                  )}
+
                   {/* Glowing Amber 'Visit Now' Tactile Push-Button */}
                   <a
                     href={currentProject.liveUrl || "https://github.com"}
@@ -579,7 +562,7 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
                     <span>Visit Now</span>
                   </a>
                 </div>
-              </motion.div>
+              </div>
             </div>
           </div>
         </div>
@@ -600,11 +583,6 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
             >
               {/* Atmospheric Warm Ember Mist Aura in Background */}
               <div className="pointer-events-none absolute -inset-10 bg-[radial-gradient(ellipse_at_35%_45%,rgba(255,122,24,0.35)_0%,rgba(234,88,12,0.14)_45%,transparent_75%)] blur-3xl opacity-85" />
-
-              {/* Eyebrow Label */}
-              <div className="relative z-10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-widest text-neutral-400 mb-2">
-                <span className="text-[#ff9900]">03 //</span> PROJECT INFORMATION
-              </div>
 
               {/* Massive Bold Split-Color Headline with LIVE Embers Particles Canvas */}
               <div className="relative z-10">
@@ -653,6 +631,18 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
                   <span>GitHub</span>
                 </a>
 
+                {currentProject.youtubeUrl && (
+                  <a
+                    href={currentProject.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-4 py-2 rounded-full border border-red-400/30 bg-red-950/40 text-xs font-mono text-red-200 transition-all hover:border-red-400/60 hover:bg-red-900/50 active:scale-95"
+                  >
+                    <Youtube className="w-4 h-4 text-red-400" />
+                    <span>YouTube</span>
+                  </a>
+                )}
+
                 <a
                   href={currentProject.liveUrl || "https://github.com"}
                   target="_blank"
@@ -662,16 +652,6 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
                   <ExternalLink className="w-4 h-4 text-black" />
                   <span>Visit Now</span>
                 </a>
-              </div>
-
-              {/* Bottom Real-Time Cover Status Bar with Floating 4-Point Star */}
-              <div className="relative z-10 mt-6 pt-3 border-t border-white/10 flex items-center justify-between w-full text-[10px] font-mono text-neutral-400">
-                <span className="uppercase tracking-wider">
-                  Cover revealed in real-time on stack change
-                </span>
-                <span className="text-white text-base drop-shadow-[0_0_10px_rgba(255,255,255,0.8)] animate-pulse">
-                  ✦
-                </span>
               </div>
             </motion.div>
           </AnimatePresence>

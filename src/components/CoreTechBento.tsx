@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { Github, Linkedin, Mail, Cloud } from "lucide-react";
 
 interface TechItem {
   id: string;
@@ -21,6 +22,10 @@ const allTechItems: TechItem[] = [
   { id: "sql", name: "SQL", category: "Database", color: "#0284c7", icon: "sql" },
   { id: "mongodb", name: "MongoDB", category: "Database", color: "#10b981", icon: "mongodb" },
   { id: "java", name: "Java", category: "Language", color: "#f97316", icon: "java" },
+  { id: "git-github", name: "Git & GitHub", category: "Version Control", color: "#f4f4f5", icon: "github" },
+  { id: "postman", name: "Postman", category: "API Testing", color: "#ff6c37", icon: "postman" },
+  { id: "vercel", name: "Vercel", category: "Deployment", color: "#ffffff", icon: "vercel" },
+  { id: "render", name: "Render", category: "Cloud Hosting", color: "#8b5cf6", icon: "render" },
 ];
 
 // Chunk into groups of 4
@@ -106,6 +111,24 @@ export default function CoreTechBento() {
             <line x1="14" y1="1" x2="14" y2="4" />
           </svg>
         );
+      case "github":
+        return <Github className="w-5 h-5 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.55)]" />;
+      case "postman":
+        return (
+          <svg className="w-5 h-5 text-[#ff6c37] drop-shadow-[0_0_8px_rgba(255,108,55,0.7)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M8 15.5 15.8 7.7M11.3 8.2l4.5 4.5M7.8 16.2l3.4-.7" />
+            <circle cx="16" cy="7.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        );
+      case "vercel":
+        return (
+          <svg className="w-5 h-5 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.55)]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3 23 21H1L12 3Z" />
+          </svg>
+        );
+      case "render":
+        return <Cloud className="w-5 h-5 text-[#8b5cf6] drop-shadow-[0_0_8px_rgba(139,92,246,0.7)]" />;
       default:
         return null;
     }
@@ -176,11 +199,24 @@ export default function CoreTechBento() {
           <div className="pointer-events-none absolute top-2 right-2 text-orange-400/50 text-[10px] font-mono">
             +
           </div>
-          <div className="text-xl sm:text-2xl font-black text-[#ff7a18] drop-shadow-[0_0_12px_rgba(255,122,24,0.4)] whitespace-nowrap">
-            3+ Months
+          <div>
+            <div className="text-xl sm:text-2xl font-black text-[#ff7a18] drop-shadow-[0_0_12px_rgba(255,122,24,0.4)] whitespace-nowrap">
+              3+ Months
+            </div>
+            <div className="text-[11px] text-neutral-300 font-medium mt-0.5">
+              Experience
+            </div>
           </div>
-          <div className="text-[11px] text-neutral-300 font-medium mt-0.5">
-            Experience
+          <div className="mt-3 flex items-center gap-2">
+            <a href="https://www.linkedin.com/feed/foryou/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-blue-300 transition-colors hover:border-blue-400/40 hover:bg-blue-400/10 hover:text-blue-200">
+              <Linkedin className="h-3.5 w-3.5" />
+            </a>
+            <a href="https://github.com/tejaswiiiiiisen" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-neutral-200 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white">
+              <Github className="h-3.5 w-3.5" />
+            </a>
+            <a href="mailto:tejaswisen@gmail.com" aria-label="Email" title="Email" className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-orange-300 transition-colors hover:border-orange-400/40 hover:bg-orange-400/10 hover:text-orange-200">
+              <Mail className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       </div>

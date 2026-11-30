@@ -142,7 +142,7 @@ export default function Contact() {
 
           {/* LINKEDIN */}
           <a
-            href="https://www.linkedin.com/in/tejaswi-sen"
+            href="https://www.linkedin.com/feed/foryou/"
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-2xl border border-white/[0.08] bg-[#0c0e14] p-4 sm:p-5 transition-all hover:border-orange-500/40 hover:shadow-[0_0_22px_rgba(245,158,11,0.15)] flex flex-col justify-between group cursor-pointer"

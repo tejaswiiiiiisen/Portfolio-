@@ -7,7 +7,6 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
-  Code2,
 } from "lucide-react";
 import RightHeroBento from "./RightHeroBento";
 import CoreTechBento from "./CoreTechBento";
@@ -44,8 +43,6 @@ export default function Overlay({ scrollYProgress }: OverlayProps) {
   const y3 = useTransform(scrollYProgress, [0.46, 0.53, 0.84, 0.92], [40, 0, 0, -40]);
 
   // Section 4: 90% scroll - Outro Bridge cue to full archive
-  const opacity4 = useTransform(scrollYProgress, [0.90, 0.95, 1.0], [0, 1, 0.4]);
-  const y4 = useTransform(scrollYProgress, [0.90, 0.96, 1.0], [40, 0, -20]);
 
   const scrollTo = (id: string) => {
     const el = document.getElementById(id);
@@ -163,20 +160,6 @@ export default function Overlay({ scrollYProgress }: OverlayProps) {
         <SelectedProjects scrollYProgress={scrollYProgress} />
       </motion.div>
 
-      {/* SECTION 4: 90% Scroll - Outro Bridge Cue to Full Archive */}
-      <motion.div
-        style={{ opacity: opacity4, y: y4 }}
-        className="absolute inset-x-0 bottom-8 sm:bottom-12 flex flex-col items-center justify-center text-center px-4 pointer-events-auto z-20"
-      >
-        <Link
-          href="/work"
-          className="group inline-flex items-center gap-2 rounded-full border border-orange-400/30 bg-black/80 hover:bg-black px-4 py-2 text-xs font-mono text-orange-300 backdrop-blur-xl shadow-lg transition-all hover:scale-105"
-        >
-          <Code2 className="h-3.5 w-3.5 text-[#ff9900]" />
-          <span>EXPLORE ALL 10 PROJECTS IN EXPANDED VIEW</span>
-          <ArrowRight className="h-3.5 w-3.5 text-[#ff9900] group-hover:translate-x-1 transition-transform" />
-        </Link>
-      </motion.div>
     </div>
   );
 }

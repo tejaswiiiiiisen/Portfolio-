@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, Play, ArrowRight, ArrowLeft, ExternalLink, ChevronDown, Bot, Sparkles, Layers } from "lucide-react";
+import { Github, Play, ArrowRight, ArrowLeft, ExternalLink, ChevronDown, Bot, Sparkles, Layers, Youtube } from "lucide-react";
 import { asset } from "@/utils/assetPath";
 
 interface FeaturedProject {
@@ -17,6 +17,7 @@ interface FeaturedProject {
   tags: string[];
   githubUrl: string;
   liveUrl: string;
+  youtubeUrl?: string;
   isAi?: boolean;
 }
 
@@ -31,7 +32,7 @@ const featuredProjectsList: FeaturedProject[] = [
     accentColor: "#ff7a18",
     glowColor: "rgba(255, 122, 24, 0.5)",
     tags: ["Stack // MERN", "HRMS // Enterprise", "Auth // RBAC"],
-    githubUrl: "https://github.com/tejaswisen",
+    githubUrl: "https://github.com/tejaswiiiiiisen",
     liveUrl: "https://tejaswiiiiiisen.github.io/HRMS-project-/",
   },
   {
@@ -44,8 +45,8 @@ const featuredProjectsList: FeaturedProject[] = [
     accentColor: "#38bdf8",
     glowColor: "rgba(56, 189, 248, 0.5)",
     tags: ["Engine // No-Code", "CMS // Multi-Tenant", "Core // Next.js"],
-    githubUrl: "https://github.com/tejaswisen",
-    liveUrl: "https://tejaswisen.dev",
+    githubUrl: "https://github.com/tejaswiiiiiisen",
+    liveUrl: "https://tejaswiiiiiisen.github.io/WhiteLabeling/",
   },
   {
     id: "hotel-management",
@@ -57,8 +58,8 @@ const featuredProjectsList: FeaturedProject[] = [
     accentColor: "#f59e0b",
     glowColor: "rgba(245, 158, 11, 0.5)",
     tags: ["Operations // Multi-Hotel", "POS // Bookings", "Core // Full-Stack"],
-    githubUrl: "https://github.com/tejaswisen",
-    liveUrl: "https://tejaswisen.dev",
+    githubUrl: "https://github.com/tejaswiiiiiisen",
+    liveUrl: "https://tejaswiiiiiisen.github.io/Hotel-Management-System/#/login",
   },
   {
     id: "smart-salon",
@@ -70,8 +71,8 @@ const featuredProjectsList: FeaturedProject[] = [
     accentColor: "#ec4899",
     glowColor: "rgba(236, 72, 153, 0.5)",
     tags: ["Operations // Salon", "Booking // Scheduling", "Core // Full-Stack"],
-    githubUrl: "https://github.com/tejaswisen",
-    liveUrl: "https://tejaswisen.dev",
+    githubUrl: "https://github.com/tejaswiiiiiisen",
+    liveUrl: "https://tejaswiiiiiisen.github.io/Nexora-Hair-Studio/",
   },
   {
     id: "bookstore-platform",
@@ -83,8 +84,8 @@ const featuredProjectsList: FeaturedProject[] = [
     accentColor: "#d97706",
     glowColor: "rgba(217, 119, 6, 0.5)",
     tags: ["E-Commerce // Books", "Catalog // Search", "Core // Full-Stack"],
-    githubUrl: "https://github.com/tejaswisen",
-    liveUrl: "https://tejaswisen.dev",
+    githubUrl: "https://github.com/tejaswiiiiiisen",
+    liveUrl: "https://tejaswiiiiiisen.github.io/BookStore/",
   },
   {
     id: "laptop-assistant",
@@ -96,22 +97,23 @@ const featuredProjectsList: FeaturedProject[] = [
     accentColor: "#f97316",
     glowColor: "rgba(249, 115, 22, 0.5)",
     tags: ["AI // Desktop Agent", "Automation // Python", "Core // Voice & Text"],
-    githubUrl: "https://github.com/tejaswisen",
+    githubUrl: "https://github.com/tejaswiiiiiisen",
     liveUrl: "https://tejaswisen.dev",
+    youtubeUrl: "https://youtu.be/mbvlXdWlE0U",
     isAi: true,
   },
   {
-    id: "taskflow-kanban",
+    id: "malik-brothers",
     number: "07",
-    titleWhite: "TASKFLOW",
-    titleOrange: "KANBAN",
-    subtitle: "Agile project orchestration tool with optimistic UI drag-and-drop",
-    image: "/projects/kanban-board-preview.jpg",
+    titleWhite: "MALIK",
+    titleOrange: "BROTHER",
+    subtitle: "Food delivery and home services in one convenient platform",
+    image: "/projects/malik-brothers-preview.jpg",
     accentColor: "#ff8800",
     glowColor: "rgba(255, 136, 0, 0.5)",
-    tags: ["Stack // MERN", "State // Redux"],
-    githubUrl: "https://github.com",
-    liveUrl: "https://github.com",
+    tags: ["Food Delivery", "Home Services", "On-Demand Platform"],
+    githubUrl: "https://github.com/tejaswiiiiiisen/Malik-brothers",
+    liveUrl: "https://tejaswiiiiiisen.github.io/Malik-brothers/",
   },
   {
     id: "ai-chate",
@@ -390,6 +392,19 @@ export default function FeaturedProjectsCarousel() {
                         <Github className="w-3.5 h-3.5 text-neutral-300" />
                         <span>GitHub</span>
                       </a>
+
+                      {project.youtubeUrl && (
+                        <a
+                          href={project.youtubeUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label="Watch on YouTube"
+                          className="flex-1 flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl bg-red-950/50 hover:bg-red-900/60 border border-red-400/30 text-xs font-mono font-medium text-red-200 transition-all active:scale-95"
+                        >
+                          <Youtube className="w-3.5 h-3.5 text-red-400" />
+                          <span>YouTube</span>
+                        </a>
+                      )}
 
                       {/* Live Demo Glowing Button */}
                       <a
