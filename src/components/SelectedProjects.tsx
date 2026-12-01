@@ -1,9 +1,10 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { memo, useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, MotionValue } from "framer-motion";
 import { ArrowRight, Github, ExternalLink, Youtube } from "lucide-react";
 import { asset } from "@/utils/assetPath";
+import { subscribeToFrame } from "@/lib/animationFrame";
 
 export interface ProjectItem {
   id: number;
@@ -65,7 +66,7 @@ export const projects10Data: ProjectItem[] = [
     category: "Full-Stack",
     description:
       "A centralized hotel management platform that allows a single organization to manage multiple hotels from one dashboard. It enables administrators to monitor hotel operations, manage employees, track room availability, handle client details, orders, bookings, check-ins, and check-outs while maintaining complete control over all hotel activities.",
-    image: "/projects/hotel-management-preview.jpg",
+    image: "/projects/hotel-team.jpg",
     tags: ["Full-Stack", "Multi-Hotel", "Bookings // POS", "UI // Tailwind"],
     mockupAccent: "#f59e0b",
     githubUrl: "https://github.com/tejaswiiiiiisen",
@@ -284,9 +285,10 @@ export const projects10Data: ProjectItem[] = [
 
 // Alias for backwards compatibility
 export const projects15Data = projects10Data;
+const visibleProjects = projects10Data.slice(0, 7);
 
 // Atmospheric Warm Embers & Lens Flare Particles Canvas Effect (inspired by image_6.png)
-function SandSmokeCanvas() {
+const SandSmokeCanvas = memo(function SandSmokeCanvas() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -294,17 +296,25 @@ function SandSmokeCanvas() {
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
+    const context: CanvasRenderingContext2D = ctx;
 
-    let animationFrameId: number;
-    let width = (canvas.width = canvas.offsetWidth || 500);
-    let height = (canvas.height = canvas.offsetHeight || 300);
+    let width = 0;
+    let height = 0;
+    let visible = false;
+    let lastTime = 0;
+    let unsubscribeFrame: (() => void) | null = null;
 
     const onResize = () => {
-      if (!canvas) return;
-      width = canvas.width = canvas.offsetWidth || 500;
-      height = canvas.height = canvas.offsetHeight || 300;
+      const bounds = canvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = bounds.width;
+      height = bounds.height;
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+      context.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    window.addEventListener("resize", onResize);
+    const resizeObserver = new ResizeObserver(onResize);
+    resizeObserver.observe(canvas);
 
     interface EmberParticle {
       x: number;
@@ -324,10 +334,10 @@ function SandSmokeCanvas() {
     const count = 55;
 
     const emberColors = [
-      "rgba(255, 170, 50, ",
-      "rgba(255, 120, 20, ",
-      "rgba(255, 200, 100, ",
-      "rgba(240, 90, 15, ",
+      "rgba(255, 170, 50, 1)",
+      "rgba(255, 120, 20, 1)",
+      "rgba(255, 200, 100, 1)",
+      "rgba(240, 90, 15, 1)",
     ];
 
     for (let i = 0; i < count; i++) {
@@ -346,13 +356,27 @@ function SandSmokeCanvas() {
       });
     }
 
-    const render = () => {
-      ctx.clearRect(0, 0, width, height);
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (visible && !unsubscribeFrame) unsubscribeFrame = subscribeToFrame(render);
+      if (!visible && unsubscribeFrame) {
+        unsubscribeFrame();
+        unsubscribeFrame = null;
+      }
+    });
+    observer.observe(canvas);
 
-      particles.forEach((p) => {
-        p.life++;
-        p.x += p.vx + Math.sin(p.life * 0.03) * 0.4;
-        p.y += p.vy;
+    function render(timestamp: number) {
+      if (!visible || document.hidden) return;
+      const frameScale = lastTime ? Math.min(timestamp - lastTime, 32) / 16.667 : 1;
+      lastTime = timestamp;
+      context.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.life += frameScale;
+        p.x += (p.vx + Math.sin(p.life * 0.03) * 0.4) * frameScale;
+        p.y += p.vy * frameScale;
 
         const progress = p.life / p.maxLife;
         if (progress < 0.2) {
@@ -368,23 +392,25 @@ function SandSmokeCanvas() {
           p.alpha = 0;
         }
 
-        ctx.fillStyle = `${p.color}${p.alpha})`;
-        ctx.shadowColor = "#ff8800";
-        ctx.shadowBlur = p.glow;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-      });
+        context.globalAlpha = p.alpha;
+        context.fillStyle = p.color;
+        context.shadowColor = "#ff8800";
+        context.shadowBlur = p.glow;
+        context.beginPath();
+        context.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        context.fill();
+        context.shadowBlur = 0;
+      }
+      context.globalAlpha = 1;
 
-      animationFrameId = requestAnimationFrame(render);
-    };
+    }
 
-    render();
+    onResize();
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
-      window.removeEventListener("resize", onResize);
+      unsubscribeFrame?.();
+      observer.disconnect();
+      resizeObserver.disconnect();
     };
   }, []);
 
@@ -394,21 +420,21 @@ function SandSmokeCanvas() {
       className="absolute inset-0 w-full h-full pointer-events-none opacity-80"
     />
   );
-}
+});
 
 interface SelectedProjectsProps {
   scrollYProgress?: MotionValue<number>;
 }
 
-export default function SelectedProjects({ scrollYProgress }: SelectedProjectsProps) {
+function SelectedProjects({ scrollYProgress }: SelectedProjectsProps) {
   const [manualIdx, setManualIdx] = useState<number>(0);
-  const [isManual, setIsManual] = useState<boolean>(false);
-
-  const projects = projects10Data.slice(0, 7);
+  const activeIndexRef = useRef(0);
+  const isManualRef = useRef(false);
+  const projects = visibleProjects;
 
   // Track scroll progress to update active card index automatically
   useEffect(() => {
-    if (!scrollYProgress || isManual) return;
+    if (!scrollYProgress || isManualRef.current) return;
 
     const unsubscribe = scrollYProgress.on("change", (latest) => {
       // Range: 0.48 to 0.82
@@ -418,20 +444,24 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
           projects.length - 1,
           Math.max(0, Math.floor(progressInRange * projects.length))
         );
-        setManualIdx(nextIdx);
+        if (nextIdx !== activeIndexRef.current) {
+          activeIndexRef.current = nextIdx;
+          setManualIdx(nextIdx);
+        }
       }
     });
 
     return () => unsubscribe();
-  }, [scrollYProgress, isManual, projects.length]);
+  }, [scrollYProgress, projects.length]);
 
   const activeIdx = Math.min(manualIdx, projects.length - 1);
   const currentProject = projects[activeIdx] || projects[0];
 
-  const handleSelectCard = (index: number) => {
-    setIsManual(true);
+  const handleSelectCard = useCallback((index: number) => {
+    isManualRef.current = true;
+    activeIndexRef.current = index;
     setManualIdx(index);
-  };
+  }, []);
 
   return (
     <div className="relative w-full h-full flex flex-col justify-between p-4 sm:p-8 md:p-12 pointer-events-auto select-none">
@@ -575,9 +605,9 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
           <AnimatePresence mode="wait">
             <motion.div
               key={currentProject.id}
-              initial={{ opacity: 0, x: 25, filter: "blur(12px)", scale: 0.98 }}
-              animate={{ opacity: 1, x: 0, filter: "blur(0px)", scale: 1 }}
-              exit={{ opacity: 0, x: -20, filter: "blur(14px)", scale: 1.02 }}
+              initial={{ opacity: 0, x: 25, scale: 0.98 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: -20, scale: 1.02 }}
               transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
               className="relative flex flex-col"
             >
@@ -660,3 +690,5 @@ export default function SelectedProjects({ scrollYProgress }: SelectedProjectsPr
     </div>
   );
 }
+
+export default memo(SelectedProjects);

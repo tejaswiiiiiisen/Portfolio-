@@ -51,7 +51,7 @@ export const doorCategories: DoorCategory[] = [
     lightAccent: "#60a5fa",
     shadowColor: "rgba(37, 99, 235, 0.4)",
     subtitle: "Enterprise full-stack applications, scalable SaaS systems, and bespoke digital platforms.",
-    skills: ["15 Production Deployments", "Next.js, WebGL & Microservices", "Full-Stack, FinTech & Real-Time AI"],
+    skills: ["10 Production Deployments", "Next.js, WebGL & Microservices", "Full-Stack, FinTech & Real-Time AI"],
     milestones: [
       {
         id: "proj-hrms",
@@ -95,7 +95,7 @@ export const doorCategories: DoorCategory[] = [
         stepNumber: "03",
         role: "Hotel Management System",
         company: "CENTRALIZED MULTI-HOTEL PLATFORM // FULL-STACK",
-        image: "/projects/hotel-management-preview.jpg",
+        image: "/projects/hotel-team.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/Hotel-Management-System/#/login",
         bullets: [
@@ -164,7 +164,7 @@ export const doorCategories: DoorCategory[] = [
         stepNumber: "07",
         role: "Malik Brother",
         company: "FOOD DELIVERY & HOME SERVICES // MULTI-SERVICE PLATFORM",
-        image: "https://static.wixstatic.com/media/6d68e6_fa271568d5164594a0d6ccbc5bfbded2~mv2.jpg/v1/fill/w_751%2Ch_500%2Cal_c%2Clg_1%2Cq_85/6d68e6_fa271568d5164594a0d6ccbc5bfbded2~mv2.jpg",
+        image: "/projects/malik-brothers-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen/Malik-brothers",
         liveUrl: "https://tejaswiiiiiisen.github.io/Malik-brothers/",
         bullets: [
@@ -202,224 +202,16 @@ export const doorCategories: DoorCategory[] = [
         ],
       },
       {
-        id: "proj-02",
+        id: "proj-hostel-management",
         year: "2026",
         watermarkYear: "2026",
-        dateRange: "AUG 2025 — OCT 2025",
+        dateRange: "2026 — PRESENT",
         stepNumber: "10",
-        role: "Taskflow Kanban Engine",
-        company: "ENTERPRISE PROJECT ORCHESTRATION",
-        image: "/projects/kanban-board-preview.jpg",
-        githubUrl: "https://github.com/tejaswiiiiiisen/taskflow-kanban",
-        liveUrl: "https://tejaswisen.dev",
+        role: "Hostel Management System",
+        company: "CENTRALIZED HOSTEL OPERATIONS // MANAGEMENT PLATFORM",
+        image: "/projects/hostel.jpg",
         bullets: [
-          "Agile project orchestration platform featuring optimistic UI drag-and-drop task cards, granular role-based access, and real-time WebSocket telemetry.",
-          "Engineered with Next.js 14 App Router, Redux Toolkit, Node.js microservices, and custom Tailwind design systems.",
-          "Integrated sub-second activity audit streams, optimistic mutations, and automated sprint velocity calculators.",
-        ],
-      },
-      {
-        id: "proj-04",
-        year: "2025",
-        watermarkYear: "2025",
-        dateRange: "FEB 2025 — APR 2025",
-        stepNumber: "11",
-        role: "Nexus API Gateway & Token Bucket Router",
-        company: "HIGH-THROUGHPUT MICROSERVICE ROUTING",
-        image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswiiiiiisen/nexus-api-gateway",
-        liveUrl: "https://tejaswisen.dev",
-        bullets: [
-          "Enterprise routing layer handling 250k+ req/sec with Redis sliding-window token bucket throttling and distributed JWT validation.",
-          "Architected using Node.js, Express, TypeScript, and Redis cluster automatic failover mechanisms.",
-          "Integrated automated latency metrics, prometheus health checkpoints, and sub-50ms response guarantees.",
-        ],
-      },
-      {
-        id: "proj-05",
-        year: "2025",
-        watermarkYear: "2025",
-        dateRange: "NOV 2024 — JAN 2025",
-        stepNumber: "12",
-        role: "Kinetic 3D Portfolio & Spatial Experience",
-        company: "GPU-ACCELERATED CREATIVE WEB // THREE.JS",
-        image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswiiiiiisen/kinetic-3d-portfolio",
-        liveUrl: "https://tejaswisen.dev",
-        bullets: [
-          "Cinematic scrollytelling web experience featuring physics-driven 3D coordinate meshes and custom fragment shaders.",
-          "Sustained locked 120 FPS hardware acceleration using Three.js, WebGL, GSAP Flip, and Tailwind CSS.",
-          "Implemented OffscreenCanvas Web Workers to eliminate main-thread layout thrashing across high-DPI displays.",
-        ],
-      },
-      {
-        id: "proj-06",
-        year: "2024",
-        watermarkYear: "2024",
-        dateRange: "AUG 2024 — OCT 2024",
-        stepNumber: "13",
-        role: "PulsePay FinTech Transaction Analytics",
-        company: "FINANCIAL DATA SUITE // REACT NATIVE",
-        image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswiiiiiisen/pulsepay-fintech",
-        liveUrl: "https://tejaswisen.dev",
-        bullets: [
-          "Cross-platform personal finance analytics app handling multi-currency conversions and real-time expense graphing.",
-          "Integrated Chart.js and Skia canvas rendering to deliver interactive 60fps spending trend diagrams and velocity forecasts.",
-          "Built offline-first SQLite database synchronization with encrypted cloud backup triggers.",
-        ],
-      },
-      {
-        id: "proj-07",
-        year: "2024",
-        watermarkYear: "2024",
-        dateRange: "JUN 2024 — AUG 2024",
-        stepNumber: "14",
-        role: "OmniStore Headless Global E-Commerce",
-        company: "SUB-SECOND COMMERCE // NEXT.JS & STRIPE",
-        image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswiiiiiisen/omnistore-platform",
-        liveUrl: "https://tejaswisen.dev",
-        bullets: [
-          "Modern edge-rendered digital storefront with instant checkout state management and international currency conversions.",
-          "Built using Next.js App Router, Stripe API, Prisma ORM, and PostgreSQL multi-region database.",
-          "Optimized Core Web Vitals to 99+ Performance score with automated inventory sync pipelines.",
-        ],
-      },
-      {
-        id: "proj-08",
-        year: "2024",
-        watermarkYear: "2024",
-        dateRange: "MAR 2024 — MAY 2024",
-        stepNumber: "15",
-        role: "Chronos Algorithmic Trading Terminal",
-        company: "HIGH-FREQUENCY VISUALIZATION // CANVAS",
-        image: "https://images.unsplash.com/photo-1642543492481-44e81e3914a7?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswiiiiiisen/chronos-terminal",
-        liveUrl: "https://tejaswisen.dev",
-        bullets: [
-          "Next-generation financial analytics suite streaming 100,000+ real-time tick points per second with zero UI jank.",
-          "Architected a dual-buffer HTML5 2D Canvas engine decoupling WebSocket data ingestion from 120 FPS paint cycles.",
-          "Designed tactile keyboard hotkeys, custom widget docking panels, and sub-millisecond execution latency.",
-        ],
-      },
-      {
-        id: "proj-09",
-        year: "2024",
-        watermarkYear: "2024",
-        dateRange: "JAN 2024 — MAR 2024",
-        stepNumber: "16",
-        role: "Aether Autonomous Drone Telemetry HUD",
-        company: "REALTIME GEOSPATIAL COMMAND // MAPBOX",
-        image: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswiiiiiisen/aether-telemetry",
-        liveUrl: "https://tejaswisen.dev",
-        bullets: [
-          "Geospatial drone mission controller rendering 3D flight paths, obstacle avoidance boundaries, and live camera streams.",
-          "Integrated vector tile rendering with physics-based smooth tracking cameras and predictive collision warnings.",
-          "Delivered 99.99% telemetry uptime across 64 concurrent autonomous UAV hardware units.",
-        ],
-      },
-      {
-        id: "proj-10",
-        year: "2023",
-        watermarkYear: "2023",
-        dateRange: "OCT 2023 — DEC 2023",
-        stepNumber: "17",
-        role: "Neura Spatial WebGL Synthesizer",
-        company: "GENERATIVE SOUND MESH // WEB AUDIO API",
-        image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswiiiiiisen/neura-synth",
-        liveUrl: "https://tejaswisen.dev",
-        bullets: [
-          "Real-time 3D generative audio visualizer combining Web Audio API frequency analysis with GLSL fragment shaders.",
-          "Interactive topological meshes responding dynamically to audio input with under 2.8ms acoustic latency.",
-          "Awarded Awwwards Site of the Day with over 240,000 active community interactive sound sessions.",
-        ],
-      },
-      {
-        id: "proj-11",
-        year: "2023",
-        watermarkYear: "2023",
-        dateRange: "JUL 2023 — SEP 2023",
-        stepNumber: "18",
-        role: "Kinetix Kinetic Design System",
-        company: "TACTILE COMPONENT LIBRARY // TAILWIND",
-        image: "https://images.unsplash.com/photo-1607799279861-4dd421887fb3?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswiiiiiisen/kinetix-ui",
-        liveUrl: "https://tejaswisen.dev",
-        bullets: [
-          "Modular open-source UI ecosystem featuring physics-based spring animations, cursor magnetics, and glass refraction.",
-          "Includes 48+ production primitives, fluid layout morphing, dynamic blur filters, and accessible keyboard navigation.",
-          "Achieved 4,800+ GitHub stars with an ultra-compact bundle footprint under 8KB gzipped.",
-        ],
-      },
-      {
-        id: "proj-12",
-        year: "2023",
-        watermarkYear: "2023",
-        dateRange: "APR 2023 — JUN 2023",
-        stepNumber: "19",
-        role: "DevConnect Collaboration Workspace",
-        company: "REAL-TIME PEER PROGRAMMING // WEBRTC",
-        image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswiiiiiisen/devconnect",
-        liveUrl: "https://tejaswisen.dev",
-        bullets: [
-          "Interactive pair-programming platform with collaborative code editor, WebRTC video/audio, and live syntax highlighting.",
-          "Engineered using React, Node.js, Socket.io, MongoDB, and Monaco Code Editor integration.",
-          "Delivered sub-100ms peer-to-peer sync across distributed teams with automated code execution sandboxes.",
-        ],
-      },
-      {
-        id: "proj-13",
-        year: "2023",
-        watermarkYear: "2023",
-        dateRange: "JAN 2023 — MAR 2023",
-        stepNumber: "20",
-        role: "Smart Library IoT Asset Inventory",
-        company: "DISTRIBUTED CATALOG // JAVA & SPRING",
-        image: "https://images.unsplash.com/photo-1507842229451-7f01be7fe7ab?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswiiiiiisen/smart-library",
-        liveUrl: "https://tejaswisen.dev",
-        bullets: [
-          "Multi-threaded asset tracking and physical inventory management handling 500,000+ cataloged university resources.",
-          "Built using Java 17, Spring Boot, PostgreSQL, and barcode/RFID automated scanner integration.",
-          "Implemented concurrent reservation queuing with optimistic locking to prevent checkout collisions.",
-        ],
-      },
-      {
-        id: "proj-14",
-        year: "2022",
-        watermarkYear: "2022",
-        dateRange: "AUG 2022 — NOV 2022",
-        stepNumber: "21",
-        role: "PixelArcade Retro Canvas Physics Engine",
-        company: "ARCADE GAME ENGINE // HTML5 CANVAS",
-        image: "https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswiiiiiisen/pixel-arcade",
-        liveUrl: "https://tejaswisen.dev",
-        bullets: [
-          "Developed retro arcade canvas physics engines including Brick Breaker with dynamic paddle momentum and collision detection.",
-          "Created tabletop probability simulation engines with custom Web Audio synthetic haptics and multi-touch interactions.",
-          "Achieved top-10 ranking in mobile arcade category with 4.8-star rating across 15,000+ active installs.",
-        ],
-      },
-      {
-        id: "proj-15",
-        year: "2022",
-        watermarkYear: "2022",
-        dateRange: "FEB 2022 — JUL 2022",
-        stepNumber: "22",
-        role: "Strata Generative 3D Audio Visualizer",
-        company: "COMPUTATIONAL LANDSCAPES // WEBGL",
-        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
-        githubUrl: "https://github.com/tejaswiiiiiisen/strata-visualizer",
-        liveUrl: "https://tejaswisen.dev",
-        bullets: [
-          "Developed the Strata spatial audiovisual identity, transforming frequency audio waves into generative 3D wireframe landscapes.",
-          "Engineered tactile skeuomorphic textures, metallic finishes, and lighting environments for digital product launches.",
-          "Optimized WebGL buffer geometries for high performance across legacy mobile and low-powered hardware.",
+          "Hostel Management System is a smart platform designed to simplify hostel operations by managing student records, room allocation, fee payments, attendance, and daily activities. It helps hostel administrators track room availability, monitor student details, manage payments, and handle overall hostel operations through a single centralized dashboard.",
         ],
       },
     ],
@@ -686,6 +478,14 @@ export default function DoorsPortal() {
 
   // Track the active milestone inside the door
   const [activeMilestoneIndex, setActiveMilestoneIndex] = useState<number>(0);
+  const activeMilestoneIndexRef = useRef(0);
+  const updateActiveMilestoneIndex = useCallback((index: number) => {
+    if (activeMilestoneIndexRef.current === index) return;
+    activeMilestoneIndexRef.current = index;
+    setActiveMilestoneIndex(index);
+  }, []);
+  const [isProjectVideoRevealed, setIsProjectVideoRevealed] = useState(false);
+  const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const doorsContainerRef = useRef<HTMLDivElement | null>(null);
   const rightScrollContainerRef = useRef<HTMLDivElement | null>(null);
@@ -720,12 +520,14 @@ export default function DoorsPortal() {
     }
 
     setActiveDoorId(category.id);
-    setActiveMilestoneIndex(0);
+    updateActiveMilestoneIndex(0);
     setTransitionPhase("zooming-in");
 
-    setTimeout(() => {
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    transitionTimerRef.current = setTimeout(() => {
       setTransitionPhase("inside");
-    }, 600);
+      transitionTimerRef.current = null;
+    }, 650);
   };
 
   // Exit back out of the SAME door
@@ -741,14 +543,20 @@ export default function DoorsPortal() {
     // 2. Start zoom-out sequence
     setTransitionPhase("zooming-out");
 
-    setTimeout(() => {
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+    transitionTimerRef.current = setTimeout(() => {
       setTransitionPhase("idle");
       setActiveDoorId(null);
-      setActiveMilestoneIndex(0);
+      updateActiveMilestoneIndex(0);
       document.body.style.overflow = "";
       document.body.classList.remove("door-open");
-    }, 750);
+      transitionTimerRef.current = null;
+    }, 650);
   };
+
+  useEffect(() => () => {
+    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
+  }, []);
 
   // Lock body scroll and intercept all wheel/touch/keyboard scrolling when inside door
   useEffect(() => {
@@ -830,38 +638,37 @@ export default function DoorsPortal() {
     }
   }, [transitionPhase]);
 
-  // Sync scroll on the Right Panel only
-  const handleRightScroll = useCallback(() => {
-    const container = rightScrollContainerRef.current;
-    if (!container) return;
+  // Track the focused timeline card only when it crosses the observer band.
+  useEffect(() => {
+    const root = rightScrollContainerRef.current;
+    if (!root || transitionPhase !== "inside") return;
 
-    const containerRect = container.getBoundingClientRect();
-    // Focal point slightly above center for crisp, immediate downward responsiveness when scrolling
-    const focalY = containerRect.top + containerRect.height * 0.42;
-
-    let closestIdx = 0;
-    let minDistance = Infinity;
-
-    milestones.forEach((m, idx) => {
-      const el = cardRefs.current[m.id];
-      if (el) {
-        const rect = el.getBoundingClientRect();
-        const cardCenterY = rect.top + rect.height / 2;
-        const dist = Math.abs(cardCenterY - focalY);
-
-        if (dist < minDistance) {
-          minDistance = dist;
-          closestIdx = idx;
+    const observer = new IntersectionObserver((entries) => {
+      let mostVisible: IntersectionObserverEntry | null = null;
+      for (const entry of entries) {
+        if (entry.isIntersecting && (!mostVisible || entry.intersectionRatio > mostVisible.intersectionRatio)) {
+          mostVisible = entry;
         }
       }
+      if (!mostVisible) return;
+      const index = Number((mostVisible.target as HTMLElement).dataset.milestoneIndex);
+      if (Number.isInteger(index)) updateActiveMilestoneIndex(index);
+    }, {
+      root,
+      rootMargin: "-38% 0px -38% 0px",
+      threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
     });
 
-    setActiveMilestoneIndex(closestIdx);
-  }, [milestones]);
+    milestones.forEach((milestone) => {
+      const card = cardRefs.current[milestone.id];
+      if (card) observer.observe(card);
+    });
+    return () => observer.disconnect();
+  }, [milestones, transitionPhase, updateActiveMilestoneIndex]);
 
   // Scroll to a specific milestone
   const scrollToMilestone = (index: number) => {
-    setActiveMilestoneIndex(index);
+    updateActiveMilestoneIndex(index);
     const m = milestones[index];
     if (m && cardRefs.current[m.id]) {
       cardRefs.current[m.id]?.scrollIntoView({
@@ -890,20 +697,22 @@ export default function DoorsPortal() {
         ref={doorsContainerRef}
         animate={{
           opacity: transitionPhase === "inside" ? 0 : 1,
-          scale:
-            transitionPhase === "zooming-in"
-              ? 4.5
+          transform:
+            transitionPhase === "zooming-in" || transitionPhase === "inside"
+              ? "translate3d(0px, 0px, 0px) scale3d(4.5, 4.5, 1)"
               : transitionPhase === "zooming-out"
-              ? [4.5, 1]
-              : 1,
-          filter: transitionPhase === "zooming-in" ? "blur(8px)" : "blur(0px)",
+              ? ["translate3d(0px, 0px, 0px) scale3d(4.5, 4.5, 1)", "translate3d(0px, 0px, 0px) scale3d(1, 1, 1)"]
+              : "translate3d(0px, 0px, 0px) scale3d(1, 1, 1)",
         }}
         transition={{
-          duration: transitionPhase === "zooming-in" ? 0.6 : 0.7,
-          ease: [0.16, 1, 0.3, 1],
+          duration: 0.65,
+          ease: [0.22, 1, 0.36, 1],
+          opacity: { duration: 0.18 },
         }}
         style={{
           transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
+          backfaceVisibility: "hidden",
+          willChange: transitionPhase === "zooming-in" || transitionPhase === "zooming-out" ? "transform, opacity" : "auto",
           pointerEvents: transitionPhase === "idle" ? "auto" : "none",
         }}
         className="relative mx-auto max-w-7xl flex flex-col items-center justify-center min-h-screen py-24 px-4 sm:px-8"
@@ -1047,29 +856,29 @@ export default function DoorsPortal() {
         <div className="w-full rounded-none border-y border-amber-400/35 bg-[#08080a] p-3 shadow-[0_0_42px_rgba(245,158,11,0.12),0_28px_80px_rgba(0,0,0,0.7)] sm:p-4 lg:p-5">
           <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-7">
           <div className="flex flex-col overflow-hidden rounded-[28px] border border-amber-400/35 bg-[#09090b] shadow-[0_0_35px_rgba(245,158,11,0.12),0_24px_70px_rgba(0,0,0,0.65)]">
-            <a
-              href="https://youtu.be/mbvlXdWlE0U?si=NRzx0dEeqyGPfEwW"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Watch Isabella AI desktop voice assistant video on YouTube"
-              className="group/video relative block aspect-video min-h-[240px] overflow-hidden bg-black ring-1 ring-inset ring-amber-300/20 lg:aspect-auto lg:flex-1"
-            >
-              <img
-                src="https://img.youtube.com/vi/mbvlXdWlE0U/hqdefault.jpg"
-                alt="Isabella AI desktop voice assistant video thumbnail"
-                className="absolute inset-0 h-full w-full object-cover grayscale transition-all duration-500 group-hover/video:scale-105 group-hover/video:grayscale-0"
+            <div className="relative block aspect-video min-h-[240px] overflow-hidden bg-black ring-1 ring-inset ring-amber-300/20 lg:aspect-auto lg:flex-1">
+              <video
+                src="/isabella-project.mp4"
+                aria-label="Isabella AI desktop voice assistant project video"
+                autoPlay
+                loop
+                muted={!isProjectVideoRevealed}
+                playsInline
+                preload="metadata"
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${isProjectVideoRevealed ? "blur-0" : "scale-[1.01] blur-[2px]"}`}
               />
-              <div className="absolute inset-0 flex items-center justify-center bg-black/20 transition-colors group-hover/video:bg-black/5">
-                <span className="flex h-14 w-14 items-center justify-center rounded-full border border-amber-200/70 bg-amber-500 text-black shadow-[0_0_28px_rgba(245,158,11,0.55)] transition-transform group-hover/video:scale-110">
-                  <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6 fill-current" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
-                </span>
-              </div>
-              <span className="absolute bottom-4 left-4 rounded-full border border-amber-300/30 bg-black/75 px-3 py-1.5 font-mono text-[10px] uppercase tracking-widest text-amber-100 backdrop-blur-sm">
-                Watch project video
-              </span>
-            </a>
-            <div className="border-t border-white/10 px-5 py-4">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-neutral-400">Isabella AI · Project video</span>
+              {!isProjectVideoRevealed && (
+                <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                  <button
+                    type="button"
+                    onClick={() => setIsProjectVideoRevealed(true)}
+                    className="animate-pulse rounded-full border border-amber-200/80 bg-amber-500 px-7 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-black shadow-[0_0_30px_rgba(245,158,11,0.65)] transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+                    aria-label="Play Isabella AI project video"
+                  >
+                    ▶ Play video
+                  </button>
+                </div>
+              )}
             </div>
           </div>
           <div className="flex flex-col p-6 sm:p-8 lg:p-10">
@@ -1119,14 +928,15 @@ export default function DoorsPortal() {
          SCREEN 2: 100% LOCKED LEFT PANEL + INDEPENDENT SCROLLING RIGHT PANEL
          ========================================================================= */}
       <AnimatePresence>
-        {transitionPhase === "inside" && (
+        {(transitionPhase === "zooming-in" || transitionPhase === "inside") && (
           <motion.div
             key="inside-door-showcase"
             initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
+            animate={{ opacity: transitionPhase === "inside" ? 1 : 0 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: "easeOut" }}
             className="fixed inset-0 z-[100] w-screen h-screen overflow-hidden flex flex-col bg-[#141416] select-none"
+            style={{ pointerEvents: transitionPhase === "inside" ? "auto" : "none" }}
           >
             {/* Top Bar with Category Breadcrumbs & Links */}
             <div className="h-16 shrink-0 border-b border-white/10 px-6 sm:px-12 flex items-center justify-between z-30 bg-[#141416]/95 backdrop-blur-md">
@@ -1154,7 +964,7 @@ export default function DoorsPortal() {
                     key={c.id}
                     onClick={() => {
                       setActiveDoorId(c.id);
-                      setActiveMilestoneIndex(0);
+                      updateActiveMilestoneIndex(0);
                       if (rightScrollContainerRef.current) {
                         rightScrollContainerRef.current.scrollTop = 0;
                       }
@@ -1365,9 +1175,9 @@ export default function DoorsPortal() {
                         <AnimatePresence mode="wait">
                           <motion.div
                             key={currentMilestone.id}
-                            initial={{ opacity: 0, y: 16, filter: "blur(6px)" }}
-                            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                            exit={{ opacity: 0, y: -16, filter: "blur(6px)" }}
+                            initial={{ opacity: 0, y: 16 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -16 }}
                             transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
                             className="space-y-1.5"
                           >
@@ -1447,7 +1257,7 @@ export default function DoorsPortal() {
                  ===================================================================== */}
               <div
                 ref={rightScrollContainerRef}
-                onScroll={handleRightScroll}
+                data-lenis-prevent
                 className="h-full overflow-y-auto overscroll-contain pl-3 sm:pl-4 pr-3 sm:pr-5 lg:pr-6 relative z-10"
                 style={{
                   scrollbarWidth: "none",
@@ -1463,6 +1273,7 @@ export default function DoorsPortal() {
                     return (
                       <div
                         key={milestone.id}
+                        data-milestone-index={idx}
                         ref={(el) => {
                           cardRefs.current[milestone.id] = el;
                         }}

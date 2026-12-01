@@ -117,35 +117,24 @@ export default function BackInTimeTimeline() {
     timelineMilestones.find((m) => m.id === activeMilestoneId) || timelineMilestones[0];
   const activeIndex = timelineMilestones.findIndex((m) => m.id === activeMilestoneId);
 
-  // Scroll spy to highlight only the timeline item currently centered in the viewport
+  // Observe timeline cards near the focal line instead of measuring every card on scroll.
   useEffect(() => {
-    const handleScroll = () => {
-      const viewportCenter = window.innerHeight * 0.45;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const focalEntry = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => Math.abs(a.boundingClientRect.top) - Math.abs(b.boundingClientRect.top))[0];
+        const milestoneId = focalEntry?.target.getAttribute("data-milestone-id");
+        if (milestoneId) setActiveMilestoneId((current) => current === milestoneId ? current : milestoneId);
+      },
+      { rootMargin: "-42% 0px -48% 0px", threshold: 0 },
+    );
 
-      let closestId = timelineMilestones[0].id;
-      let minDistance = Infinity;
-
-      timelineMilestones.forEach((m) => {
-        const el = itemRefs.current[m.id];
-        if (el) {
-          const rect = el.getBoundingClientRect();
-          const elementCenter = rect.top + rect.height / 2;
-          const distance = Math.abs(elementCenter - viewportCenter);
-
-          if (distance < minDistance) {
-            minDistance = distance;
-            closestId = m.id;
-          }
-        }
-      });
-
-      setActiveMilestoneId(closestId);
-    };
-
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll();
-
-    return () => window.removeEventListener("scroll", handleScroll);
+    timelineMilestones.forEach(({ id }) => {
+      const element = itemRefs.current[id];
+      if (element) observer.observe(element);
+    });
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -178,9 +167,9 @@ export default function BackInTimeTimeline() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeMilestone.id}
-                initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-                animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                exit={{ opacity: 0, y: -20, filter: "blur(8px)" }}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -20 }}
                 transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
                 className="space-y-1.5"
               >
@@ -258,6 +247,7 @@ export default function BackInTimeTimeline() {
               return (
                 <div
                   key={milestone.id}
+                  data-milestone-id={milestone.id}
                   ref={(el) => {
                     itemRefs.current[milestone.id] = el;
                   }}
@@ -272,8 +262,9 @@ export default function BackInTimeTimeline() {
                   <div
                     className="absolute -left-[27px] sm:-left-[35px] top-1.5 rounded-full flex items-center justify-center transition-all duration-500"
                     style={{
-                      width: isFocused ? "18px" : "12px",
-                      height: isFocused ? "18px" : "12px",
+                      width: "18px",
+                      height: "18px",
+                      transform: isFocused ? "scale(1)" : "scale(0.67)",
                       backgroundColor: isFocused ? milestone.accentColor : "rgba(255,255,255,0.3)",
                       boxShadow: isFocused ? `0 0 16px ${milestone.accentColor}` : "none",
                     }}

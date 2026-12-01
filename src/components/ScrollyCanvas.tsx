@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState, useCallback } from "react";
 import { useScroll, useMotionValueEvent } from "framer-motion";
 import Overlay from "./Overlay";
 import { asset } from "@/utils/assetPath";
+import { cancelFrameTask, scheduleFrameTask } from "@/lib/animationFrame";
 
 interface ScrollyCanvasProps {
   totalFrames?: number;
@@ -18,11 +19,13 @@ export default function ScrollyCanvas({
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imagesRef = useRef<HTMLImageElement[]>([]);
   const lastRenderedIndexRef = useRef<number>(-1);
-  const rafIdRef = useRef<number | null>(null);
+  const requestedFrameRef = useRef(0);
+  const frameTaskScheduledRef = useRef(false);
+  const frameTaskRef = useRef<(() => void) | null>(null);
+  const isInViewRef = useRef(false);
+  const isDocumentVisibleRef = useRef(true);
 
-  const [loadedCount, setLoadedCount] = useState<number>(0);
   const [isInitialReady, setIsInitialReady] = useState<boolean>(false);
-  const [currentFrameIndex, setCurrentFrameIndex] = useState<number>(0);
 
   // Link scroll to container progress
   const { scrollYProgress } = useScroll({
@@ -46,23 +49,22 @@ export default function ScrollyCanvas({
     const ctx = canvas.getContext("2d", { alpha: false });
     if (!ctx) return;
 
-    // Find the requested image, or fallback to the closest loaded image
-    let img = imagesRef.current[frameIndex];
+    // Use the nearest already-decoded frame while the requested frame loads.
+    let img: HTMLImageElement | undefined = imagesRef.current[frameIndex];
     if (!img || !img.complete || img.naturalWidth === 0) {
-      // Find nearest loaded frame
-      let closest: HTMLImageElement | null = null;
-      let minDiff = Infinity;
-      for (let i = 0; i < imagesRef.current.length; i++) {
-        const candidate = imagesRef.current[i];
-        if (candidate && candidate.complete && candidate.naturalWidth > 0) {
-          const diff = Math.abs(i - frameIndex);
-          if (diff < minDiff) {
-            minDiff = diff;
-            closest = candidate;
-          }
+      img = undefined;
+      for (let distance = 1; distance < imagesRef.current.length; distance++) {
+        const before = imagesRef.current[frameIndex - distance];
+        const after = imagesRef.current[frameIndex + distance];
+        if (before?.complete && before.naturalWidth > 0) {
+          img = before;
+          break;
+        }
+        if (after?.complete && after.naturalWidth > 0) {
+          img = after;
+          break;
         }
       }
-      img = closest as HTMLImageElement;
     }
 
     if (!img) return;
@@ -107,6 +109,25 @@ export default function ScrollyCanvas({
     lastRenderedIndexRef.current = frameIndex;
   }, []);
 
+  const scheduleFrameRender = useCallback((frameIndex: number) => {
+    requestedFrameRef.current = frameIndex;
+    if (
+      frameTaskScheduledRef.current ||
+      !isInViewRef.current ||
+      !isDocumentVisibleRef.current
+    ) return;
+
+    frameTaskScheduledRef.current = true;
+    const task = () => {
+      frameTaskScheduledRef.current = false;
+      frameTaskRef.current = null;
+      if (!isInViewRef.current || !isDocumentVisibleRef.current) return;
+      renderFrame(requestedFrameRef.current);
+    };
+    frameTaskRef.current = task;
+    scheduleFrameTask(task);
+  }, [renderFrame]);
+
   // Resize canvas for sharp Retina rendering
   const handleResize = useCallback(() => {
     const canvas = canvasRef.current;
@@ -126,7 +147,7 @@ export default function ScrollyCanvas({
 
     // Re-render current frame
     if (lastRenderedIndexRef.current >= 0) {
-      renderFrame(lastRenderedIndexRef.current);
+      renderFrame(requestedFrameRef.current);
     }
   }, [renderFrame]);
 
@@ -136,8 +157,6 @@ export default function ScrollyCanvas({
     const images: HTMLImageElement[] = new Array(totalFrames);
     imagesRef.current = images;
 
-    let loaded = 0;
-
     // Load frame 0 first for instant hero display
     const firstImg = new Image();
     firstImg.src = getFrameUrl(0);
@@ -145,8 +164,6 @@ export default function ScrollyCanvas({
 
     firstImg.onload = () => {
       if (isCancelled) return;
-      loaded++;
-      setLoadedCount(loaded);
       setIsInitialReady(true);
       handleResize();
       renderFrame(0);
@@ -164,9 +181,8 @@ export default function ScrollyCanvas({
                 img.src = getFrameUrl(j);
                 images[j] = img;
                 img.onload = () => {
-                  if (!isCancelled) {
-                    loaded++;
-                    setLoadedCount(loaded);
+                  if (!isCancelled && requestedFrameRef.current === j) {
+                    scheduleFrameRender(j);
                   }
                   resolve();
                 };
@@ -193,9 +209,35 @@ export default function ScrollyCanvas({
     return () => {
       isCancelled = true;
       window.removeEventListener("resize", handleResize);
-      if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
+      cancelFrameTask(frameTaskRef.current);
+      frameTaskRef.current = null;
+      frameTaskScheduledRef.current = false;
     };
-  }, [getFrameUrl, handleResize, renderFrame, totalFrames]);
+  }, [getFrameUrl, handleResize, renderFrame, scheduleFrameRender, totalFrames]);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    if (!container) return;
+
+    const observer = new IntersectionObserver(([entry]) => {
+      isInViewRef.current = entry.isIntersecting;
+      if (entry.isIntersecting) scheduleFrameRender(requestedFrameRef.current);
+    });
+    observer.observe(container);
+
+    const handleVisibilityChange = () => {
+      isDocumentVisibleRef.current = !document.hidden;
+      if (!document.hidden) {
+        scheduleFrameRender(requestedFrameRef.current);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibilityChange);
+
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", handleVisibilityChange);
+    };
+  }, [scheduleFrameRender]);
 
   // Scrub canvas frame on scroll
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
@@ -203,15 +245,9 @@ export default function ScrollyCanvas({
     const clampedIndex = Math.max(0, Math.min(rawIndex, totalFrames - 1));
 
     if (clampedIndex !== lastRenderedIndexRef.current) {
-      if (rafIdRef.current) cancelAnimationFrame(rafIdRef.current);
-      rafIdRef.current = requestAnimationFrame(() => {
-        renderFrame(clampedIndex);
-        setCurrentFrameIndex(clampedIndex);
-      });
+      scheduleFrameRender(clampedIndex);
     }
   });
-
-  const loadPercent = Math.min(100, Math.round((loadedCount / totalFrames) * 100));
 
   return (
     <section ref={containerRef} className="relative h-[500vh] w-full bg-[#030303]">

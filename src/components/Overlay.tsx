@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { memo } from "react";
 import Link from "next/link";
 import { motion, MotionValue, useTransform } from "framer-motion";
 import {
@@ -16,7 +16,7 @@ interface OverlayProps {
   scrollYProgress: MotionValue<number>;
 }
 
-export default function Overlay({ scrollYProgress }: OverlayProps) {
+function Overlay({ scrollYProgress }: OverlayProps) {
   // Section 1: 0% scroll (Range: 0.00 -> 0.22) - Hero with background MERN STACK (face cutout mask)
   const opacity1 = useTransform(scrollYProgress, [0, 0.08, 0.18, 0.24], [1, 1, 0.4, 0]);
   const y1 = useTransform(scrollYProgress, [0, 0.24], [0, -120]);
@@ -26,17 +26,7 @@ export default function Overlay({ scrollYProgress }: OverlayProps) {
   const opacity2 = useTransform(scrollYProgress, [0.20, 0.28, 0.40, 0.48], [0, 1, 1, 0]);
   const y2 = useTransform(scrollYProgress, [0.20, 0.28, 0.40, 0.48], [60, 0, 0, -60]);
   const x2 = useTransform(scrollYProgress, [0.20, 0.28, 0.40, 0.48], [-40, 0, 0, 30]);
-  const blur2 = useTransform(
-    scrollYProgress,
-    [0.20, 0.28, 0.40, 0.48],
-    ["blur(14px)", "blur(0px)", "blur(0px)", "blur(18px)"]
-  );
   const scale2 = useTransform(scrollYProgress, [0.20, 0.28, 0.40, 0.48], [0.94, 1, 1, 1.06]);
-  const letterSpacing2 = useTransform(
-    scrollYProgress,
-    [0.20, 0.28, 0.40, 0.48],
-    ["0.06em", "0em", "0em", "0.12em"]
-  );
 
   // Section 3: 03 // SELECTED PROJECTS - 3-Column Luxury Layout (Range: 0.46 -> 0.90)
   const opacity3 = useTransform(scrollYProgress, [0.46, 0.53, 0.84, 0.92], [0, 1, 1, 0]);
@@ -88,9 +78,7 @@ export default function Overlay({ scrollYProgress }: OverlayProps) {
           opacity: opacity2,
           y: y2,
           x: x2,
-          filter: blur2,
           scale: scale2,
-          letterSpacing: letterSpacing2,
         }}
         className="absolute top-[10%] sm:top-[12%] md:top-[14%] left-4 sm:left-8 md:left-12 lg:left-16 flex flex-col justify-start max-w-[88vw] sm:max-w-[420px] lg:max-w-[460px] z-20 pointer-events-auto"
       >
@@ -144,7 +132,6 @@ export default function Overlay({ scrollYProgress }: OverlayProps) {
         style={{
           opacity: opacity2,
           y: y2,
-          filter: blur2,
           scale: scale2,
         }}
         className="absolute top-[8%] sm:top-[10%] md:top-[12%] right-2 sm:right-6 md:right-10 lg:right-14 flex flex-col items-end z-20 pointer-events-auto scale-[0.80] sm:scale-90 md:scale-100 origin-top-right"
@@ -163,3 +150,5 @@ export default function Overlay({ scrollYProgress }: OverlayProps) {
     </div>
   );
 }
+
+export default memo(Overlay);

@@ -19,7 +19,7 @@ body.door-open header {
 }
 
 html {
-  scroll-behavior: smooth;
+  scroll-behavior: auto;
   background-color: #030303;
   color: #ededed;
   color-scheme: dark;
@@ -70,63 +70,13 @@ body {
   line-height: 0.9;
   opacity: 0.65;
   animation: neonFlickerLoop 4s infinite ease-in-out;
-  will-change: opacity, filter;
 }
 
 @keyframes neonFlickerLoop {
-  /* Phase 1: Base ambient - ALWAYS CLEARLY VISIBLE (NEVER INVISIBLE) */
-  0%, 100% {
-    opacity: 0.45;
-    -webkit-text-stroke: 1.8px rgba(255, 115, 0, 0.6);
-    filter: drop-shadow(0 0 10px rgba(255, 106, 0, 0.35)) drop-shadow(0 0 24px rgba(255, 80, 0, 0.18));
-  }
-  /* Pulse 1: First light surge ON */
-  5% {
-    opacity: 0.95;
-    -webkit-text-stroke: 2.5px rgba(255, 140, 20, 0.95);
-    filter: drop-shadow(0 0 20px rgba(255, 115, 0, 0.85)) drop-shadow(0 0 45px rgba(255, 80, 0, 0.5));
-  }
-  /* Dip: brief light quivers to visible mid-level */
-  9% {
-    opacity: 0.55;
-    -webkit-text-stroke: 2px rgba(255, 115, 0, 0.65);
-    filter: drop-shadow(0 0 12px rgba(255, 106, 0, 0.45)) drop-shadow(0 0 28px rgba(255, 80, 0, 0.22));
-  }
-  /* Pulse 2: Second flash ON - full neon brightness */
-  15% {
-    opacity: 1;
-    -webkit-text-stroke: 2.5px rgba(255, 150, 30, 1);
-    filter: drop-shadow(0 0 26px rgba(255, 120, 0, 0.95)) drop-shadow(0 0 60px rgba(255, 90, 0, 0.6));
-  }
-  /* Sustained brightness: warm vibrant glow */
-  52% {
-    opacity: 0.85;
-    -webkit-text-stroke: 2.2px rgba(255, 120, 0, 0.85);
-    filter: drop-shadow(0 0 18px rgba(255, 106, 0, 0.75)) drop-shadow(0 0 40px rgba(255, 80, 0, 0.35));
-  }
-  /* Subtle live current buzz */
-  60% {
-    opacity: 0.72;
-    -webkit-text-stroke: 2px rgba(255, 115, 0, 0.7);
-    filter: drop-shadow(0 0 14px rgba(255, 106, 0, 0.55));
-  }
-  63% {
-    opacity: 0.82;
-    -webkit-text-stroke: 2px rgba(255, 120, 0, 0.8);
-    filter: drop-shadow(0 0 16px rgba(255, 106, 0, 0.65));
-  }
-  /* Settles back to low ambient - ALWAYS FULLY VISIBLE, NEVER INVISIBLE */
-  72% {
-    opacity: 0.45;
-    -webkit-text-stroke: 1.8px rgba(255, 115, 0, 0.6);
-    filter: drop-shadow(0 0 10px rgba(255, 106, 0, 0.35)) drop-shadow(0 0 24px rgba(255, 80, 0, 0.18));
-  }
-  /* Ambient pause before next cycle */
-  92% {
-    opacity: 0.45;
-    -webkit-text-stroke: 1.8px rgba(255, 115, 0, 0.6);
-    filter: drop-shadow(0 0 10px rgba(255, 106, 0, 0.35)) drop-shadow(0 0 24px rgba(255, 80, 0, 0.18));
-  }
+  0%, 9%, 72%, 100% { opacity: 0.45; }
+  5%, 15% { opacity: 0.95; }
+  52%, 63% { opacity: 0.82; }
+  60% { opacity: 0.72; }
 }
 
 /* Sand smoke atmospheric effect */
