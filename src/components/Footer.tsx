@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Github, Twitter, Linkedin, ArrowUp, MapPin, Terminal } from "lucide-react";
+import { DarkRevealSection } from "@/components/DarkReveal";
 
 export default function Footer() {
   const scrollToTop = () => {
@@ -9,6 +10,7 @@ export default function Footer() {
   };
 
   return (
+    <DarkRevealSection>
     <footer className="relative z-20 w-full bg-[#050508] border-t border-white/[0.08] overflow-hidden">
       {/* Top ambient golden edge glow line */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-amber-500/50 to-transparent blur-[0.5px]" />
@@ -87,5 +89,6 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+    </DarkRevealSection>
   );
 }

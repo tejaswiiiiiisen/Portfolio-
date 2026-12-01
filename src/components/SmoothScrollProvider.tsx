@@ -54,8 +54,10 @@ export default function SmoothScrollProvider({
         lenis.stop();
         unsubscribeLenisFrame?.();
         unsubscribeLenisFrame = null;
+      } else {
+        lenis.start();
+        lenis.resize();
       }
-      else lenis.start();
     });
     doorStateObserver.observe(document.body, { attributes: true, attributeFilter: ["class"] });
 

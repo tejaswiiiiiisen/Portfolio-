@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Award, Trophy, Star, CheckCircle2, Zap, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { DarkRevealItem, DarkRevealSection } from "@/components/DarkReveal";
 
 export default function AchievementsPage() {
   const achievements = [
@@ -39,9 +40,10 @@ export default function AchievementsPage() {
   ];
 
   return (
-    <main className="relative min-h-screen w-full bg-[#030303] text-white">
+    <main className="relative min-h-screen w-full bg-black text-white">
       <Navbar />
 
+      <DarkRevealSection>
       <section className="relative z-10 pt-36 pb-24 px-6 sm:px-12 md:px-20 lg:px-28 max-w-7xl mx-auto">
         {/* Ambient lighting */}
         <div className="pointer-events-none absolute left-1/2 top-20 -translate-x-1/2 h-96 w-full max-w-4xl bg-gradient-to-b from-amber-500/10 via-orange-500/5 to-transparent blur-3xl" />
@@ -65,8 +67,12 @@ export default function AchievementsPage() {
           {achievements.map((item, idx) => {
             const Icon = item.icon;
             return (
-              <div
+              <DarkRevealItem
                 key={idx}
+                delay={idx * 0.09}
+                threshold={0.22}
+              >
+              <div
                 className="group relative rounded-3xl border border-white/10 bg-white/[0.03] p-8 sm:p-10 backdrop-blur-xl hover:border-white/20 transition-all duration-300 hover:shadow-2xl hover:shadow-orange-500/10"
               >
                 <div className="flex items-center justify-between gap-4 mb-6">
@@ -90,12 +96,13 @@ export default function AchievementsPage() {
                   {item.description}
                 </p>
               </div>
+              </DarkRevealItem>
             );
           })}
         </div>
 
         {/* Outro Call to Action */}
-        <div className="mt-16 text-center">
+        <DarkRevealItem className="mt-16 text-center" delay={0.09} threshold={0.22}>
           <Link
             href="/contact"
             className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#ff9900] to-[#ff6600] text-black font-bold text-xs font-mono shadow-xl shadow-orange-500/30 hover:scale-105 transition-all"
@@ -103,8 +110,9 @@ export default function AchievementsPage() {
             <span>Let&apos;s Build Together</span>
             <ArrowRight className="w-4 h-4" />
           </Link>
-        </div>
+        </DarkRevealItem>
       </section>
+      </DarkRevealSection>
 
       <Footer />
     </main>

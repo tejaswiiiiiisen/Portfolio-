@@ -98,7 +98,7 @@ export default function ScrollyCanvas({
     }
 
     // Fill background with exact matching dark shade
-    ctx.fillStyle = "#030303";
+    ctx.fillStyle = "#000000";
     ctx.fillRect(0, 0, cw, ch);
 
     // High quality smoothing
@@ -250,7 +250,7 @@ export default function ScrollyCanvas({
   });
 
   return (
-    <section ref={containerRef} className="relative h-[500vh] w-full bg-[#030303]">
+    <section ref={containerRef} className="relative h-[500vh] w-full bg-black">
       {/* Sticky container that locks in viewport for the full 500vh scroll */}
       <div className="sticky top-0 h-screen w-full overflow-hidden select-none">
         {/* Canvas layer */}
@@ -260,10 +260,10 @@ export default function ScrollyCanvas({
           style={{ opacity: isInitialReady ? 1 : 0 }}
         />
 
-        {/* Cinematic Vignette & Edge Blending Gradients to merge seamlessly with #030303 */}
+        {/* Cinematic Vignette & Edge Blending Gradients to merge seamlessly with black */}
         <div className="pointer-events-none absolute inset-0 bg-radial-vignette opacity-70" />
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-[#030303] via-[#030303]/60 to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#030303] via-[#030303]/80 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black via-black/60 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-black via-black/80 to-transparent" />
 
         {/* Parallax Overlay */}
         <Overlay scrollYProgress={scrollYProgress} />

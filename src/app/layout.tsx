@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#030303",
+  themeColor: "#000000",
   width: "device-width",
   initialScale: 1,
 };
@@ -36,8 +36,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="bg-[#030303] text-[#ededed] antialiased selection:bg-sky-500/30 selection:text-white">
+      <body className="bg-black text-[#ededed] antialiased selection:bg-sky-500/30 selection:text-white">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
+        <div className="dark-reveal-vignette" aria-hidden="true" />
       </body>
     </html>
   );

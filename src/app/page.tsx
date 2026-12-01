@@ -9,7 +9,7 @@ import { asset } from "@/lib/assetPath";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen w-full bg-[#030303] text-white">
+    <main className="relative min-h-screen w-full bg-black text-white">
       {/* Floating navigation dock */}
       <Navbar />
 

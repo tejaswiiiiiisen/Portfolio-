@@ -3,6 +3,7 @@
 import React, { lazy, memo, Suspense, useCallback, useState } from "react";
 import { motion } from "framer-motion";
 import { asset } from "@/lib/assetPath";
+import { DarkRevealItem, DarkRevealSection } from "@/components/DarkReveal";
 import {
   ExternalLink,
   Github,
@@ -204,12 +205,12 @@ export default function Projects() {
       : projects.filter((p) => p.category === selectedCategory);
 
   return (
-    <section id="work" className="relative z-20 w-full bg-[#030303] py-28 px-6 sm:px-12 md:px-20 lg:px-28">
+    <section id="work" className="relative z-20 w-full bg-black py-28 px-6 sm:px-12 md:px-20 lg:px-28">
       {/* Background ambient lighting */}
-      <div className="pointer-events-none absolute left-1/2 top-0 -translate-x-1/2 h-[500px] w-full max-w-7xl bg-gradient-to-b from-orange-500/10 via-amber-500/5 to-transparent blur-3xl" />
 
       {/* Section Header */}
-      <div className="relative mx-auto max-w-7xl">
+      <DarkRevealSection className="relative mx-auto max-w-7xl">
+        <div className="pointer-events-none absolute left-1/2 top-0 h-[500px] w-full max-w-7xl -translate-x-1/2 bg-gradient-to-b from-orange-500/10 via-amber-500/5 to-transparent blur-3xl" />
         <div className="relative mb-12 min-h-[300px] overflow-hidden rounded-3xl border border-amber-400/25 bg-black sm:min-h-[380px]">
           <img
             src={asset("/images/projects/hotel-team.jpg")}
@@ -258,14 +259,16 @@ export default function Projects() {
             ))}
           </div>
         </div>
+      </DarkRevealSection>
 
         {/* 2x2 Glass-Morphism Grid */}
-        <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div className="relative mx-auto mt-14 grid max-w-7xl grid-cols-1 gap-8 md:grid-cols-2">
           {filteredProjects.map((project, idx) => (
-            <ProjectCard key={project.id} project={project} index={idx} onOpen={openCaseStudy} />
+            <DarkRevealItem key={project.id} delay={idx * 0.09} threshold={0.22}>
+              <ProjectCard project={project} index={idx} onOpen={openCaseStudy} />
+            </DarkRevealItem>
           ))}
         </div>
-      </div>
 
       {hasOpenedCaseStudy && (
         <Suspense fallback={null}>

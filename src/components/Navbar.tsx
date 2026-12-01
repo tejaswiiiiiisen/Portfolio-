@@ -13,10 +13,12 @@ export default function Navbar() {
   const [isDoorOpen, setIsDoorOpen] = useState(false);
   const lastScrollYRef = useRef(0);
 
-  // Detect when door portal is opened to hide global floating navbar
+  // Keep navbar visible when door portal is open
   useEffect(() => {
     const updateDoorStatus = () => {
-      setIsDoorOpen(document.body.classList.contains("door-open"));
+      const open = document.body.classList.contains("door-open");
+      setIsDoorOpen(open);
+      if (open) setIsVisible(true);
     };
     updateDoorStatus();
     const observer = new MutationObserver(updateDoorStatus);
@@ -65,6 +67,11 @@ export default function Navbar() {
   }, []);
 
   const handleNavClick = (href: string) => {
+    if (document.body.classList.contains("door-open")) {
+      document.body.style.overflow = "";
+      document.body.classList.remove("door-open");
+      window.dispatchEvent(new CustomEvent("close-door-portal"));
+    }
     if (href.startsWith("/#")) {
       const targetId = href.replace("/#", "");
       const el = document.getElementById(targetId);
@@ -76,14 +83,12 @@ export default function Navbar() {
     }
   };
 
-  if (isDoorOpen) return null;
-
   return (
     <>
       {/* Long Thin Curved Transparent Floating Navbar Header (Auto-scrolls up on scroll) */}
       <header
-        className={`fixed top-4 sm:top-6 inset-x-0 z-50 flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-500 ease-out ${
-          isVisible ? "translate-y-0 opacity-100" : "-translate-y-28 opacity-0"
+        className={`fixed top-4 sm:top-6 inset-x-0 z-[10050] flex justify-center px-3 sm:px-6 pointer-events-none transition-all duration-500 ease-out ${
+          isVisible || isDoorOpen ? "translate-y-0 opacity-100" : "-translate-y-28 opacity-0"
         }`}
       >
         <nav className="pointer-events-auto flex items-center justify-between w-full max-w-2xl sm:max-w-3xl h-12 sm:h-13 px-3.5 sm:px-5 rounded-full border border-white/10 bg-white/[0.05] backdrop-blur-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] transition-all">

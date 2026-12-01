@@ -11,7 +11,9 @@ export default function Contact() {
     message: "",
   });
   const [copiedField, setCopiedField] = useState<string | null>(null);
+  const [isSending, setIsSending] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   const handleCopy = (text: string, field: string, e: React.MouseEvent) => {
     e.preventDefault();
@@ -21,16 +23,44 @@ export default function Contact() {
     setTimeout(() => setCopiedField(null), 2500);
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    const mailtoLink = `mailto:tejaswisen@gmail.com?subject=${encodeURIComponent(
-      formData.subject || `Inquiry from ${formData.name || "Portfolio Visitor"}`
-    )}&body=${encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`
-    )}`;
-    window.open(mailtoLink, "_blank");
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 5000);
+    if (isSending) return;
+
+    setIsSending(true);
+    setErrorMessage(null);
+    setSubmitted(false);
+
+    try {
+      const response = await fetch("https://formsubmit.co/ajax/tejaswisen@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json",
+        },
+        body: JSON.stringify({
+          name: formData.name,
+          email: formData.email,
+          _subject: formData.subject || `Portfolio Inquiry from ${formData.name}`,
+          message: formData.message,
+          _captcha: "false",
+          _template: "table",
+        }),
+      });
+
+      const data = await response.json().catch(() => null);
+      if (!response.ok || (data && data.success === "false")) {
+        throw new Error(data?.message || "Failed to send message.");
+      }
+
+      setSubmitted(true);
+      setFormData({ name: "", email: "", subject: "", message: "" });
+      setTimeout(() => setSubmitted(false), 6000);
+    } catch {
+      setErrorMessage("Could not send message right now. Please try again or email tejaswisen@gmail.com directly.");
+    } finally {
+      setIsSending(false);
+    }
   };
 
   return (
@@ -254,12 +284,30 @@ export default function Contact() {
                 />
               </div>
 
-              <div className="flex justify-end pt-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-5">
+                <div className="min-h-[24px] text-xs font-mono">
+                  {submitted && (
+                    <span className="inline-flex items-center gap-1.5 text-emerald-400">
+                      <CheckCircle2 className="w-4 h-4 shrink-0" />
+                      <span>Message sent successfully! It has been delivered to my email.</span>
+                    </span>
+                  )}
+                  {errorMessage && (
+                    <span className="text-red-400">{errorMessage}</span>
+                  )}
+                </div>
+
                 <button
                   type="submit"
-                  className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-amber-400 hover:from-orange-400 hover:via-amber-400 hover:to-amber-300 text-black font-extrabold text-sm flex items-center gap-2 shadow-[0_0_25px_rgba(245,158,11,0.35)] transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                  disabled={isSending}
+                  className="px-8 py-3.5 rounded-xl bg-gradient-to-r from-orange-500 via-amber-500 to-amber-400 hover:from-orange-400 hover:via-amber-400 hover:to-amber-300 disabled:opacity-60 disabled:cursor-not-allowed text-black font-extrabold text-sm flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(245,158,11,0.35)] transition-all hover:scale-105 active:scale-95 cursor-pointer shrink-0"
                 >
-                  {submitted ? (
+                  {isSending ? (
+                    <>
+                      <Send className="w-4 h-4 text-black animate-pulse" />
+                      <span>Sending...</span>
+                    </>
+                  ) : submitted ? (
                     <>
                       <CheckCircle2 className="w-4 h-4 text-black" />
                       <span>Message Sent!</span>

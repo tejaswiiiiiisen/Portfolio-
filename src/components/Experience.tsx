@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { DarkRevealItem, DarkRevealSection } from "@/components/DarkReveal";
 import { Cpu, Terminal, Zap, ShieldCheck, Box, Activity } from "lucide-react";
 import { asset } from "@/lib/assetPath";
 
@@ -49,10 +50,11 @@ export default function Experience() {
   ];
 
   return (
-    <section id="capabilities" className="relative z-20 w-full bg-[#030303] py-28 px-6 sm:px-12 md:px-20 lg:px-28 border-t border-white/5">
+    <section id="capabilities" className="relative z-20 w-full bg-black py-28 px-6 sm:px-12 md:px-20 lg:px-28 border-t border-white/5">
       <div className="mx-auto max-w-7xl">
         {/* Capabilities Section */}
         <div>
+          <DarkRevealSection>
           <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-500/10 px-3.5 py-1 text-xs font-mono text-sky-400 backdrop-blur-md mb-4">
             <Zap className="h-3.5 w-3.5" />
             <span>DISCIPLINES // CORE COMPETENCIES</span>
@@ -64,17 +66,14 @@ export default function Experience() {
           <p className="mt-3 text-base sm:text-lg text-neutral-400 max-w-xl font-light">
             Every interaction is built with surgical precision, mathematical grace, and extreme performance budgets.
           </p>
+          </DarkRevealSection>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {capabilities.map((cap, i) => {
               const Icon = cap.icon;
               return (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: i * 0.1 }}
+                <DarkRevealItem key={i} delay={i * 0.09} threshold={0.22}>
+                <div
                   className="rounded-3xl border border-white/10 bg-white/[0.03] p-7 backdrop-blur-md hover:border-white/20 hover:bg-white/[0.05] transition-all duration-300"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-sky-400/20 bg-sky-500/10 text-sky-400">
@@ -94,7 +93,8 @@ export default function Experience() {
                       </span>
                     ))}
                   </div>
-                </motion.div>
+                </div>
+                </DarkRevealItem>
               );
             })}
           </div>
@@ -103,7 +103,8 @@ export default function Experience() {
         {/* Career Timeline Section */}
         <div id="experience" className="mt-32 pt-20 border-t border-white/10">
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-12">
-            <div className="md:w-1/3">
+            <DarkRevealSection className="md:w-1/3">
+              <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-purple-400/20 bg-purple-500/10 px-3.5 py-1 text-xs font-mono text-purple-400 backdrop-blur-md mb-4">
                 <ShieldCheck className="h-3.5 w-3.5" />
                 <span>TRAJECTORY</span>
@@ -114,12 +115,13 @@ export default function Experience() {
               <p className="mt-4 text-sm sm:text-base text-neutral-400 leading-relaxed font-light">
                 Over six years spent collaborating with Silicon Valley seed-stage pioneers, luxury European fashion houses, and creative digital studios worldwide.
               </p>
-            </div>
+              </div>
+            </DarkRevealSection>
 
             <div className="md:w-2/3 space-y-8">
               {timeline.map((item, idx) => (
+                <DarkRevealItem key={idx} delay={idx * 0.09} threshold={0.22}>
                 <div
-                  key={idx}
                   className="group relative rounded-2xl border border-white/10 bg-white/[0.02] p-6 sm:p-8 backdrop-blur-md hover:border-white/20 hover:bg-white/[0.04] transition-all"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -142,6 +144,7 @@ export default function Experience() {
                     {item.detail}
                   </p>
                 </div>
+                </DarkRevealItem>
               ))}
             </div>
           </div>

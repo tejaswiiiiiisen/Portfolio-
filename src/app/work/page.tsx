@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 
 export default function WorkPage() {
   return (
-    <main className="relative min-h-screen w-full bg-[#030303] text-white">
+    <main className="relative min-h-screen w-full bg-black text-white">
       <Navbar />
 
       <div className="pt-20">

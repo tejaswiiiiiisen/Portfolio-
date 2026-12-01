@@ -2,6 +2,9 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { DarkRevealItem } from "@/components/DarkReveal";
+import MagicalFoliage from "@/components/MagicalFoliage";
+import { DOOR_TRANSITION_TIMING, useDoorTransition } from "@/hooks/useDoorTransition";
 import { asset } from "@/lib/assetPath";
 import {
   ArrowLeft,
@@ -47,9 +50,9 @@ export const doorCategories: DoorCategory[] = [
   {
     id: "projects",
     name: "Projects",
-    doorColor: "#2563EB", // Royal Blue
-    lightAccent: "#60a5fa",
-    shadowColor: "rgba(37, 99, 235, 0.4)",
+    doorColor: "#c2590c", // Fiery Orange-Gold
+    lightAccent: "#fbbf24",
+    shadowColor: "rgba(245, 158, 11, 0.55)",
     subtitle: "Enterprise full-stack applications, scalable SaaS systems, and bespoke digital platforms.",
     skills: ["10 Production Deployments", "Next.js, WebGL & Microservices", "Full-Stack, FinTech & Real-Time AI"],
     milestones: [
@@ -219,9 +222,9 @@ export const doorCategories: DoorCategory[] = [
   {
     id: "certificates",
     name: "Certificates",
-    doorColor: "#1E1E24", // Dark Slate / Onyx
-    lightAccent: "#818cf8",
-    shadowColor: "rgba(129, 140, 248, 0.3)",
+    doorColor: "#141519", // Deep Dark Charcoal
+    lightAccent: "#f97316",
+    shadowColor: "rgba(249, 115, 22, 0.45)",
     subtitle: "Verified industry credentials, engineering simulations, and technical accreditations.",
     skills: [
       "JPMorgan Chase & Co.",
@@ -393,9 +396,9 @@ export const doorCategories: DoorCategory[] = [
   {
     id: "experience",
     name: "Experience",
-    doorColor: "#658C6F", // Sage Green
-    lightAccent: "#86efac",
-    shadowColor: "rgba(101, 140, 111, 0.4)",
+    doorColor: "#9a3412", // Deep Rust-Orange
+    lightAccent: "#fb923c",
+    shadowColor: "rgba(234, 88, 12, 0.5)",
     subtitle: "Professional engineering trajectory, tech leadership roles, and client milestones.",
     skills: ["Full Stack Web Applications", "HRMS & Hotel Management Systems", "E-Commerce & Admin Dashboards", "REST APIs & Database Architecture"],
     milestones: [
@@ -469,12 +472,10 @@ export const doorCategories: DoorCategory[] = [
 ];
 
 export default function DoorsPortal() {
+  const { phase: transitionPhase, enter, exit, reducedMotion } = useDoorTransition();
   const [hoveredDoor, setHoveredDoor] = useState<string | null>(null);
   const [activeDoorId, setActiveDoorId] = useState<string | null>(null);
   const [zoomOrigin, setZoomOrigin] = useState<{ x: number; y: number }>({ x: 50, y: 50 });
-  const [transitionPhase, setTransitionPhase] = useState<
-    "idle" | "zooming-in" | "inside" | "zooming-out"
-  >("idle");
 
   // Track the active milestone inside the door
   const [activeMilestoneIndex, setActiveMilestoneIndex] = useState<number>(0);
@@ -485,7 +486,7 @@ export default function DoorsPortal() {
     setActiveMilestoneIndex(index);
   }, []);
   const [isProjectVideoRevealed, setIsProjectVideoRevealed] = useState(false);
-  const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const bodyOverflowRef = useRef<string | null>(null);
 
   const doorsContainerRef = useRef<HTMLDivElement | null>(null);
   const rightScrollContainerRef = useRef<HTMLDivElement | null>(null);
@@ -519,51 +520,57 @@ export default function DoorsPortal() {
       setZoomOrigin({ x: originXPercent, y: originYPercent });
     }
 
+    const didStart = enter(() => {
+      // Reset the inner door scroll while the full black veil is up without jumping the main page.
+      if (rightScrollContainerRef.current) rightScrollContainerRef.current.scrollTop = 0;
+    });
+    if (!didStart) return;
+
+    const currentOverflow = document.body.style.overflow;
+    bodyOverflowRef.current = currentOverflow === "hidden" ? "" : currentOverflow;
+    setHoveredDoor(null);
     setActiveDoorId(category.id);
     updateActiveMilestoneIndex(0);
-    setTransitionPhase("zooming-in");
-
-    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
-    transitionTimerRef.current = setTimeout(() => {
-      setTransitionPhase("inside");
-      transitionTimerRef.current = null;
-    }, 650);
   };
 
   // Exit back out of the SAME door
-  const handleBackToDoors = () => {
-    // 1. Immediately ensure the doors section is aligned in the viewport so it never lands in empty space
-    const doorsSection = document.getElementById("doors-portal");
-    if (doorsSection) {
-      doorsSection.scrollIntoView({ behavior: "instant", block: "start" });
-    } else if (savedScrollYRef.current > 0) {
-      window.scrollTo({ top: savedScrollYRef.current, behavior: "instant" });
-    }
-
-    // 2. Start zoom-out sequence
-    setTransitionPhase("zooming-out");
-
-    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
-    transitionTimerRef.current = setTimeout(() => {
-      setTransitionPhase("idle");
+  const handleBackToDoors = useCallback(() => {
+    exit(() => {
+      // Put the doorway back under the camera while the screen is still fully black.
+      const body = document.body;
+      body.style.overflow = bodyOverflowRef.current ?? "";
+      body.classList.remove("door-open");
+      const doorsSection = document.getElementById("doors-portal");
+      if (doorsSection) {
+        doorsSection.scrollIntoView({ behavior: "instant", block: "start" });
+      } else if (savedScrollYRef.current > 0) {
+        window.scrollTo({ top: savedScrollYRef.current, behavior: "instant" });
+      }
+    }, () => {
+      setHoveredDoor(null);
       setActiveDoorId(null);
       updateActiveMilestoneIndex(0);
-      document.body.style.overflow = "";
-      document.body.classList.remove("door-open");
-      transitionTimerRef.current = null;
-    }, 650);
-  };
-
-  useEffect(() => () => {
-    if (transitionTimerRef.current) clearTimeout(transitionTimerRef.current);
-  }, []);
+    });
+  }, [exit, updateActiveMilestoneIndex]);
 
   // Lock body scroll and intercept all wheel/touch/keyboard scrolling when inside door
   useEffect(() => {
+    const body = document.body;
+    if (transitionPhase === "idle" || transitionPhase === "returning") {
+      if (bodyOverflowRef.current !== null) {
+        body.style.overflow = bodyOverflowRef.current;
+        if (transitionPhase === "idle") bodyOverflowRef.current = null;
+      } else {
+        body.style.overflow = "";
+      }
+      body.classList.remove("door-open");
+      return;
+    }
+
+    body.style.overflow = "hidden";
+    body.classList.add("door-open");
+
     if (transitionPhase === "inside") {
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      document.body.classList.add("door-open");
 
       // Global wheel listener - wherever user scrolls on the screen, ONLY the right cards container scrolls
       const handleGlobalWheel = (e: WheelEvent) => {
@@ -616,27 +623,29 @@ export default function DoorsPortal() {
       window.addEventListener("touchmove", handleTouchMove, { passive: false });
 
       return () => {
-        document.body.style.overflow = originalOverflow;
-        document.body.classList.remove("door-open");
         window.removeEventListener("wheel", handleGlobalWheel);
         window.removeEventListener("keydown", handleGlobalKeyDown);
         window.removeEventListener("touchstart", handleTouchStart);
         window.removeEventListener("touchmove", handleTouchMove);
       };
-    } else if (transitionPhase === "zooming-in" || transitionPhase === "zooming-out") {
-      const originalOverflow = document.body.style.overflow;
-      document.body.style.overflow = "hidden";
-      document.body.classList.add("door-open");
-      return () => {
-        document.body.style.overflow = originalOverflow;
-        if (transitionPhase === "zooming-out") {
-          document.body.classList.remove("door-open");
-        }
-      };
-    } else {
-      document.body.classList.remove("door-open");
     }
   }, [transitionPhase]);
+
+  useEffect(() => {
+    const onCloseDoor = () => {
+      handleBackToDoors();
+    };
+    window.addEventListener("close-door-portal", onCloseDoor);
+    return () => window.removeEventListener("close-door-portal", onCloseDoor);
+  }, [handleBackToDoors]);
+
+  useEffect(() => () => {
+    if (bodyOverflowRef.current !== null) {
+      document.body.style.overflow = bodyOverflowRef.current;
+      bodyOverflowRef.current = null;
+    }
+    document.body.classList.remove("door-open");
+  }, []);
 
   // Track the focused timeline card only when it crosses the observer band.
   useEffect(() => {
@@ -681,14 +690,16 @@ export default function DoorsPortal() {
   return (
     <section
       id="doors-portal"
-      className={`relative w-full min-h-screen bg-[#141416] text-white overflow-hidden select-none ${
-        transitionPhase === "inside" || transitionPhase === "zooming-in" || transitionPhase === "zooming-out"
+      className={`relative w-full min-h-screen bg-[#050505] text-white overflow-hidden select-none ${
+        transitionPhase !== "idle"
           ? "z-[9999]"
           : "z-20"
       }`}
     >
-      {/* Deep atmospheric ambient lighting */}
-      <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[550px] w-full max-w-6xl bg-gradient-to-b from-amber-500/10 via-orange-600/5 to-transparent blur-[140px]" />
+      {/* Subtle dark vignette + warm orange ambient rim light behind the arches */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_58%,rgba(234,88,12,0.14)_0%,rgba(154,52,18,0.06)_48%,transparent_75%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,transparent_48%,rgba(0,0,0,0.8)_100%)]" />
+      <MagicalFoliage />
 
       {/* =========================================================================
          SCREEN 1: 4-DOOR HERO SCREEN WITH TARGETED ZOOM (ALWAYS MOUNTED FOR REVERSIBILITY)
@@ -696,51 +707,73 @@ export default function DoorsPortal() {
       <motion.div
         ref={doorsContainerRef}
         animate={{
-          opacity: transitionPhase === "inside" ? 0 : 1,
-          transform:
-            transitionPhase === "zooming-in" || transitionPhase === "inside"
-              ? "translate3d(0px, 0px, 0px) scale3d(4.5, 4.5, 1)"
-              : transitionPhase === "zooming-out"
-              ? ["translate3d(0px, 0px, 0px) scale3d(4.5, 4.5, 1)", "translate3d(0px, 0px, 0px) scale3d(1, 1, 1)"]
-              : "translate3d(0px, 0px, 0px) scale3d(1, 1, 1)",
+          opacity: transitionPhase === "idle" || transitionPhase === "returning" ? 1 : 0,
+          scale: transitionPhase === "idle" || transitionPhase === "returning" ? 1 : reducedMotion ? 1 : 5.2,
         }}
         transition={{
-          duration: 0.65,
+          duration: reducedMotion ? 0.22 : transitionPhase === "returning" ? DOOR_TRANSITION_TIMING.returnZoom / 1000 : DOOR_TRANSITION_TIMING.enterZoom / 1000,
           ease: [0.22, 1, 0.36, 1],
-          opacity: { duration: 0.18 },
+          opacity: { duration: reducedMotion ? 0.22 : 0.3 },
         }}
         style={{
           transformOrigin: `${zoomOrigin.x}% ${zoomOrigin.y}%`,
           backfaceVisibility: "hidden",
-          willChange: transitionPhase === "zooming-in" || transitionPhase === "zooming-out" ? "transform, opacity" : "auto",
-          pointerEvents: transitionPhase === "idle" ? "auto" : "none",
+          willChange: transitionPhase === "entering" || transitionPhase === "threshold" || transitionPhase === "void" || transitionPhase === "returning" ? "transform, opacity" : "auto",
+          pointerEvents: transitionPhase === "idle" || transitionPhase === "returning" ? "auto" : "none",
         }}
-        className="relative mx-auto max-w-7xl flex flex-col items-center justify-center min-h-screen py-24 px-4 sm:px-8"
+        className="relative z-10 mx-auto max-w-7xl flex flex-col items-center justify-center min-h-screen py-24 px-4 sm:px-8"
       >
         {/* Header */}
-        <div className="text-center mb-16 sm:mb-20">
+        <div className="text-center mb-14 sm:mb-16 relative z-10">
           <h2 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-white drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
             Magic happens behind the doors
           </h2>
-          <p className="mt-4 text-sm sm:text-base text-[#A1A1AA] max-w-xl mx-auto font-light">
+          <p className="mt-3 text-xs sm:text-sm text-amber-300/75 max-w-md mx-auto font-normal tracking-wide drop-shadow-[0_0_12px_rgba(245,158,11,0.45)]">
             Hover to crack open and reveal capabilities, or click to enter the dedicated project room.
           </p>
         </div>
 
-        {/* 3 Minimalist Rounded-Arch 3D Doors Side-by-Side */}
-        <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 max-w-5xl mx-auto px-4">
+        {/* 3 Minimalist Rounded-Arch 3D Mystical Gates Side-by-Side */}
+        <div className="relative w-full max-w-5xl mx-auto px-4">
+          {/* Volumetric ground fog & dark shadowing anchoring the gates to the floor */}
+          <div className="pointer-events-none absolute -bottom-8 left-1/2 -translate-x-1/2 w-[108%] h-24 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(234,88,12,0.22)_0%,rgba(124,45,18,0.12)_42%,rgba(0,0,0,0.95)_75%,transparent_100%)] blur-xl" />
+
+          <div className="relative z-10 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
           {doorCategories.map((cat) => {
             const isHovered = hoveredDoor === cat.id;
             const isThisActiveDoor = activeDoorId === cat.id;
 
-            const doorRotation =
-              isThisActiveDoor && transitionPhase === "zooming-in"
-                ? -85
-                : isThisActiveDoor && transitionPhase === "zooming-out"
-                ? 0
-                : isHovered
-                ? -22
-                : 0;
+            const isDoorOpening = !reducedMotion && ["entering", "threshold", "void", "revealing", "inside", "exit-void"].includes(transitionPhase);
+            const isDoorCracking = !reducedMotion && (isHovered || (isThisActiveDoor && transitionPhase === "entering"));
+            const doorRotation = isThisActiveDoor && isDoorOpening ? -82 : isHovered && !reducedMotion ? -22 : 0;
+
+            const doorSurfaceGradient =
+              cat.id === "projects"
+                ? "radial-gradient(ellipse 85% 65% at 50% 22%, rgba(251, 191, 36, 0.94) 0%, rgba(234, 88, 12, 0.9) 42%, rgba(88, 28, 6, 0.96) 82%, #1a0802 100%)"
+                : cat.id === "certificates"
+                ? "radial-gradient(ellipse 80% 70% at 50% 48%, rgba(28, 30, 36, 0.98) 0%, rgba(12, 13, 17, 0.99) 62%, #040406 100%)"
+                : "radial-gradient(ellipse 85% 65% at 50% 34%, rgba(217, 102, 39, 0.92) 0%, rgba(154, 52, 18, 0.94) 48%, rgba(58, 18, 6, 0.98) 85%, #160602 100%)";
+
+            const outerAuraShadow =
+              cat.id === "projects"
+                ? "0 0 70px rgba(245, 158, 11, 0.38), 0 32px 65px rgba(0, 0, 0, 0.98)"
+                : cat.id === "certificates"
+                ? "0 0 60px rgba(249, 115, 22, 0.28), 0 32px 65px rgba(0, 0, 0, 0.98)"
+                : "0 0 65px rgba(234, 88, 12, 0.34), 0 32px 65px rgba(0, 0, 0, 0.98)";
+
+            const outerBorderClass =
+              cat.id === "projects"
+                ? "border-[#2a1808] ring-1 ring-amber-500/35"
+                : cat.id === "certificates"
+                ? "border-[#16171c] ring-1 ring-orange-500/30"
+                : "border-[#281309] ring-1 ring-orange-600/35";
+
+            const barStyle =
+              cat.id === "projects"
+                ? "bg-gradient-to-r from-[#78350f] via-[#d97706] to-[#78350f] border-[#fbbf24]/75 text-[#fffbeb] shadow-[inset_0_1px_1px_rgba(254,240,138,0.45),inset_0_-2px_6px_rgba(69,26,3,0.9),0_6px_18px_rgba(0,0,0,0.9),0_0_18px_rgba(245,158,11,0.45)]"
+                : cat.id === "certificates"
+                ? "bg-gradient-to-r from-[#09090b] via-[#1f130c] to-[#09090b] border-[#f97316]/65 text-[#ffedd5] shadow-[inset_0_1px_1px_rgba(251,146,60,0.28),inset_0_-2px_6px_rgba(0,0,0,0.95),0_6px_18px_rgba(0,0,0,0.95),0_0_16px_rgba(249,115,22,0.35)]"
+                : "bg-gradient-to-r from-[#431407] via-[#9a3412] to-[#431407] border-[#fb923c]/65 text-[#ffedd5] shadow-[inset_0_1px_1px_rgba(253,186,116,0.35),inset_0_-2px_6px_rgba(28,10,3,0.95),0_6px_18px_rgba(0,0,0,0.9),0_0_16px_rgba(234,88,12,0.38)]";
 
                 return (
                   <div
@@ -759,7 +792,7 @@ export default function DoorsPortal() {
                           animate={{ opacity: 1, y: 0, scale: 1 }}
                           exit={{ opacity: 0, y: 8, scale: 0.95 }}
                           transition={{ duration: 0.2 }}
-                          className="absolute -top-28 left-1/2 -translate-x-1/2 w-64 z-40 p-3 rounded-2xl bg-black/95 border border-white/20 backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.95)] pointer-events-none"
+                          className="absolute -top-28 left-1/2 -translate-x-1/2 w-64 z-40 p-3 rounded-2xl bg-black/95 border border-amber-500/35 backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.95)] pointer-events-none"
                         >
                           <div className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 mb-1 flex items-center gap-1.5">
                             <Sparkles className="w-3 h-3" style={{ color: cat.lightAccent }} />
@@ -780,19 +813,22 @@ export default function DoorsPortal() {
                       )}
                     </AnimatePresence>
 
-                    {/* Outer Rounded-Arch Door Frame */}
-                    <div className="relative w-full aspect-[1/2] max-w-[240px] rounded-t-full bg-[#18191d] p-3 border-4 border-[#24262c] shadow-[0_25px_50px_rgba(0,0,0,0.9),inset_0_4px_12px_rgba(0,0,0,0.95)] overflow-hidden">
+                    {/* Outer Rounded-Arch Gate Frame (Dark iron & bronze architectural border) */}
+                    <div
+                      className={`relative w-full aspect-[1/1.95] max-w-[245px] rounded-t-full bg-[#060608] p-2.5 border-[6px] overflow-hidden transition-shadow duration-500 ${outerBorderClass}`}
+                      style={{ boxShadow: outerAuraShadow }}
+                    >
                       {/* Dark glowing doorway interior behind the door */}
                       <div
-                        className="absolute inset-0 rounded-t-full bg-gradient-to-b from-black via-[#0d0e11] to-black flex items-center justify-center"
+                        className="absolute inset-0 rounded-t-full bg-gradient-to-b from-black via-[#0a0807] to-black flex items-center justify-center"
                         style={{
-                          boxShadow: isHovered
-                            ? `inset 0 0 35px ${cat.shadowColor}`
-                            : "inset 0 0 15px rgba(0,0,0,0.9)",
+                          boxShadow: isDoorCracking
+                            ? `inset 0 0 42px ${cat.shadowColor}`
+                            : "inset 0 0 18px rgba(0,0,0,0.95)",
                         }}
                       >
                         <div
-                          className="w-16 h-40 rounded-full blur-xl opacity-0 group-hover:opacity-40 transition-opacity duration-500"
+                          className="w-20 h-44 rounded-full blur-xl opacity-0 group-hover:opacity-50 transition-opacity duration-500"
                           style={{ backgroundColor: cat.lightAccent }}
                         />
                       </div>
@@ -803,52 +839,110 @@ export default function DoorsPortal() {
                           rotateY: doorRotation,
                         }}
                         transition={{
-                          type: "spring",
-                          stiffness: 260,
-                          damping: 24,
+                          duration: reducedMotion ? 0.22 : transitionPhase === "returning" ? 0.45 : 0.85,
+                          ease: [0.22, 1, 0.36, 1],
                         }}
                         style={{
                           transformOrigin: "left center",
                           transformStyle: "preserve-3d",
-                          backgroundColor: cat.doorColor,
+                          background: doorSurfaceGradient,
+                          boxShadow: isThisActiveDoor && transitionPhase === "entering"
+                            ? `inset -24px 0 55px ${cat.shadowColor}, 0 0 48px ${cat.shadowColor}`
+                            : cat.id === "certificates"
+                            ? "inset 0 0 32px rgba(249, 115, 22, 0.28)"
+                            : "inset 0 2px 22px rgba(255, 215, 130, 0.2)",
                         }}
-                        className="relative w-full h-full rounded-t-full shadow-[0_10px_25px_rgba(0,0,0,0.8)] border border-white/10 flex flex-col items-center justify-between py-12 px-3 overflow-hidden"
+                        className="relative w-full h-full rounded-t-full shadow-[0_10px_25px_rgba(0,0,0,0.85)] border border-amber-500/25 flex flex-col items-center justify-end pb-14 px-3 overflow-hidden"
                       >
-                        <div className="absolute inset-0 bg-gradient-to-b from-white/[0.08] via-transparent to-black/30 pointer-events-none" />
-                        <div className="w-3/4 aspect-[1/1.5] rounded-t-full border border-white/15 pointer-events-none mt-2" />
+                        {/* Intricate Ancient Runes, Scrollwork & Energy Line SVG Overlay */}
+                        <svg
+                          viewBox="0 0 200 400"
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 w-full h-full gate-rune-pulse"
+                          fill="none"
+                        >
+                          {/* Ornate outer arch trim & geometric filigree */}
+                          <path
+                            d="M16 392 L16 120 A84 84 0 0 1 184 120 L184 392"
+                            stroke={cat.id === "certificates" ? "rgba(249,115,22,0.45)" : "rgba(251,191,36,0.38)"}
+                            strokeWidth="1.5"
+                          />
+                          <path
+                            d="M24 392 L24 124 A76 76 0 0 1 176 124 L176 392"
+                            stroke={cat.id === "certificates" ? "rgba(251,146,60,0.28)" : "rgba(254,240,138,0.25)"}
+                            strokeWidth="1"
+                            strokeDasharray="4 4"
+                          />
 
-                        {/* Gold Nameplate Plaque at Eye-Level */}
-                        <div className="relative z-10 w-full max-w-[170px] py-2 px-2.5 rounded bg-gradient-to-r from-[#eab308] via-[#fde047] to-[#ca8a04] shadow-[0_4px_12px_rgba(0,0,0,0.7),inset_0_1px_1px_rgba(255,255,255,0.6)] border border-[#a16207] text-center my-auto">
-                          <span className="font-extrabold text-[10px] sm:text-[11px] uppercase tracking-wider text-[#422006] font-mono block truncate drop-shadow-sm">
-                            {cat.name}
-                          </span>
-                        </div>
+                          {/* Keystone sigil at the top arch */}
+                          <polygon
+                            points="100,24 108,38 100,52 92,38"
+                            stroke={cat.id === "certificates" ? "#fb923c" : "#fde047"}
+                            strokeWidth="1.2"
+                            fill={cat.id === "certificates" ? "rgba(249,115,22,0.18)" : "rgba(251,191,36,0.2)"}
+                          />
+                          <circle
+                            cx="100"
+                            cy="95"
+                            r="26"
+                            stroke={cat.id === "certificates" ? "rgba(249,115,22,0.35)" : "rgba(253,224,71,0.26)"}
+                            strokeWidth="1"
+                            strokeDasharray="3 3"
+                          />
 
-                        {/* Brass Metallic Handle & Keyhole on Right */}
-                        <div className="absolute right-3.5 top-[58%] -translate-y-1/2 flex flex-col items-center gap-1.5 z-10">
-                          <div className="w-7 h-2.5 rounded-full bg-gradient-to-r from-[#fef08a] via-[#eab308] to-[#ca8a04] shadow-[0_2px_6px_rgba(0,0,0,0.7)] border border-[#854d0e]" />
-                          <div className="w-2.5 h-3.5 rounded-sm bg-gradient-to-b from-[#eab308] to-[#854d0e] flex items-center justify-center p-0.5 shadow-sm">
-                            <div className="w-1 h-1.5 bg-[#422006] rounded-full" />
+                          {/* Runic energy lines & ancient glyphs down the center/sides */}
+                          <path
+                            d="M100 66 L100 228 M72 130 L100 156 L128 130 M68 186 L100 212 L132 186"
+                            stroke={cat.id === "certificates" ? "rgba(251,146,60,0.42)" : "rgba(254,243,199,0.24)"}
+                            strokeWidth="1.1"
+                          />
+                          <path
+                            d="M42 155 L52 165 L42 175 M158 155 L148 165 L158 175 M42 225 L52 235 L42 245 M158 225 L148 235 L158 245"
+                            stroke={cat.id === "certificates" ? "rgba(249,115,22,0.5)" : "rgba(251,191,36,0.34)"}
+                            strokeWidth="1.2"
+                          />
+                        </svg>
+
+                        {/* Lower-third metallic textured bar + ornate glowing golden handle on right */}
+                        <div className="relative z-10 w-full max-w-[180px] mb-4">
+                          {/* Ornate glowing golden handle on the right side of the bar */}
+                          <div className="absolute right-1.5 -top-4 flex items-center gap-1 z-20">
+                            <div className="w-6 h-2 rounded-full bg-gradient-to-r from-[#fef08a] via-[#fbbf24] to-[#b45309] shadow-[0_0_12px_rgba(251,191,36,0.95)] border border-[#fef3c7]/75 flex items-center justify-end pr-0.5">
+                              <span className="w-1 h-1 rounded-full bg-white/90" />
+                            </div>
+                          </div>
+
+                          <div
+                            className={`w-full py-1.5 px-3 rounded-[4px] border text-center backdrop-blur-sm ${barStyle}`}
+                          >
+                            <span
+                              className={`font-semibold text-[10px] sm:text-[11px] uppercase tracking-[0.22em] block truncate ${
+                                cat.id === "certificates"
+                                  ? "text-orange-300 drop-shadow-[0_0_8px_rgba(249,115,22,0.85)]"
+                                  : "drop-shadow-[0_0_6px_rgba(251,191,36,0.5)]"
+                              }`}
+                            >
+                              {cat.name}
+                            </span>
                           </div>
                         </div>
-
-                        <div className="w-3/4 h-24 rounded-b-xl border border-white/15 pointer-events-none" />
                       </motion.div>
                     </div>
 
-                    {/* Bottom Label below door */}
-                    <div className="mt-5 text-center">
-                      <span className="text-sm font-semibold text-white tracking-wide group-hover:text-amber-400 transition-colors">
+                    {/* Bottom Golden-Orange Glowing Labels */}
+                    <div className="mt-4 text-center">
+                      <span className="text-sm font-semibold text-amber-200 tracking-wide drop-shadow-[0_0_10px_rgba(245,158,11,0.55)] group-hover:text-amber-300 transition-colors">
                         {cat.name}
                       </span>
-                      <span className="block text-[11px] font-mono text-[#A1A1AA] mt-0.5">
+                      <span className="block text-[11px] font-mono text-amber-400/75 mt-0.5 drop-shadow-[0_0_8px_rgba(245,158,11,0.45)]">
                         Click to enter ➔
                       </span>
                     </div>
                   </div>
                 );
               })}
-            </div>
+          </div>
+        </div>
       </motion.div>
 
       {/* Featured Isabella project shown below the doors on the landing view */}
@@ -864,15 +958,17 @@ export default function DoorsPortal() {
                 loop
                 muted={!isProjectVideoRevealed}
                 playsInline
-                preload="metadata"
-                className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${isProjectVideoRevealed ? "blur-0" : "scale-[1.01] blur-[2px]"}`}
+                preload="auto"
+                className={`absolute inset-0 h-full w-full object-cover transition-all duration-500 ${
+                  isProjectVideoRevealed ? "blur-0 scale-100" : "scale-[1.02] blur-[3px]"
+                }`}
               />
               {!isProjectVideoRevealed && (
-                <div className="absolute inset-0 flex items-center justify-center bg-black/20">
+                <div className="absolute inset-0 flex items-center justify-center bg-black/25">
                   <button
                     type="button"
                     onClick={() => setIsProjectVideoRevealed(true)}
-                    className="animate-pulse rounded-full border border-amber-200/80 bg-amber-500 px-7 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-black shadow-[0_0_30px_rgba(245,158,11,0.65)] transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300"
+                    className="animate-pulse rounded-full border border-amber-200/80 bg-amber-500 px-7 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-black shadow-[0_0_30px_rgba(245,158,11,0.65)] transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 cursor-pointer"
                     aria-label="Play Isabella AI project video"
                   >
                     ▶ Play video
@@ -927,19 +1023,42 @@ export default function DoorsPortal() {
       {/* =========================================================================
          SCREEN 2: 100% LOCKED LEFT PANEL + INDEPENDENT SCROLLING RIGHT PANEL
          ========================================================================= */}
+      {/* Matte black threshold veil: fades up at the doorway and clears over the room reveal. */}
+      <motion.div
+        aria-hidden="true"
+        className="fixed inset-0 z-[150] bg-black pointer-events-none"
+        initial={false}
+        animate={{
+          opacity: transitionPhase === "threshold" || transitionPhase === "void" || transitionPhase === "exit-void" ? 1 : 0,
+        }}
+        transition={{
+          duration: reducedMotion ? 0.22 : transitionPhase === "revealing" || transitionPhase === "returning" ? DOOR_TRANSITION_TIMING.contentReveal / 1000 : DOOR_TRANSITION_TIMING.veilFade / 1000,
+          ease: "easeOut",
+        }}
+        style={{ willChange: transitionPhase === "threshold" || transitionPhase === "void" || transitionPhase === "revealing" || transitionPhase === "exit-void" || transitionPhase === "returning" ? "opacity" : "auto" }}
+      />
+
       <AnimatePresence>
-        {(transitionPhase === "zooming-in" || transitionPhase === "inside") && (
+        {["entering", "threshold", "void", "revealing", "inside", "exit-void"].includes(transitionPhase) && (
           <motion.div
             key="inside-door-showcase"
             initial={{ opacity: 0 }}
-            animate={{ opacity: transitionPhase === "inside" ? 1 : 0 }}
+            animate={{ opacity: transitionPhase === "exit-void" ? 0 : transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.35, ease: "easeOut" }}
-            className="fixed inset-0 z-[100] w-screen h-screen overflow-hidden flex flex-col bg-[#141416] select-none"
-            style={{ pointerEvents: transitionPhase === "inside" ? "auto" : "none" }}
+            transition={{ duration: reducedMotion ? 0.22 : 0.55, ease: "easeOut" }}
+            className="fixed inset-0 z-[100] w-screen h-screen overflow-hidden flex flex-col pt-16 sm:pt-20 bg-[#050505] select-none"
+            style={{ pointerEvents: transitionPhase === "inside" || transitionPhase === "revealing" ? "auto" : "none" }}
           >
+            {/* Fiery sparks behind Projects, Certificates & Experience cards/images */}
+            <MagicalFoliage variant="ambient" zIndex={5} />
+
             {/* Top Bar with Category Breadcrumbs & Links */}
-            <div className="h-16 shrink-0 border-b border-white/10 px-6 sm:px-12 flex items-center justify-between z-30 bg-[#141416]/95 backdrop-blur-md">
+            <motion.div
+              className="h-14 shrink-0 border-b border-white/10 px-6 sm:px-12 flex items-center justify-between z-30 bg-[#080808]/95 backdrop-blur-md"
+              initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
+              animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 28, filter: transitionPhase === "revealing" || transitionPhase === "inside" ? "blur(0px)" : "blur(8px)" }}
+              transition={{ duration: reducedMotion ? 0.22 : 0.42, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 3, ease: "easeOut" }}
+            >
               {/* Breadcrumb */}
               <div className="flex items-center gap-2 text-xs font-mono text-[#A1A1AA]">
                 <button
@@ -953,8 +1072,6 @@ export default function DoorsPortal() {
                 <span className="text-amber-400 font-bold uppercase tracking-wider">
                   {activeCategory.name}
                 </span>
-                <span>/</span>
-                <span className="text-neutral-400">Timeline</span>
               </div>
 
               {/* Category Switcher Pills */}
@@ -979,16 +1096,19 @@ export default function DoorsPortal() {
                   </button>
                 ))}
               </div>
-            </div>
+            </motion.div>
 
             {/* Split Screen Container: 50/50 Balanced Center Split */}
-            <div className="flex-1 grid grid-cols-1 lg:grid-cols-2 h-[calc(100vh-4rem)] overflow-hidden relative">
+            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 overflow-hidden relative">
               
               {/* =====================================================================
                  LEFT COLUMN: 100% STATIC, BOLTED IN PLACE (EXACT 50% WIDTH)
                  ===================================================================== */}
-              <div
+              <motion.div
                 className="h-full overflow-hidden flex flex-col justify-center p-3 sm:p-4 lg:p-6 border-r border-white/10 select-none relative z-20 bg-[#121214]"
+                initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18, scale: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0.96 }}
+                transition={{ duration: reducedMotion ? 0.22 : 0.46, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger, ease: "easeOut" }}
               >
                 {activeCategory.id === "experience" ? (
                   /* Left Card (Simplified): Immersive Full Photograph Card (Replacing previous signboard/indicators) */
@@ -1005,15 +1125,6 @@ export default function DoorsPortal() {
 
                       {/* Faint Golden Glow Highlights */}
                       <div className="pointer-events-none absolute -inset-1 rounded-2xl bg-gradient-to-tr from-amber-500/15 via-transparent to-amber-500/15 blur-sm" />
-
-                      {/* Subtle Bottom Caption Pill */}
-                      <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between px-4 py-2.5 rounded-xl bg-black/85 backdrop-blur-md border border-white/10 shadow-2xl">
-                        <div className="flex items-center gap-2">
-                          <span className="w-2.5 h-2.5 rounded-full bg-[#F59E0B] animate-pulse shadow-[0_0_10px_#F59E0B]" />
-                          <span className="text-xs sm:text-sm font-mono font-bold text-white tracking-wide">Macenza Internship Award</span>
-                        </div>
-                        <span className="text-xs font-mono text-amber-400 font-semibold">July — Oct 2026</span>
-                      </div>
                     </div>
                   </div>
                 ) : (
@@ -1237,7 +1348,12 @@ export default function DoorsPortal() {
                     </div>
 
                     {/* Bottom Section: Back Button in Natural Flow */}
-                    <div className="pt-2 shrink-0">
+                    <motion.div
+                      className="pt-2 shrink-0"
+                      initial={{ opacity: 0, y: 18 }}
+                      animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18 }}
+                      transition={{ duration: reducedMotion ? 0.22 : 0.38, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 4, ease: "easeOut" }}
+                    >
                       <button
                         onClick={handleBackToDoors}
                         className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-black/90 hover:bg-black px-6 py-3 sm:px-7 sm:py-3 text-xs sm:text-sm font-mono font-bold text-white backdrop-blur-2xl shadow-[0_12px_36px_rgba(0,0,0,0.9)] hover:border-amber-400/60 hover:text-amber-300 transition-all hover:scale-105 active:scale-95 cursor-pointer"
@@ -1245,20 +1361,23 @@ export default function DoorsPortal() {
                         <ArrowLeft className="w-4 h-4 text-[#F59E0B]" />
                         <span>← Back to the doors</span>
                       </button>
-                    </div>
+                    </motion.div>
                   </div>
                 </div>
-              </div>
-            )}
-              </div>
+                </div>
+              )}
+              </motion.div>
 
               {/* =====================================================================
                  RIGHT COLUMN: INDEPENDENT SCROLLABLE VIEWPORT (EXACT 50% WIDTH)
                  ===================================================================== */}
-              <div
+              <motion.div
                 ref={rightScrollContainerRef}
                 data-lenis-prevent
                 className="h-full overflow-y-auto overscroll-contain pl-3 sm:pl-4 pr-3 sm:pr-5 lg:pr-6 relative z-10"
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18 }}
+                transition={{ duration: reducedMotion ? 0.22 : 0.46, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 2, ease: "easeOut" }}
                 style={{
                   scrollbarWidth: "none",
                   msOverflowStyle: "none",
@@ -1271,8 +1390,13 @@ export default function DoorsPortal() {
                     const isActive = idx === activeMilestoneIndex;
 
                     return (
-                      <div
+                      <DarkRevealItem
                         key={milestone.id}
+                        root={rightScrollContainerRef}
+                        threshold={0.22}
+                        delay={idx === 0 ? 0 : 0.09}
+                      >
+                      <div
                         data-milestone-index={idx}
                         ref={(el) => {
                           cardRefs.current[milestone.id] = el;
@@ -1505,10 +1629,11 @@ export default function DoorsPortal() {
                           </div>
                         </div>
                       </div>
+                      </DarkRevealItem>
                     );
                   })}
                 </div>
-              </div>
+              </motion.div>
             </div>
           </motion.div>
         )}
