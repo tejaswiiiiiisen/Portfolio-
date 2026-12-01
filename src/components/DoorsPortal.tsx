@@ -1346,16 +1346,6 @@ export default function DoorsPortal() {
                             </div>
                           )}
 
-                          {/* Top-Left Rounded Dark-Amber Pill Badge + Step Counter */}
-                          <div className="flex items-center gap-2 mb-2 relative z-10">
-                            <span className="bg-amber-500/10 text-amber-400 border border-amber-500/25 text-[10px] sm:text-[11px] font-semibold px-2.5 py-0.5 rounded-full font-mono uppercase tracking-wider">
-                              {milestone.dateRange}
-                            </span>
-                            <span className="text-[10px] sm:text-[11px] font-mono text-neutral-400 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-full">
-                              {milestone.stepNumber} / {milestones.length < 10 ? `0${milestones.length}` : milestones.length}
-                            </span>
-                          </div>
-
                           {/* White Card Title (Bold & crisp) */}
                           <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight leading-snug relative z-10 max-w-lg">
                             {milestone.role}
