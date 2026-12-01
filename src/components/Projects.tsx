@@ -2,7 +2,7 @@
 
 import React, { lazy, memo, Suspense, useCallback, useState } from "react";
 import { motion } from "framer-motion";
-import { asset } from "@/utils/assetPath";
+import { asset } from "@/lib/assetPath";
 import {
   ExternalLink,
   Github,
@@ -212,7 +212,7 @@ export default function Projects() {
       <div className="relative mx-auto max-w-7xl">
         <div className="relative mb-12 min-h-[300px] overflow-hidden rounded-3xl border border-amber-400/25 bg-black sm:min-h-[380px]">
           <img
-            src={asset("/projects/hotel-team.jpg")}
+            src={asset("/images/projects/hotel-team.jpg")}
             alt="Hotel staff managing guest services"
             className="absolute inset-0 h-full w-full object-cover object-center"
           />

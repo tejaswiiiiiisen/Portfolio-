@@ -2,7 +2,7 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { asset } from "@/utils/assetPath";
+import { asset } from "@/lib/assetPath";
 import {
   ArrowLeft,
   Calendar,
@@ -61,7 +61,7 @@ export const doorCategories: DoorCategory[] = [
         stepNumber: "01",
         role: "HRMS (Human Resource Management System)",
         company: "CENTRALIZED HR MANAGEMENT PLATFORM // FULL-STACK",
-        image: "/projects/hrms-preview.jpg",
+        image: "/images/projects/hrms-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/HRMS-project-/",
         bullets: [
@@ -78,7 +78,7 @@ export const doorCategories: DoorCategory[] = [
         stepNumber: "02",
         role: "Whitelabeling (Website Customization Platform)",
         company: "WHITE-LABEL CMS & NO-CODE ENGINE // FULL-STACK",
-        image: "/projects/whitelabeling-preview.jpg",
+        image: "/images/projects/whitelabeling-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/WhiteLabeling/",
         bullets: [
@@ -95,7 +95,7 @@ export const doorCategories: DoorCategory[] = [
         stepNumber: "03",
         role: "Hotel Management System",
         company: "CENTRALIZED MULTI-HOTEL PLATFORM // FULL-STACK",
-        image: "/projects/hotel-team.jpg",
+        image: "/images/projects/hotel-team.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/Hotel-Management-System/#/login",
         bullets: [
@@ -112,7 +112,7 @@ export const doorCategories: DoorCategory[] = [
         stepNumber: "04",
         role: "Smart Salon Management System",
         company: "SALON OPERATIONS & APPOINTMENT SCHEDULER // FULL-STACK",
-        image: "/projects/smart-salon-preview.jpg",
+        image: "/images/projects/smart-salon-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/Nexora-Hair-Studio/",
         bullets: [
@@ -129,7 +129,7 @@ export const doorCategories: DoorCategory[] = [
         stepNumber: "05",
         role: "BookStore (Online Book Shopping Platform)",
         company: "E-COMMERCE & DIGITAL BOOKSTORE // FULL-STACK",
-        image: "/projects/bookstore-preview.jpg",
+        image: "/images/projects/bookstore-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/BookStore/",
         bullets: [
@@ -146,7 +146,7 @@ export const doorCategories: DoorCategory[] = [
         stepNumber: "06",
         role: "Laptop Assistant (Smart Desktop AI Agent)",
         company: "INTELLIGENT DESKTOP AUTOMATION // AI & PYTHON",
-        image: "/projects/laptop-assistant-preview.jpg",
+        image: "/images/projects/laptop-assistant-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswisen.dev",
         youtubeUrl: "https://youtu.be/mbvlXdWlE0U",
@@ -164,7 +164,7 @@ export const doorCategories: DoorCategory[] = [
         stepNumber: "07",
         role: "Malik Brother",
         company: "FOOD DELIVERY & HOME SERVICES // MULTI-SERVICE PLATFORM",
-        image: "/projects/malik-brothers-preview.jpg",
+        image: "/images/projects/malik-brothers-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen/Malik-brothers",
         liveUrl: "https://tejaswiiiiiisen.github.io/Malik-brothers/",
         bullets: [
@@ -179,7 +179,7 @@ export const doorCategories: DoorCategory[] = [
         stepNumber: "08",
         role: "Netflix Streaming Platform",
         company: "MOVIES & SERIES // STREAMING EXPERIENCE",
-        image: "/projects/netflix-preview.svg",
+        image: "/images/projects/netflix-preview.svg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/Netflixx-/",
         bullets: [
@@ -209,7 +209,7 @@ export const doorCategories: DoorCategory[] = [
         stepNumber: "10",
         role: "Hostel Management System",
         company: "CENTRALIZED HOSTEL OPERATIONS // MANAGEMENT PLATFORM",
-        image: "/projects/hostel.jpg",
+        image: "/images/projects/hostel.jpg",
         bullets: [
           "Hostel Management System is a smart platform designed to simplify hostel operations by managing student records, room allocation, fee payments, attendance, and daily activities. It helps hostel administrators track room availability, monitor student details, manage payments, and handle overall hostel operations through a single centralized dashboard.",
         ],
@@ -248,9 +248,9 @@ export const doorCategories: DoorCategory[] = [
           "Engineered REST API controllers and optimized data serialization pipeline for high-volume financial transactions.",
           "Credential ID: 2AnFWEwWqB5LT73Zp // Issued by Forage.",
         ],
-        image: "/certificates/jpmorgan-swe.png",
+        image: "/images/certificates/jpmorgan-swe.png",
         linkedinUrl: "https://www.linkedin.com/feed/foryou/",
-        liveUrl: "/certificates/jpmorgan-swe.png",
+        liveUrl: "/images/certificates/jpmorgan-swe.png",
       },
       {
         id: "cert-02",
@@ -265,9 +265,9 @@ export const doorCategories: DoorCategory[] = [
           "Designed resilient relational database schemas and automated data munging pipelines for high-throughput retail inventory.",
           "Credential ID: 3cM8MmrSongftMEXq // Issued by Forage.",
         ],
-        image: "/certificates/walmart-advanced-swe.jpg",
+        image: "/images/certificates/walmart-advanced-swe.jpg",
         linkedinUrl: "https://www.linkedin.com/feed/foryou/",
-        liveUrl: "/certificates/walmart-advanced-swe.jpg",
+        liveUrl: "/images/certificates/walmart-advanced-swe.jpg",
       },
       {
         id: "cert-03",
@@ -282,9 +282,9 @@ export const doorCategories: DoorCategory[] = [
           "Executed rigorous unit testing (Cover Your Code!), refined client requests, and authored standard pull requests.",
           "Credential ID: 9XmNTWMF85sGxbobc // Issued by Forage.",
         ],
-        image: "/certificates/commonwealth-bank-swe.png",
+        image: "/images/certificates/commonwealth-bank-swe.png",
         linkedinUrl: "https://www.linkedin.com/feed/foryou/",
-        liveUrl: "/certificates/commonwealth-bank-swe.png",
+        liveUrl: "/images/certificates/commonwealth-bank-swe.png",
       },
       {
         id: "cert-04",
@@ -299,9 +299,9 @@ export const doorCategories: DoorCategory[] = [
           "Analyzed high-dimensional business data to identify statistical anomalies and compliance risk indicators.",
           "Credential ID: BjwAXGAKpXQqzdu8 // Issued by Forage.",
         ],
-        image: "/certificates/deloitte-data-analytics.png",
+        image: "/images/certificates/deloitte-data-analytics.png",
         linkedinUrl: "https://www.linkedin.com/feed/foryou/",
-        liveUrl: "/certificates/deloitte-data-analytics.png",
+        liveUrl: "/images/certificates/deloitte-data-analytics.png",
       },
       {
         id: "cert-05",
@@ -316,9 +316,9 @@ export const doorCategories: DoorCategory[] = [
           "Implemented model evaluation benchmarks, bias detection, and production latency optimization.",
           "Credential Verified: Public Google Cloud Profile for Tejaswi Sen.",
         ],
-        image: "/certificates/google-cloud-mlops.png",
+        image: "/images/certificates/google-cloud-mlops.png",
         linkedinUrl: "https://www.linkedin.com/feed/foryou/",
-        liveUrl: "/certificates/google-cloud-mlops.png",
+        liveUrl: "/images/certificates/google-cloud-mlops.png",
       },
       {
         id: "cert-06",
@@ -333,9 +333,9 @@ export const doorCategories: DoorCategory[] = [
           "Architected token-efficient agent workflows across state-of-the-art foundation models on AWS Bedrock.",
           "Credential Verified: AWS Training & Certification Directorate.",
         ],
-        image: "/certificates/aws-prompt-engineering.jpg",
+        image: "/images/certificates/aws-prompt-engineering.jpg",
         linkedinUrl: "https://www.linkedin.com/feed/foryou/",
-        liveUrl: "/certificates/aws-prompt-engineering.jpg",
+        liveUrl: "/images/certificates/aws-prompt-engineering.jpg",
       },
       {
         id: "cert-07",
@@ -350,9 +350,9 @@ export const doorCategories: DoorCategory[] = [
           "Constructed GitHub Action CI/CD deployment workflows with multi-stage automated build checks.",
           "Credential ID: gwSbQz9taYDgdM42q // Issued by Forage.",
         ],
-        image: "/certificates/datacom-cloud.jpg",
+        image: "/images/certificates/datacom-cloud.jpg",
         linkedinUrl: "https://www.linkedin.com/feed/foryou/",
-        liveUrl: "/certificates/datacom-cloud.jpg",
+        liveUrl: "/images/certificates/datacom-cloud.jpg",
       },
       {
         id: "cert-08",
@@ -367,9 +367,9 @@ export const doorCategories: DoorCategory[] = [
           "Actively led operational workflows, coordinated cross-functional meetings, and maintained stellar communications.",
           "Certificate No.: MAC/CET/2026/26 // Signed by HR Manager Divya Gahlot.",
         ],
-        image: "/certificates/macenza-internship.jpg",
+        image: "/images/certificates/macenza-internship.jpg",
         linkedinUrl: "https://www.linkedin.com/feed/foryou/",
-        liveUrl: "/certificates/macenza-internship.jpg",
+        liveUrl: "/images/certificates/macenza-internship.jpg",
       },
       {
         id: "cert-09",
@@ -384,9 +384,9 @@ export const doorCategories: DoorCategory[] = [
           "Engaged in advanced sessions covering full-site editing, modern PHP/Gutenberg architectures, and open-source contributions.",
           "Awarded with appreciation by Lead Organizer Anand Upadhyay.",
         ],
-        image: "/certificates/wordcamp-rajasthan.jpg",
+        image: "/images/certificates/wordcamp-rajasthan.jpg",
         linkedinUrl: "https://www.linkedin.com/feed/foryou/",
-        liveUrl: "/certificates/wordcamp-rajasthan.jpg",
+        liveUrl: "/images/certificates/wordcamp-rajasthan.jpg",
       },
     ],
   },
@@ -412,9 +412,9 @@ export const doorCategories: DoorCategory[] = [
           "I also worked on E-commerce Development, Admin Dashboard Development, REST API Development, Database Management, User Authentication & Authorization, and Responsive Web Design. My responsibilities involved developing frontend interfaces, implementing backend functionality, integrating APIs, managing databases, handling user roles and permissions, and troubleshooting technical issues.",
           "I gained practical exposure to the software development lifecycle, project structuring, debugging, and understanding business requirements. This internship helped me strengthen my technical knowledge, improve my problem-solving abilities, and gain experience in building functional, scalable, and user-friendly web applications.",
         ],
-        image: "/experience/macenza-internship-ceremony.jpg",
+        image: "/images/experience/macenza-internship-ceremony.jpg",
         linkedinUrl: "https://www.linkedin.com/feed/foryou/",
-        liveUrl: "/certificates/macenza-internship.jpg",
+        liveUrl: "/images/certificates/macenza-internship.jpg",
       },
       {
         id: "exp-macenza-modules",
@@ -461,7 +461,7 @@ export const doorCategories: DoorCategory[] = [
           },
         ],
         linkedinUrl: "https://www.linkedin.com/feed/foryou/",
-        liveUrl: "/certificates/macenza-internship.jpg",
+        liveUrl: "/images/certificates/macenza-internship.jpg",
       },
     ],
   },
@@ -858,7 +858,7 @@ export default function DoorsPortal() {
           <div className="flex flex-col overflow-hidden rounded-[28px] border border-amber-400/35 bg-[#09090b] shadow-[0_0_35px_rgba(245,158,11,0.12),0_24px_70px_rgba(0,0,0,0.65)]">
             <div className="relative block aspect-video min-h-[240px] overflow-hidden bg-black ring-1 ring-inset ring-amber-300/20 lg:aspect-auto lg:flex-1">
               <video
-                src="/isabella-project.mp4"
+                src={asset("/videos/isabella-project.mp4")}
                 aria-label="Isabella AI desktop voice assistant project video"
                 autoPlay
                 loop
@@ -995,7 +995,7 @@ export default function DoorsPortal() {
                   <div className="relative w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-500/30 bg-[#0E0E12] shadow-[0_0_35px_rgba(245,158,11,0.22),0_20px_50px_rgba(0,0,0,0.95)] flex flex-col justify-between group p-2.5 sm:p-3.5">
                     <div className="relative w-full h-full rounded-xl sm:rounded-2xl overflow-hidden bg-black flex items-center justify-center">
                       <img
-                        src={asset("/experience/macenza-internship-ceremony.jpg")}
+                        src={asset("/images/experience/macenza-internship-ceremony.jpg")}
                         alt="Macenza Internship Certificate Ceremony"
                         className="w-full h-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
                       />
@@ -1341,7 +1341,7 @@ export default function DoorsPortal() {
                           {milestone.id.startsWith("exp-macenza") && (
                             <div className="absolute top-5 right-6 sm:top-6 sm:right-8 z-20">
                               <div className="w-28 sm:w-36 h-12 sm:h-14 rounded-2xl bg-white/95 p-2 shadow-[0_0_24px_rgba(37,99,235,0.45)] border border-blue-400/40 flex items-center justify-center hover:scale-105 transition-transform">
-                                <img src={asset("/experience/macenza-logo.png")} alt="Macenza" className="w-full h-full object-contain" />
+                                <img src={asset("/images/experience/macenza-logo.png")} alt="Macenza" className="w-full h-full object-contain" />
                               </div>
                             </div>
                           )}

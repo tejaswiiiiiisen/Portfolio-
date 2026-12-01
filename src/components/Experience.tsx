@@ -3,7 +3,7 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { Cpu, Terminal, Zap, ShieldCheck, Box, Activity } from "lucide-react";
-import { asset } from "@/utils/assetPath";
+import { asset } from "@/lib/assetPath";
 
 export default function Experience() {
   const capabilities = [
@@ -42,7 +42,7 @@ export default function Experience() {
       period: "JUL 2026 — OCT 2026",
       role: "Full Stack Developer Intern (90 Days)",
       company: "Macenza",
-      logo: "/experience/macenza-logo.png",
+      logo: "/images/experience/macenza-logo.png",
       detail:
         "Worked as a Full Stack Developer Intern at Macenza for 3 months (90 days), from July 2026 to October 2026. Gained hands-on experience developing real-world web applications including an HRMS (Human Resource Management System) and Hotel Management System. Contributed across E-commerce Development, Admin Dashboard Development, REST APIs, Database Management, User Authentication & Authorization, and Responsive Web Design. Handled frontend interfaces, backend functionality, API integrations, and troubleshooting technical issues throughout the SDLC.",
     },

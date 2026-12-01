@@ -3,7 +3,7 @@
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Github, Play, ArrowRight, ArrowLeft, ExternalLink, ChevronDown, Bot, Sparkles, Layers, Youtube } from "lucide-react";
-import { asset } from "@/utils/assetPath";
+import { asset } from "@/lib/assetPath";
 
 interface FeaturedProject {
   id: string;
@@ -28,7 +28,7 @@ const featuredProjectsList: FeaturedProject[] = [
     titleWhite: "HRMS",
     titleOrange: "PLATFORM",
     subtitle: "Centralized human resource management & workforce operations platform",
-    image: "/projects/hrms-preview.jpg",
+    image: "/images/projects/hrms-preview.jpg",
     accentColor: "#ff7a18",
     glowColor: "rgba(255, 122, 24, 0.5)",
     tags: ["Stack // MERN", "HRMS // Enterprise", "Auth // RBAC"],
@@ -41,7 +41,7 @@ const featuredProjectsList: FeaturedProject[] = [
     titleWhite: "WHITELABELING",
     titleOrange: "ENGINE",
     subtitle: "Brand customization platform supporting code and no-code website modification",
-    image: "/projects/whitelabeling-preview.jpg",
+    image: "/images/projects/whitelabeling-preview.jpg",
     accentColor: "#38bdf8",
     glowColor: "rgba(56, 189, 248, 0.5)",
     tags: ["Engine // No-Code", "CMS // Multi-Tenant", "Core // Next.js"],
@@ -54,7 +54,7 @@ const featuredProjectsList: FeaturedProject[] = [
     titleWhite: "HOTEL",
     titleOrange: "MANAGEMENT",
     subtitle: "Centralized multi-property hotel operations & real-time booking dashboard",
-    image: "/projects/hotel-management-preview.jpg",
+    image: "/images/projects/hotel-management-preview.jpg",
     accentColor: "#f59e0b",
     glowColor: "rgba(245, 158, 11, 0.5)",
     tags: ["Operations // Multi-Hotel", "POS // Bookings", "Core // Full-Stack"],
@@ -67,7 +67,7 @@ const featuredProjectsList: FeaturedProject[] = [
     titleWhite: "SMART",
     titleOrange: "SALON",
     subtitle: "Modern platform designed to simplify and manage daily salon operations",
-    image: "/projects/smart-salon-preview.jpg",
+    image: "/images/projects/smart-salon-preview.jpg",
     accentColor: "#ec4899",
     glowColor: "rgba(236, 72, 153, 0.5)",
     tags: ["Operations // Salon", "Booking // Scheduling", "Core // Full-Stack"],
@@ -80,7 +80,7 @@ const featuredProjectsList: FeaturedProject[] = [
     titleWhite: "BOOKSTORE",
     titleOrange: "PLATFORM",
     subtitle: "Online book shopping platform to explore, search, and purchase favourite titles",
-    image: "/projects/bookstore-preview.jpg",
+    image: "/images/projects/bookstore-preview.jpg",
     accentColor: "#d97706",
     glowColor: "rgba(217, 119, 6, 0.5)",
     tags: ["E-Commerce // Books", "Catalog // Search", "Core // Full-Stack"],
@@ -93,7 +93,7 @@ const featuredProjectsList: FeaturedProject[] = [
     titleWhite: "LAPTOP",
     titleOrange: "ASSISTANT",
     subtitle: "All-in-one smart desktop assistant for calls, messaging, automation & laptop operations",
-    image: "/projects/laptop-assistant-preview.jpg",
+    image: "/images/projects/laptop-assistant-preview.jpg",
     accentColor: "#f97316",
     glowColor: "rgba(249, 115, 22, 0.5)",
     tags: ["AI // Desktop Agent", "Automation // Python", "Core // Voice & Text"],
@@ -108,7 +108,7 @@ const featuredProjectsList: FeaturedProject[] = [
     titleWhite: "MALIK",
     titleOrange: "BROTHER",
     subtitle: "Food delivery and home services in one convenient platform",
-    image: "/projects/malik-brothers-preview.jpg",
+    image: "/images/projects/malik-brothers-preview.jpg",
     accentColor: "#ff8800",
     glowColor: "rgba(255, 136, 0, 0.5)",
     tags: ["Food Delivery", "Home Services", "On-Demand Platform"],
@@ -121,7 +121,7 @@ const featuredProjectsList: FeaturedProject[] = [
     titleWhite: "AI CHATBOT /",
     titleOrange: "AI CHATE",
     subtitle: "DevConnect autonomous agent collaborative workspace",
-    image: "/projects/aichat-preview.jpg",
+    image: "/images/projects/aichat-preview.jpg",
     accentColor: "#00d2ff",
     glowColor: "rgba(0, 210, 255, 0.5)",
     tags: ["Engine // Gemini API", "Core // Next.js"],

@@ -3,7 +3,7 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { useScroll, useMotionValueEvent } from "framer-motion";
 import Overlay from "./Overlay";
-import { asset } from "@/utils/assetPath";
+import { asset } from "@/lib/assetPath";
 import { cancelFrameTask, scheduleFrameTask } from "@/lib/animationFrame";
 
 interface ScrollyCanvasProps {
@@ -13,7 +13,7 @@ interface ScrollyCanvasProps {
 
 export default function ScrollyCanvas({
   totalFrames = 102,
-  framePathPrefix = "/sequence/frame_",
+  framePathPrefix = "/images/sequence/frame_",
 }: ScrollyCanvasProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);

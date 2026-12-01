@@ -3,7 +3,7 @@
 import React, { memo, useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence, MotionValue } from "framer-motion";
 import { ArrowRight, Github, ExternalLink, Youtube } from "lucide-react";
-import { asset } from "@/utils/assetPath";
+import { asset } from "@/lib/assetPath";
 import { subscribeToFrame } from "@/lib/animationFrame";
 
 export interface ProjectItem {
@@ -34,7 +34,7 @@ export const projects10Data: ProjectItem[] = [
     category: "Full-Stack",
     description:
       "HRMS is a centralized platform designed to simplify HR management by helping HR managers manage employees, attendance, leaves, payroll, and performance while allowing employees to access and manage their daily work activities efficiently.",
-    image: "/projects/hrms-preview.jpg",
+    image: "/images/projects/hrms-preview.jpg",
     tags: ["Stack // MERN", "HRMS // Enterprise", "Auth // JWT", "UI // Tailwind"],
     mockupAccent: "#ff7a18",
     githubUrl: "https://github.com/tejaswiiiiiisen",
@@ -50,7 +50,7 @@ export const projects10Data: ProjectItem[] = [
     category: "Full-Stack",
     description:
       "A smart platform that allows businesses to customize and manage websites under their own brand. It supports both code and no-code customization, enabling developers and non-technical users to modify website content, images, logos, colors, and forms without building everything from scratch.",
-    image: "/projects/whitelabeling-preview.jpg",
+    image: "/images/projects/whitelabeling-preview.jpg",
     tags: ["No-Code // CMS", "Multi-Tenant", "Core // Next.js", "UI // Tailwind"],
     mockupAccent: "#38bdf8",
     githubUrl: "https://github.com/tejaswiiiiiisen",
@@ -66,7 +66,7 @@ export const projects10Data: ProjectItem[] = [
     category: "Full-Stack",
     description:
       "A centralized hotel management platform that allows a single organization to manage multiple hotels from one dashboard. It enables administrators to monitor hotel operations, manage employees, track room availability, handle client details, orders, bookings, check-ins, and check-outs while maintaining complete control over all hotel activities.",
-    image: "/projects/hotel-team.jpg",
+    image: "/images/projects/hotel-team.jpg",
     tags: ["Full-Stack", "Multi-Hotel", "Bookings // POS", "UI // Tailwind"],
     mockupAccent: "#f59e0b",
     githubUrl: "https://github.com/tejaswiiiiiisen",
@@ -82,7 +82,7 @@ export const projects10Data: ProjectItem[] = [
     category: "Full-Stack",
     description:
       "Smart Salon Management System is a modern platform designed to simplify and manage daily salon operations. It helps salon owners manage appointments, customer records, staff details, services, billing, payments, and booking schedules from a single dashboard. The platform makes salon management easier, improves customer experience, tracks business performance, and keeps all salon activities organized and efficient.",
-    image: "/projects/smart-salon-preview.jpg",
+    image: "/images/projects/smart-salon-preview.jpg",
     tags: ["Full-Stack", "Salon Operations", "Billing & Bookings", "UI // Tailwind"],
     mockupAccent: "#ec4899",
     githubUrl: "https://github.com/tejaswiiiiiisen",
@@ -98,7 +98,7 @@ export const projects10Data: ProjectItem[] = [
     category: "Full-Stack",
     description:
       "BookStore is an online book shopping platform where users can explore books, view details, search for their favourite titles, and purchase books through a simple and user-friendly interface.",
-    image: "/projects/bookstore-preview.jpg",
+    image: "/images/projects/bookstore-preview.jpg",
     tags: ["E-Commerce", "Book Catalog", "Cart & Checkout", "UI // Tailwind"],
     mockupAccent: "#d97706",
     githubUrl: "https://github.com/tejaswiiiiiisen",
@@ -114,7 +114,7 @@ export const projects10Data: ProjectItem[] = [
     category: "Full-Stack",
     description:
       "Laptop Assistant is an all-in-one smart desktop assistant designed to handle everyday tasks such as WhatsApp messaging, voice and video calling, sending emails, opening applications, managing files, browsing the internet, setting reminders, and controlling laptop operations through simple voice or text commands.",
-    image: "/projects/laptop-assistant-preview.jpg",
+    image: "/images/projects/laptop-assistant-preview.jpg",
     tags: ["AI Agent", "Python // Automation", "Voice & Chat", "Desktop OS"],
     mockupAccent: "#f97316",
     githubUrl: "https://github.com/tejaswiiiiiisen",
@@ -131,7 +131,7 @@ export const projects10Data: ProjectItem[] = [
     category: "Full-Stack",
     description:
       "Malik Brother is a multi-service platform that allows customers to order food for home delivery and book various home services conveniently. It connects customers with service providers, making everyday needs like food delivery, home maintenance, and other household services accessible through a single platform.",
-    image: "/projects/malik-brothers-preview.jpg",
+    image: "/images/projects/malik-brothers-preview.jpg",
     tags: ["Food Delivery", "Home Services", "Service Marketplace", "On-Demand Platform"],
     mockupAccent: "#ef4444",
     githubUrl: "https://github.com/tejaswiiiiiisen/Malik-brothers",
