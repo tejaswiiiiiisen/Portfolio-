@@ -486,6 +486,7 @@ export default function DoorsPortal() {
   }, []);
   const [isProjectVideoRevealed, setIsProjectVideoRevealed] = useState(false);
   const bodyOverflowRef = useRef<string | null>(null);
+  const touchGestureRef = useRef<{ x: number; y: number; doorId: string } | null>(null);
 
   const doorsContainerRef = useRef<HTMLDivElement | null>(null);
   const rightScrollContainerRef = useRef<HTMLDivElement | null>(null);
@@ -804,9 +805,36 @@ export default function DoorsPortal() {
                     key={cat.id}
                     onMouseEnter={() => setHoveredDoor(cat.id)}
                     onPointerEnter={() => setHoveredDoor(cat.id)}
+                    onPointerMove={() => {
+                      if (hoveredDoor !== cat.id) setHoveredDoor(cat.id);
+                    }}
                     onMouseLeave={() => setHoveredDoor(null)}
+                    onTouchStart={(e) => {
+                      setHoveredDoor(cat.id);
+                      const touch = e.touches[0];
+                      if (touch) {
+                        touchGestureRef.current = { x: touch.clientX, y: touch.clientY, doorId: cat.id };
+                      }
+                    }}
+                    onTouchMove={() => {
+                      if (hoveredDoor !== cat.id) setHoveredDoor(cat.id);
+                    }}
+                    onTouchEnd={(e) => {
+                      const start = touchGestureRef.current;
+                      touchGestureRef.current = null;
+                      if (!start || start.doorId !== cat.id) return;
+                      const touch = e.changedTouches[0];
+                      if (!touch) return;
+                      const dx = Math.abs(touch.clientX - start.x);
+                      const dy = Math.abs(touch.clientY - start.y);
+                      // Open door on tap or horizontal finger swipe anywhere on the door, without hijacking vertical page scroll
+                      if (dy < 16 || dx > dy) {
+                        e.preventDefault();
+                        handleEnterDoor(e as unknown as React.MouseEvent<HTMLDivElement>, cat);
+                      }
+                    }}
                     onClick={(e) => handleEnterDoor(e, cat)}
-                    className="group relative z-30 flex flex-col items-center cursor-pointer select-none pointer-events-auto"
+                    className="group relative z-30 flex flex-col items-center cursor-pointer select-none pointer-events-auto touch-manipulation"
                     style={{ perspective: 1200 }}
                   >
                     {/* Floating Skills Tooltip (Revealed on hover) */}
@@ -846,11 +874,11 @@ export default function DoorsPortal() {
                       className={`relative w-full aspect-[1/1.95] max-w-[245px] rounded-t-full bg-[#060608] p-2.5 border-[6px] overflow-hidden transition-shadow duration-500 ${outerBorderClass}`}
                       style={{ boxShadow: outerAuraShadow }}
                     >
-                      {/* Flat 2D hit-target overlay so 3D rotateY(-22deg) never breaks hover/click on the right edge */}
-                      <div className="absolute inset-0 z-30 rounded-t-full" aria-hidden="true" />
+                      {/* Flat 2D hit-target overlay so 3D rotateY(-22deg) never breaks hover/click/touch on any edge */}
+                      <div className="absolute inset-0 z-40 rounded-t-full pointer-events-auto" aria-hidden="true" />
                       {/* Dark glowing doorway interior behind the door */}
                       <div
-                        className="absolute inset-0 rounded-t-full bg-gradient-to-b from-black via-[#0a0807] to-black flex items-center justify-center"
+                        className="pointer-events-none absolute inset-0 rounded-t-full bg-gradient-to-b from-black via-[#0a0807] to-black flex items-center justify-center"
                         style={{
                           boxShadow: isDoorCracking
                             ? `inset 0 0 42px ${cat.shadowColor}`
@@ -882,7 +910,7 @@ export default function DoorsPortal() {
                             ? "inset 0 0 32px rgba(249, 115, 22, 0.28)"
                             : "inset 0 2px 22px rgba(255, 215, 130, 0.2)",
                         }}
-                        className="relative w-full h-full rounded-t-full shadow-[0_10px_25px_rgba(0,0,0,0.85)] border border-amber-500/25 flex flex-col items-center justify-end pb-14 px-3 overflow-hidden"
+                        className="pointer-events-none relative w-full h-full rounded-t-full shadow-[0_10px_25px_rgba(0,0,0,0.85)] border border-amber-500/25 flex flex-col items-center justify-end pb-14 px-3 overflow-hidden"
                       >
                         {/* Intricate Ancient Runes, Scrollwork & Energy Line SVG Overlay */}
                         <svg
