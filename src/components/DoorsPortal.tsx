@@ -746,7 +746,7 @@ export default function DoorsPortal() {
           willChange: transitionPhase === "entering" || transitionPhase === "threshold" || transitionPhase === "void" || transitionPhase === "returning" ? "transform, opacity" : "auto",
           pointerEvents: transitionPhase === "idle" || transitionPhase === "returning" ? "auto" : "none",
         }}
-        className="relative z-10 mx-auto max-w-7xl flex flex-col items-center justify-center min-h-screen py-24 px-4 sm:px-8"
+        className="relative z-20 mx-auto max-w-7xl flex flex-col items-center justify-center min-h-screen py-24 px-4 sm:px-8"
       >
         {/* Header */}
         <div className="text-center mb-14 sm:mb-16 relative z-10">
@@ -971,7 +971,7 @@ export default function DoorsPortal() {
       </motion.div>
 
       {/* Featured Isabella project shown below the doors on the landing view */}
-      <div className="relative z-10 w-full px-0 pb-20 -mt-10 sm:-mt-12">
+      <div className="relative z-10 w-full px-0 pb-20 mt-4 sm:mt-6">
         <div className="w-full rounded-none border-y border-amber-400/35 bg-[#08080a] p-3 shadow-[0_0_42px_rgba(245,158,11,0.12),0_28px_80px_rgba(0,0,0,0.7)] sm:p-4 lg:p-5">
           <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-7">
           <div className="flex flex-col overflow-hidden rounded-[28px] border border-amber-400/35 bg-[#09090b] shadow-[0_0_35px_rgba(245,158,11,0.12),0_24px_70px_rgba(0,0,0,0.65)]">
@@ -1150,6 +1150,17 @@ export default function DoorsPortal() {
 
                       {/* Faint Golden Glow Highlights */}
                       <div className="pointer-events-none absolute -inset-1 rounded-2xl bg-gradient-to-tr from-amber-500/15 via-transparent to-amber-500/15 blur-sm" />
+
+                      {/* Back to the doors button */}
+                      <div className="absolute bottom-4 left-4 z-20">
+                        <button
+                          onClick={handleBackToDoors}
+                          className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-black/85 hover:bg-black px-5 py-2.5 text-xs font-mono font-bold text-white backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.9)] hover:border-amber-400/60 hover:text-amber-300 transition-all hover:scale-105 active:scale-95 cursor-pointer"
+                        >
+                          <ArrowLeft className="w-3.5 h-3.5 text-[#F59E0B]" />
+                          <span>Back to the doors</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ) : (
