@@ -293,17 +293,17 @@ export default function AboutSection() {
 
                   {/* Paragraph 1 */}
                   <p className="text-sm sm:text-base leading-relaxed text-neutral-200">
-                    I&apos;m <strong className="text-white font-bold">Tejaswi Sen</strong>, a final-year Bachelor of Computer Applications student at Dezyne École College, focused on Backend Development and building modern web applications. I started my development journey with programming fundamentals and gradually moved towards JavaScript, React.js, Tailwind CSS, Node.js, Express.js, REST APIs, and MongoDB.
+                    I&apos;m <strong className="text-white font-bold">Tejaswi Sen</strong>, a final-year Bachelor of Computer Applications student at Dezyne E&apos;cole College, focused on Backend Development and building modern web applications. I started my development journey with programming fundamentals and gradually moved towards JavaScript, React.js, Tailwind CSS, Node.js, Express.js, REST APIs, MongoDB, and practical AI integration.
                   </p>
 
                   {/* Paragraph 2 */}
                   <p className="text-sm sm:text-base leading-relaxed text-neutral-300">
-                    What interests me most is understanding how applications work behind the scenes — how servers process requests, how APIs communicate, how databases manage information, and how backend systems handle real-world problems. During my 3-month internship at <strong className="text-amber-300 font-semibold">Macenza</strong>, I gained hands-on experience working on projects like HRMS and Hotel Management System, where I explored backend functionality, application logic, API integration, and database operations.
+                    What interests me most is understanding how applications work behind the scenes—how servers process requests, how APIs communicate, how databases manage information, and how backend systems handle real-world problems. During my 3-month on-site internship at <strong className="text-amber-300 font-semibold">Macenza</strong>, I gained hands-on experience working on production modules for an HRMS and a Hotel Management System, where I built backend functionality, application logic, API integrations, and database operations. Alongside core backend engineering, I also integrate AI capabilities and automation workflows into web applications to make them smarter and more efficient.
                   </p>
 
                   {/* Paragraph 3 */}
                   <p className="text-sm sm:text-base leading-relaxed text-neutral-300">
-                    I enjoy solving problems, understanding system architecture, writing clean and structured code, and continuously improving my technical skills.
+                    Today, I&apos;m focused on solving real-world problems, understanding system architecture, and continuously pushing my technical skills forward.
                   </p>
 
                   {/* Tech Pills */}
