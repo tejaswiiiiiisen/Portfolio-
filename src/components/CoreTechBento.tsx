@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, Linkedin, Mail, Cloud } from "lucide-react";
+import { Github, Linkedin, Mail, Twitter, Cloud, ArrowUpRight } from "lucide-react";
 
 interface TechItem {
   id: string;
@@ -207,7 +208,7 @@ export default function CoreTechBento() {
               Experience
             </div>
           </div>
-          <div className="mt-3 flex items-center gap-2">
+          <div className="mt-3 flex items-center gap-1.5">
             <a href="https://www.linkedin.com/feed/foryou/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-blue-300 transition-colors hover:border-blue-400/40 hover:bg-blue-400/10 hover:text-blue-200">
               <Linkedin className="h-3.5 w-3.5" />
             </a>
@@ -217,24 +218,29 @@ export default function CoreTechBento() {
             <a href="mailto:tejaswisen@gmail.com" aria-label="Email" title="Email" className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-orange-300 transition-colors hover:border-orange-400/40 hover:bg-orange-400/10 hover:text-orange-200">
               <Mail className="h-3.5 w-3.5" />
             </a>
+            <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" title="Twitter" className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-sky-300 transition-colors hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-sky-200">
+              <Twitter className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       </div>
 
-      {/* Bottom Row: 10+ Projects Completed */}
+      {/* Bottom Row: 10+ Projects Completed (Clickable -> /work) */}
       <div className="flex items-center justify-between gap-2.5">
-        {/* Card 3: 10+ Projects Completed */}
-        <div className="flex-1 flex items-center justify-between rounded-xl border border-white/10 bg-black/55 px-3.5 py-2 backdrop-blur-2xl shadow-[0_6px_20px_rgba(0,0,0,0.7)] hover:border-orange-500/40 transition-all">
+        <Link
+          href="/work"
+          className="group flex-1 flex items-center justify-between rounded-xl border border-white/10 bg-black/55 px-3.5 py-2 backdrop-blur-2xl shadow-[0_6px_20px_rgba(0,0,0,0.7)] hover:border-orange-500/50 hover:bg-orange-500/10 transition-all cursor-pointer"
+        >
           <div className="flex items-center gap-2">
             <span className="text-lg font-black text-[#ff7a18] drop-shadow-[0_0_8px_rgba(255,122,24,0.4)]">
               10+
             </span>
-            <span className="text-[11px] text-neutral-300 font-medium">
+            <span className="text-[11px] text-neutral-300 group-hover:text-white font-medium transition-colors">
               Projects Completed
             </span>
           </div>
-          <span className="text-orange-400/50 text-[10px]">✦</span>
-        </div>
+          <ArrowUpRight className="w-3.5 h-3.5 text-orange-400/70 group-hover:text-orange-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+        </Link>
       </div>
     </div>
   );

@@ -32,6 +32,10 @@ function Overlay({ scrollYProgress }: OverlayProps) {
   const opacity3 = useTransform(scrollYProgress, [0.46, 0.53, 0.84, 0.92], [0, 1, 1, 0]);
   const y3 = useTransform(scrollYProgress, [0.46, 0.53, 0.84, 0.92], [40, 0, 0, -40]);
 
+  // Only enable pointer-events on the currently visible overlay section
+  const pointerEvents2 = useTransform(opacity2, (v) => (v > 0.05 ? "auto" : "none"));
+  const pointerEvents3 = useTransform(opacity3, (v) => (v > 0.05 ? "auto" : "none"));
+
   // Section 4: 90% scroll - Outro Bridge cue to full archive
 
   const scrollTo = (id: string) => {
@@ -79,8 +83,9 @@ function Overlay({ scrollYProgress }: OverlayProps) {
           y: y2,
           x: x2,
           scale: scale2,
+          pointerEvents: pointerEvents2,
         }}
-        className="absolute top-[10%] sm:top-[12%] md:top-[14%] left-4 sm:left-8 md:left-12 lg:left-16 flex flex-col justify-start max-w-[88vw] sm:max-w-[420px] lg:max-w-[460px] z-20 pointer-events-auto"
+        className="absolute top-[10%] sm:top-[12%] md:top-[14%] left-4 sm:left-8 md:left-12 lg:left-16 flex flex-col justify-start max-w-[88vw] sm:max-w-[420px] lg:max-w-[460px] z-20"
       >
         {/* Sand Smoke atmospheric backdrop aura on the left */}
         <div className="pointer-events-none absolute -inset-6 bg-radial-sand-smoke rounded-3xl opacity-60 blur-xl" />
@@ -133,16 +138,17 @@ function Overlay({ scrollYProgress }: OverlayProps) {
           opacity: opacity2,
           y: y2,
           scale: scale2,
+          pointerEvents: pointerEvents2,
         }}
-        className="absolute top-[8%] sm:top-[10%] md:top-[12%] right-2 sm:right-6 md:right-10 lg:right-14 flex flex-col items-end z-20 pointer-events-auto scale-[0.80] sm:scale-90 md:scale-100 origin-top-right"
+        className="absolute top-[8%] sm:top-[10%] md:top-[12%] right-2 sm:right-6 md:right-10 lg:right-14 flex flex-col items-end z-20 scale-[0.80] sm:scale-90 md:scale-100 origin-top-right"
       >
         <RightHeroBento />
       </motion.div>
 
       {/* SECTION 3: 03 // SELECTED PROJECTS (3-Column Luxury Wallet Stack framing fixed portrait) */}
       <motion.div
-        style={{ opacity: opacity3, y: y3 }}
-        className="absolute inset-0 z-20 flex items-center justify-center pointer-events-auto"
+        style={{ opacity: opacity3, y: y3, pointerEvents: pointerEvents3 }}
+        className="absolute inset-0 z-20 flex items-center justify-center"
       >
         <SelectedProjects scrollYProgress={scrollYProgress} />
       </motion.div>
