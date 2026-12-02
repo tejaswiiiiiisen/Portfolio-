@@ -178,14 +178,19 @@ function Overlay({ scrollYProgress }: OverlayProps) {
 
           {/* Two Buttons: One in Orange, Another in Transparent */}
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            {/* Orange Button -> Projects Page (/work) */}
-            <Link
-              href="/work"
+            {/* Orange Button -> Opens Projects Portal */}
+            <button
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(
+                  new CustomEvent("open-door-portal", { detail: { id: "projects" } })
+                );
+              }}
               className="group inline-flex items-center gap-2 rounded-full bg-[#ff6a00] hover:bg-[#ff7a18] text-black font-bold text-xs sm:text-sm px-5 py-2.5 shadow-lg shadow-orange-500/30 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
             >
               <span>Explore My Work</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            </button>
 
             {/* Transparent Button -> Contact Page */}
             <Link

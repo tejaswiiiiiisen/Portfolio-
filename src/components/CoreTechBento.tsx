@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Github, Linkedin, Mail, Twitter, Cloud, ArrowUpRight, Check } from "lucide-react";
 
@@ -236,10 +235,15 @@ export default function CoreTechBento() {
         </div>
       </div>
 
-      {/* Bottom Row: 10+ Projects Completed (Clickable -> /work) */}
+      {/* Bottom Row: 10+ Projects Completed (Clickable -> Opens Projects Portal) */}
       <div className="flex items-center justify-between gap-2.5">
-        <Link
-          href="/work"
+        <button
+          type="button"
+          onClick={() => {
+            window.dispatchEvent(
+              new CustomEvent("open-door-portal", { detail: { id: "projects" } })
+            );
+          }}
           className="group flex-1 flex items-center justify-between rounded-xl border border-white/10 bg-black/55 px-3.5 py-2 backdrop-blur-2xl shadow-[0_6px_20px_rgba(0,0,0,0.7)] hover:border-[#B7471F] hover:bg-[#B7471F]/10 transition-all cursor-pointer"
         >
           <div className="flex items-center gap-2">
@@ -251,7 +255,7 @@ export default function CoreTechBento() {
             </span>
           </div>
           <ArrowUpRight className="w-3.5 h-3.5 text-orange-400/70 group-hover:text-orange-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
-        </Link>
+        </button>
       </div>
     </div>
   );
