@@ -1,12 +1,13 @@
 "use client";
 
-import React, { memo } from "react";
+import React, { memo, useState } from "react";
 import Link from "next/link";
 import {
   motion,
   MotionValue,
   useAnimationFrame,
   useMotionValue,
+  useMotionValueEvent,
   useScroll,
   useSpring,
   useTransform,
@@ -58,9 +59,13 @@ function Overlay({ scrollYProgress }: OverlayProps) {
   const opacity3 = useTransform(scrollYProgress, [0.46, 0.53, 0.84, 0.92], [0, 1, 1, 0]);
   const y3 = useTransform(scrollYProgress, [0.46, 0.53, 0.84, 0.92], [40, 0, 0, -40]);
 
-  // Only enable pointer-events on the currently visible overlay section
-  const pointerEvents2 = useTransform(opacity2, (v) => (v > 0.05 ? "auto" : "none"));
-  const pointerEvents3 = useTransform(opacity3, (v) => (v > 0.05 ? "auto" : "none"));
+  // Only enable pointer-events on the currently visible overlay section using React state + CSS classes
+  const [activeSection, setActiveSection] = useState<1 | 2 | 3>(1);
+  useMotionValueEvent(scrollYProgress, "change", (latest) => {
+    const nextSection: 1 | 2 | 3 =
+      latest >= 0.47 ? 3 : latest >= 0.21 ? 2 : 1;
+    setActiveSection((prev) => (prev === nextSection ? prev : nextSection));
+  });
 
   // Section 4: 90% scroll - Outro Bridge cue to full archive
 
@@ -151,9 +156,10 @@ function Overlay({ scrollYProgress }: OverlayProps) {
           y: y2,
           x: x2,
           scale: scale2,
-          pointerEvents: pointerEvents2,
         }}
-        className="absolute top-[10%] sm:top-[12%] md:top-[14%] left-4 sm:left-8 md:left-12 lg:left-16 flex flex-col justify-start max-w-[88vw] sm:max-w-[420px] lg:max-w-[460px] z-20"
+        className={`absolute top-[10%] sm:top-[12%] md:top-[14%] left-4 sm:left-8 md:left-12 lg:left-16 flex flex-col justify-start max-w-[88vw] sm:max-w-[420px] lg:max-w-[460px] ${
+          activeSection === 2 ? "pointer-events-auto z-30" : "pointer-events-none z-10"
+        }`}
       >
         {/* Sand Smoke atmospheric backdrop aura on the left */}
         <div className="pointer-events-none absolute -inset-6 bg-radial-sand-smoke rounded-3xl opacity-60 blur-xl" />
@@ -186,7 +192,7 @@ function Overlay({ scrollYProgress }: OverlayProps) {
             {/* Transparent Button -> Contact Page */}
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent hover:bg-white/10 text-white font-medium text-xs sm:text-sm px-5 py-2.5 backdrop-blur-md hover:border-white/40 hover:scale-105 active:scale-95 transition-all duration-300"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent hover:bg-white/10 text-white font-medium text-xs sm:text-sm px-5 py-2.5 backdrop-blur-md hover:border-white/40 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
             >
               <span>Get In Touch</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -206,17 +212,20 @@ function Overlay({ scrollYProgress }: OverlayProps) {
           opacity: opacity2,
           y: y2,
           scale: scale2,
-          pointerEvents: pointerEvents2,
         }}
-        className="absolute top-[8%] sm:top-[10%] md:top-[12%] right-2 sm:right-6 md:right-10 lg:right-14 flex flex-col items-end z-20 scale-[0.80] sm:scale-90 md:scale-100 origin-top-right"
+        className={`absolute top-[8%] sm:top-[10%] md:top-[12%] right-2 sm:right-6 md:right-10 lg:right-14 flex flex-col items-end scale-[0.80] sm:scale-90 md:scale-100 origin-top-right ${
+          activeSection === 2 ? "pointer-events-auto z-30" : "pointer-events-none z-10"
+        }`}
       >
         <RightHeroBento />
       </motion.div>
 
       {/* SECTION 3: 03 // SELECTED PROJECTS (3-Column Luxury Wallet Stack framing fixed portrait) */}
       <motion.div
-        style={{ opacity: opacity3, y: y3, pointerEvents: pointerEvents3 }}
-        className="absolute inset-0 z-20 flex items-center justify-center"
+        style={{ opacity: opacity3, y: y3 }}
+        className={`absolute inset-0 flex items-center justify-center ${
+          activeSection === 3 ? "pointer-events-auto z-30" : "pointer-events-none z-10"
+        }`}
       >
         <SelectedProjects scrollYProgress={scrollYProgress} />
       </motion.div>
