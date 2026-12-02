@@ -844,6 +844,8 @@ export default function DoorsPortal() {
                       className={`relative w-full aspect-[1/1.95] max-w-[245px] rounded-t-full bg-[#060608] p-2.5 border-[6px] overflow-hidden transition-shadow duration-500 ${outerBorderClass}`}
                       style={{ boxShadow: outerAuraShadow }}
                     >
+                      {/* Flat 2D hit-target overlay so 3D rotateY(-22deg) never breaks hover/click on the right edge */}
+                      <div className="absolute inset-0 z-30 rounded-t-full" aria-hidden="true" />
                       {/* Dark glowing doorway interior behind the door */}
                       <div
                         className="absolute inset-0 rounded-t-full bg-gradient-to-b from-black via-[#0a0807] to-black flex items-center justify-center"
@@ -1144,13 +1146,13 @@ export default function DoorsPortal() {
             </motion.div>
 
             {/* Split Screen Container: 50/50 Balanced Center Split */}
-            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 overflow-hidden relative">
+            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-1 overflow-hidden relative">
               
               {/* =====================================================================
                  LEFT COLUMN: 100% STATIC, BOLTED IN PLACE (EXACT 50% WIDTH)
                  ===================================================================== */}
               <motion.div
-                className="h-full overflow-hidden flex flex-col justify-center p-3 sm:p-4 lg:p-6 border-r border-white/10 select-none relative z-20 bg-[#121214]"
+                className="h-full min-h-0 overflow-hidden flex flex-col justify-center p-3 sm:p-4 lg:p-6 border-r border-white/10 select-none relative z-20 bg-[#121214]"
                 initial={{ opacity: 0, y: 18, scale: 0.96 }}
                 animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18, scale: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0.96 }}
                 transition={{ duration: reducedMotion ? 0.22 : 0.46, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger, ease: "easeOut" }}
@@ -1403,7 +1405,7 @@ export default function DoorsPortal() {
               <motion.div
                 ref={rightScrollContainerRef}
                 data-lenis-prevent
-                className="h-full overflow-y-auto overscroll-contain pl-3 sm:pl-4 pr-3 sm:pr-5 lg:pr-6 relative z-10"
+                className="h-full min-h-0 overflow-y-auto overscroll-contain pl-3 sm:pl-4 pr-3 sm:pr-5 lg:pr-6 relative z-10"
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18 }}
                 transition={{ duration: reducedMotion ? 0.22 : 0.46, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 2, ease: "easeOut" }}
