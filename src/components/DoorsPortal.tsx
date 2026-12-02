@@ -1038,16 +1038,21 @@ export default function DoorsPortal() {
                   >
                     ▶ Hold to Play
                   </HoldButton>
-                  <a
-                    href="https://www.youtube.com/shorts/mbvlXdWlE0U"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-amber-300/60 bg-black/75 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-amber-300 backdrop-blur-md shadow-[0_0_24px_rgba(245,158,11,0.35)] transition-transform hover:scale-105 hover:border-amber-300 hover:bg-amber-500/20 hover:text-amber-200 cursor-pointer"
-                    aria-label="Watch Isabella AI Shorts"
+                  <HoldButton
+                    onHold={() => window.open("https://www.youtube.com/shorts/mbvlXdWlE0U", "_blank", "noopener,noreferrer")}
+                    holdTime={1500}
+                    releaseTime={200}
+                    resetAfter={1200}
+                    waveAmplitude={6}
+                    fillColor="#B7471F"
+                    backgroundColor="#18181b"
+                    doneLabel="Opening Shorts"
+                    ariaLabel="Hold to watch Isabella AI Shorts"
+                    className="px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] shadow-[0_0_24px_rgba(183,71,31,0.35)]"
                   >
                     <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
                     Shorts
-                  </a>
+                  </HoldButton>
                 </div>
               )}
             </div>
@@ -1080,15 +1085,21 @@ export default function DoorsPortal() {
                 <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
                 YouTube
               </a>
-              <a
-                href="https://www.youtube.com/shorts/mbvlXdWlE0U"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-full border border-amber-400/50 bg-amber-500/15 px-6 py-3 text-xs font-bold uppercase tracking-wider text-amber-300 shadow-[0_8px_24px_rgba(245,158,11,0.16)] transition hover:border-amber-400 hover:bg-amber-500/25 hover:text-amber-200"
+              <HoldButton
+                onHold={() => window.open("https://www.youtube.com/shorts/mbvlXdWlE0U", "_blank", "noopener,noreferrer")}
+                holdTime={1500}
+                releaseTime={200}
+                resetAfter={1200}
+                waveAmplitude={6}
+                fillColor="#B7471F"
+                backgroundColor="#18181b"
+                doneLabel="Opening Shorts"
+                ariaLabel="Hold to watch Isabella AI Shorts"
+                className="px-6 py-3 text-xs font-bold uppercase tracking-wider shadow-[0_8px_24px_rgba(183,71,31,0.28)]"
               >
                 <svg viewBox="0 0 24 24" className="h-4 w-4 fill-current" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
                 Shorts
-              </a>
+              </HoldButton>
               <a
                 href="https://github.com/tejaswiiiiiisen"
                 target="_blank"
