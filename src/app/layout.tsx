@@ -3,6 +3,7 @@ import { Inter } from "next/font/google";
 import "./globals.css";
 import "lenis/dist/lenis.css";
 import SmoothScrollProvider from "@/components/SmoothScrollProvider";
+import SplashCursor from "@/components/SplashCursor";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -37,6 +38,25 @@ export default function RootLayout({
   return (
     <html lang="en" className={inter.variable}>
       <body className="relative bg-black text-[#ededed] antialiased selection:bg-sky-500/30 selection:text-white">
+        <SplashCursor
+          rainbow={false}
+          colors={["#B7471F", "#E86A33", "#FF8C42"]}
+          theme="dark"
+          size={0.85}
+          force={1}
+          swirl={3}
+          trail={0.9}
+          clickSplash={true}
+          colorSpeed={0.8}
+          intensity={0.9}
+          momentum={1}
+          shading={1}
+          glow={0.2}
+          quality="high"
+          intro={true}
+          contained={false}
+          zIndex={50}
+        />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
         <div className="dark-reveal-vignette" aria-hidden="true" />
       </body>
