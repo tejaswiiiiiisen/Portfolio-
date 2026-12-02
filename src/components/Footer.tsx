@@ -67,7 +67,7 @@ export default function Footer() {
               <Twitter className="h-4 w-4" />
             </a>
             <a
-              href="https://www.linkedin.com/feed/foryou/"
+              href="https://www.linkedin.com/in/tejaswi-sen/"
               target="_blank"
               rel="noopener noreferrer"
               className="p-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-neutral-400 hover:text-white hover:border-amber-500/40 hover:bg-amber-500/[0.08] hover:shadow-[0_0_15px_rgba(245,158,11,0.2)] transition-all hover:scale-105"

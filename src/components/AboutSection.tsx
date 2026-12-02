@@ -232,6 +232,8 @@ export default function AboutSection() {
                     <img
                       src={asset("/images/about/tejaswi-hawa-mahal.jpg")}
                       alt="Tejaswi Sen at Hawa Mahal, Jaipur"
+                      loading="eager"
+                      decoding="async"
                       className="w-full h-full object-cover object-center grayscale contrast-[1.08] brightness-95 group-hover:grayscale-0 group-hover:contrast-100 group-hover:brightness-100 transition-all duration-700 ease-out group-hover:scale-105"
                     />
 
@@ -333,7 +335,7 @@ export default function AboutSection() {
                       <ArrowUpRight className="w-4 h-4" />
                     </Link>
                     <a
-                      href="https://linkedin.com"
+                      href="https://www.linkedin.com/in/tejaswi-sen/"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 bg-white/[0.03] hover:bg-white/10 hover:border-white/30 text-white font-mono text-xs uppercase tracking-wider transition-all hover:scale-105 active:scale-95"

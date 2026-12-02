@@ -4,7 +4,6 @@ import React from "react";
 import Navbar from "@/components/Navbar";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
-import { DarkRevealSection } from "@/components/DarkReveal";
 import MagicalFoliage from "@/components/MagicalFoliage";
 
 export default function ContactPage() {
@@ -14,9 +13,7 @@ export default function ContactPage() {
       <Navbar />
 
       <div className="relative z-10 pt-16 sm:pt-20">
-        <DarkRevealSection>
-          <Contact />
-        </DarkRevealSection>
+        <Contact />
       </div>
 
       <Footer />

@@ -317,9 +317,9 @@ body {
   color: transparent !important;
   background-color: transparent !important;
   -webkit-text-fill-color: transparent !important;
-  -webkit-text-stroke: 2px rgba(255, 115, 0, 0.75);
-  text-stroke: 2px rgba(255, 115, 0, 0.75);
-  filter: drop-shadow(0 0 12px rgba(255, 106, 0, 0.5)) drop-shadow(0 0 30px rgba(255, 80, 0, 0.25));
+  -webkit-text-stroke: 0.8px rgba(255, 115, 0, 0.8);
+  text-stroke: 0.8px rgba(255, 115, 0, 0.8);
+  filter: none;
   user-select: none;
   line-height: 0.9;
   opacity: 0.65;

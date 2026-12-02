@@ -2,7 +2,16 @@
 
 import React, { memo } from "react";
 import Link from "next/link";
-import { motion, MotionValue, useTransform } from "framer-motion";
+import {
+  motion,
+  MotionValue,
+  useAnimationFrame,
+  useMotionValue,
+  useScroll,
+  useSpring,
+  useTransform,
+  useVelocity,
+} from "framer-motion";
 import {
   ArrowDown,
   ArrowRight,
@@ -17,10 +26,27 @@ interface OverlayProps {
 }
 
 function Overlay({ scrollYProgress }: OverlayProps) {
-  // Section 1: 0% scroll (Range: 0.00 -> 0.22) - Hero with background MERN STACK (face cutout mask)
+  // Section 1: 0% scroll (Range: 0.00 -> 0.22) - Hero with background SOFTWARE ENGINEER (face cutout mask)
   const opacity1 = useTransform(scrollYProgress, [0, 0.08, 0.18, 0.24], [1, 1, 0.4, 0]);
-  const y1 = useTransform(scrollYProgress, [0, 0.24], [0, -120]);
-  const scale1 = useTransform(scrollYProgress, [0, 0.24], [1, 0.94]);
+  const titleX1 = useTransform(scrollYProgress, [0, 0.24], ["0vw", "24vw"]);
+
+  // Scroll-velocity-driven kinetic marquee (slow ambient base, surges on scroll up, smooth decay + skew)
+  const { scrollY } = useScroll();
+  const scrollVelocity = useVelocity(scrollY);
+  const smoothVelocity = useSpring(scrollVelocity, { damping: 45, stiffness: 320 });
+  const marqueePercent = useMotionValue(0);
+  const marqueeSkew = useTransform(smoothVelocity, [-3000, 0, 3000], [-8, 0, 8]);
+  const marqueeX = useTransform(marqueePercent, (v) => `${v}%`);
+
+  useAnimationFrame((_, delta) => {
+    const dt = Math.min(delta, 50) / 1000;
+    const baseSpeed = 0.55; // Slow ambient base speed (~90s loop)
+    const v = smoothVelocity.get();
+    const boost = v < 0 ? Math.abs(v) * 0.018 : Math.abs(v) * 0.008;
+    let next = marqueePercent.get() - (baseSpeed + boost) * dt;
+    if (next <= -50) next += 50;
+    marqueePercent.set(next);
+  });
 
   // Section 2: 30% scroll (Range: 0.20 -> 0.48) - "I am Tejaswi Sen" with cinematic sand smoke transition
   const opacity2 = useTransform(scrollYProgress, [0.20, 0.28, 0.40, 0.48], [0, 1, 1, 0]);
@@ -45,24 +71,66 @@ function Overlay({ scrollYProgress }: OverlayProps) {
 
   return (
     <div className="pointer-events-none absolute inset-0 z-10 flex h-full w-full flex-col justify-between p-4 sm:p-8 md:p-12 overflow-hidden">
-      {/* SECTION 1: 0% Scroll - Hero with Joined MERN STACK in Background (Clean face, no text over face) */}
+      {/* SECTION 1: 0% Scroll - Hero with Joined SOFTWARE ENGINEER in Background (Clean face, no text over face) */}
       <motion.div
-        style={{ opacity: opacity1, y: y1, scale: scale1 }}
+        style={{ opacity: opacity1 }}
         className="absolute inset-0 z-10 pointer-events-none select-none overflow-hidden"
       >
-        {/* JOINED "MERN STACK" IN BACKGROUND WITH WIDE SMOOTH FEATHERED FADE (ZERO HALF-LETTER CUTS & ZERO TEXT ON FACE) */}
+        {/* JOINED "SOFTWARE ENGINEER" IN BACKGROUND WITH WIDE SMOOTH FEATHERED FADE (ZERO TEXT ON FACE) */}
         <div
-          className="absolute inset-0 flex items-center justify-center z-0 pointer-events-none select-none px-4"
+          className="absolute inset-0 flex flex-col items-center justify-center z-0 pointer-events-none select-none px-4 sm:px-8"
           style={{
             WebkitMaskImage:
-              "radial-gradient(ellipse min(44vw, 460px) min(48vh, 380px) at 48% 42%, transparent 30%, rgba(0,0,0,0.2) 55%, rgba(0,0,0,0.7) 80%, black 100%)",
+              "radial-gradient(ellipse min(46vw, 480px) min(62vh, 500px) at 48% 48%, transparent 44%, rgba(0,0,0,0.08) 62%, rgba(0,0,0,0.65) 84%, black 100%)",
             maskImage:
-              "radial-gradient(ellipse min(44vw, 460px) min(48vh, 380px) at 48% 42%, transparent 30%, rgba(0,0,0,0.2) 55%, rgba(0,0,0,0.7) 80%, black 100%)",
+              "radial-gradient(ellipse min(46vw, 480px) min(62vh, 500px) at 48% 48%, transparent 44%, rgba(0,0,0,0.08) 62%, rgba(0,0,0,0.65) 84%, black 100%)",
           }}
         >
-          <span className="neon-orange-outline text-5xl sm:text-7xl md:text-8xl lg:text-[11rem] xl:text-[13rem] font-black tracking-normal whitespace-nowrap block text-center">
-            MERN &nbsp; STACK
-          </span>
+          <motion.div
+            style={{ x: titleX1 }}
+            className="w-full max-w-[95vw] flex items-center justify-between gap-4 sm:gap-8"
+          >
+            <span
+              className="neon-orange-outline text-[clamp(2.2rem,8.4vw,8.2rem)] font-medium tracking-[-0.02em] whitespace-nowrap leading-none inline-block origin-center"
+              style={{ transform: "scaleY(1.25)" }}
+            >
+              SOFTWARE
+            </span>
+            <span
+              className="neon-orange-outline text-[clamp(2.2rem,8.4vw,8.2rem)] font-medium tracking-[-0.02em] whitespace-nowrap leading-none inline-block origin-center"
+              style={{ transform: "scaleY(1.25)" }}
+            >
+              ENGINEER
+            </span>
+          </motion.div>
+          <div className="mt-4 sm:mt-6 w-full max-w-[95vw] overflow-hidden">
+            <motion.div
+              style={{ x: marqueeX, skewX: marqueeSkew }}
+              className="w-max flex items-center gap-6 sm:gap-10 will-change-transform"
+            >
+              {[0, 1].map((loopIdx) => (
+                <div key={loopIdx} className="flex items-center gap-6 sm:gap-10 shrink-0">
+                  {[
+                    "BUILDING SCALABLE SYSTEMS",
+                    "•",
+                    "CREATIVE DEVELOPER",
+                    "•",
+                    "VIDEO EDITOR",
+                    "•",
+                    "INTERACTIVE EXPERIENCES",
+                    "•",
+                  ].map((item, idx) => (
+                    <span
+                      key={`${loopIdx}-${idx}`}
+                      className="text-[10px] sm:text-sm md:text-base lg:text-[20px] font-medium uppercase tracking-[0.12em] sm:tracking-[0.18em] text-amber-100/60 whitespace-nowrap drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]"
+                    >
+                      {item}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </motion.div>
+          </div>
         </div>
 
         {/* BOTTOM CONTENT: Only the clean scroll prompt (Creative Developer title removed as requested) */}
@@ -106,16 +174,21 @@ function Overlay({ scrollYProgress }: OverlayProps) {
 
           {/* Two Buttons: One in Orange, Another in Transparent */}
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            {/* Orange Button */}
-            <Link
-              href="/work"
-              className="group inline-flex items-center gap-2 rounded-full bg-[#ff6a00] hover:bg-[#ff7a18] text-black font-bold text-xs sm:text-sm px-5 py-2.5 shadow-lg shadow-orange-500/30 hover:scale-105 active:scale-95 transition-all duration-300"
+            {/* Orange Button -> Opens Projects Door Session */}
+            <button
+              type="button"
+              onClick={() => {
+                window.dispatchEvent(
+                  new CustomEvent("open-door-portal", { detail: { id: "projects" } })
+                );
+              }}
+              className="group inline-flex items-center gap-2 rounded-full bg-[#ff6a00] hover:bg-[#ff7a18] text-black font-bold text-xs sm:text-sm px-5 py-2.5 shadow-lg shadow-orange-500/30 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
             >
               <span>Explore My Work</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-            </Link>
+            </button>
 
-            {/* Transparent Button */}
+            {/* Transparent Button -> Contact Page */}
             <Link
               href="/contact"
               className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent hover:bg-white/10 text-white font-medium text-xs sm:text-sm px-5 py-2.5 backdrop-blur-md hover:border-white/40 hover:scale-105 active:scale-95 transition-all duration-300"

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, Linkedin, Mail, Twitter, Cloud, ArrowUpRight } from "lucide-react";
+import { Github, Linkedin, Mail, Twitter, Cloud, ArrowUpRight, Check } from "lucide-react";
 
 interface TechItem {
   id: string;
@@ -35,6 +35,7 @@ const totalPages = Math.ceil(allTechItems.length / PAGE_SIZE);
 
 export default function CoreTechBento() {
   const [page, setPage] = useState<number>(0);
+  const [copiedEmail, setCopiedEmail] = useState(false);
 
   // Auto-scroll through 4 technologies at a time every 3.2 seconds
   useEffect(() => {
@@ -209,14 +210,24 @@ export default function CoreTechBento() {
             </div>
           </div>
           <div className="mt-3 flex items-center gap-1.5">
-            <a href="https://www.linkedin.com/feed/foryou/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-blue-300 transition-colors hover:border-blue-400/40 hover:bg-blue-400/10 hover:text-blue-200">
+            <a href="https://www.linkedin.com/in/tejaswi-sen/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-blue-300 transition-colors hover:border-blue-400/40 hover:bg-blue-400/10 hover:text-blue-200">
               <Linkedin className="h-3.5 w-3.5" />
             </a>
             <a href="https://github.com/tejaswiiiiiisen" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-neutral-200 transition-colors hover:border-white/30 hover:bg-white/10 hover:text-white">
               <Github className="h-3.5 w-3.5" />
             </a>
-            <a href="mailto:tejaswisen@gmail.com" aria-label="Email" title="Email" className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-orange-300 transition-colors hover:border-orange-400/40 hover:bg-orange-400/10 hover:text-orange-200">
-              <Mail className="h-3.5 w-3.5" />
+            <a
+              href="mailto:tejaswisen@gmail.com"
+              onClick={() => {
+                navigator.clipboard?.writeText("tejaswisen@gmail.com").catch(() => {});
+                setCopiedEmail(true);
+                setTimeout(() => setCopiedEmail(false), 2000);
+              }}
+              aria-label="Email"
+              title={copiedEmail ? "Copied tejaswisen@gmail.com!" : "Email tejaswisen@gmail.com"}
+              className="relative flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-orange-300 transition-colors hover:border-[#B7471F] hover:bg-[#B7471F]/15 hover:text-orange-200"
+            >
+              {copiedEmail ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Mail className="h-3.5 w-3.5" />}
             </a>
             <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" aria-label="Twitter" title="Twitter" className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-sky-300 transition-colors hover:border-sky-400/40 hover:bg-sky-400/10 hover:text-sky-200">
               <Twitter className="h-3.5 w-3.5" />
@@ -229,7 +240,7 @@ export default function CoreTechBento() {
       <div className="flex items-center justify-between gap-2.5">
         <Link
           href="/work"
-          className="group flex-1 flex items-center justify-between rounded-xl border border-white/10 bg-black/55 px-3.5 py-2 backdrop-blur-2xl shadow-[0_6px_20px_rgba(0,0,0,0.7)] hover:border-orange-500/50 hover:bg-orange-500/10 transition-all cursor-pointer"
+          className="group flex-1 flex items-center justify-between rounded-xl border border-white/10 bg-black/55 px-3.5 py-2 backdrop-blur-2xl shadow-[0_6px_20px_rgba(0,0,0,0.7)] hover:border-[#B7471F] hover:bg-[#B7471F]/10 transition-all cursor-pointer"
         >
           <div className="flex items-center gap-2">
             <span className="text-lg font-black text-[#ff7a18] drop-shadow-[0_0_8px_rgba(255,122,24,0.4)]">

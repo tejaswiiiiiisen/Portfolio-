@@ -4,7 +4,6 @@ import React from "react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import AboutSection from "@/components/AboutSection";
-import { DarkRevealSection } from "@/components/DarkReveal";
 import MagicalFoliage from "@/components/MagicalFoliage";
 
 export default function MyStoryPage() {
@@ -16,9 +15,7 @@ export default function MyStoryPage() {
 
       {/* Main Dedicated My Story Section */}
       <div className="relative z-10 pt-16 sm:pt-20">
-        <DarkRevealSection>
-          <AboutSection />
-        </DarkRevealSection>
+        <AboutSection />
       </div>
 
       {/* Global Minimalist Footer */}

@@ -635,9 +635,34 @@ export default function DoorsPortal() {
     const onCloseDoor = () => {
       handleBackToDoors();
     };
+    const onOpenDoor = (event: Event) => {
+      const customEvent = event as CustomEvent<{ id?: string }>;
+      const targetId = customEvent.detail?.id || "projects";
+      const targetCategory = doorCategories.find((c) => c.id === targetId);
+      if (!targetCategory || transitionPhase !== "idle") return;
+
+      savedScrollYRef.current = window.scrollY;
+      setZoomOrigin({ x: 20, y: 50 });
+
+      const didStart = enter(() => {
+        if (rightScrollContainerRef.current) rightScrollContainerRef.current.scrollTop = 0;
+      });
+      if (!didStart) return;
+
+      const currentOverflow = document.body.style.overflow;
+      bodyOverflowRef.current = currentOverflow === "hidden" ? "" : currentOverflow;
+      setHoveredDoor(null);
+      setActiveDoorId(targetCategory.id);
+      updateActiveMilestoneIndex(0);
+    };
+
     window.addEventListener("close-door-portal", onCloseDoor);
-    return () => window.removeEventListener("close-door-portal", onCloseDoor);
-  }, [handleBackToDoors]);
+    window.addEventListener("open-door-portal", onOpenDoor);
+    return () => {
+      window.removeEventListener("close-door-portal", onCloseDoor);
+      window.removeEventListener("open-door-portal", onOpenDoor);
+    };
+  }, [enter, handleBackToDoors, transitionPhase, updateActiveMilestoneIndex]);
 
   useEffect(() => () => {
     if (bodyOverflowRef.current !== null) {
@@ -1359,7 +1384,7 @@ export default function DoorsPortal() {
                         className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-black/90 hover:bg-black px-6 py-3 sm:px-7 sm:py-3 text-xs sm:text-sm font-mono font-bold text-white backdrop-blur-2xl shadow-[0_12px_36px_rgba(0,0,0,0.9)] hover:border-amber-400/60 hover:text-amber-300 transition-all hover:scale-105 active:scale-95 cursor-pointer"
                       >
                         <ArrowLeft className="w-4 h-4 text-[#F59E0B]" />
-                        <span>← Back to the doors</span>
+                        <span>Back to the doors</span>
                       </button>
                     </motion.div>
                   </div>
