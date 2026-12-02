@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { DarkRevealItem } from "@/components/DarkReveal";
 import MagicalFoliage from "@/components/MagicalFoliage";
+import HoldButton from "@/components/HoldButton";
 import { DOOR_TRANSITION_TIMING, useDoorTransition } from "@/hooks/useDoorTransition";
 import { asset } from "@/lib/assetPath";
 import {
@@ -1023,14 +1024,20 @@ export default function DoorsPortal() {
               />
               {!isProjectVideoRevealed && (
                 <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-3 bg-black/25 px-4">
-                  <button
-                    type="button"
-                    onClick={() => setIsProjectVideoRevealed(true)}
-                    className="animate-pulse rounded-full border border-amber-200/80 bg-amber-500 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-black shadow-[0_0_30px_rgba(245,158,11,0.65)] transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 cursor-pointer"
-                    aria-label="Play Isabella AI project video"
+                  <HoldButton
+                    onHold={() => setIsProjectVideoRevealed(true)}
+                    holdTime={1500}
+                    releaseTime={200}
+                    resetAfter={1200}
+                    waveAmplitude={6}
+                    fillColor="#B7471F"
+                    backgroundColor="#18181b"
+                    doneLabel="Playing Video"
+                    ariaLabel="Hold to play Isabella AI project video"
+                    className="px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] shadow-[0_0_28px_rgba(183,71,31,0.45)]"
                   >
-                    ▶ Play video
-                  </button>
+                    ▶ Hold to Play
+                  </HoldButton>
                   <a
                     href="https://www.youtube.com/shorts/mbvlXdWlE0U"
                     target="_blank"

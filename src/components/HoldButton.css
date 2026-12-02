@@ -1,0 +1,204 @@
+.hb-btn {
+  --hb-p: 0;
+  --hb-fill: #b7471f;
+  --hb-bg: #18181b;
+  --hb-idle-text: #f5f5f5;
+  --hb-done-text: #ffffff;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background-color: var(--hb-bg);
+  color: var(--hb-idle-text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
+  transform: scale(1);
+  transition:
+    transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 200ms ease,
+    box-shadow 260ms ease;
+}
+
+.hb-btn:hover:not(:disabled) {
+  border-color: rgba(251, 146, 60, 0.55);
+  box-shadow: 0 0 22px rgba(183, 71, 31, 0.28);
+}
+
+.hb-btn:focus-visible {
+  outline: 2px solid #fb923c;
+  outline-offset: 4px;
+}
+
+.hb-btn[data-holding="true"] {
+  transform: scale(0.97);
+  border-color: rgba(251, 146, 60, 0.7);
+}
+
+.hb-btn[data-done="true"] {
+  border-color: rgba(253, 186, 116, 0.9);
+  animation: hb-glow-pulse 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hb-glow-pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(183, 71, 31, 0.7);
+  }
+  45% {
+    box-shadow:
+      0 0 32px 6px rgba(183, 71, 31, 0.65),
+      0 0 14px 2px rgba(251, 146, 60, 0.45);
+  }
+  100% {
+    box-shadow: 0 0 22px 0 rgba(183, 71, 31, 0.35);
+  }
+}
+
+/* Liquid fill layer (horizontal default: left -> right) */
+.hb-fill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: var(--hb-fill);
+  will-change: transform;
+}
+
+.hb-btn[data-direction="right"] .hb-fill {
+  transform: translate3d(calc((var(--hb-p) - 1) * 100%), 0, 0);
+}
+
+.hb-btn[data-direction="up"] .hb-fill {
+  transform: translate3d(0, calc((1 - var(--hb-p)) * 100%), 0);
+}
+
+/* Animated SVG liquid-wave crest */
+.hb-wave {
+  position: absolute;
+  pointer-events: none;
+  color: var(--hb-fill);
+}
+
+.hb-btn[data-direction="right"] .hb-wave {
+  top: 0;
+  bottom: 0;
+  left: 100%;
+  width: 24px;
+  height: 200%;
+  transform: translate3d(-2px, 0, 0);
+  animation: hb-wave-slide-y 1.1s linear infinite;
+}
+
+.hb-btn[data-direction="up"] .hb-wave {
+  left: 0;
+  right: 0;
+  bottom: 100%;
+  width: 200%;
+  height: 24px;
+  transform: translate3d(0, 2px, 0);
+  animation: hb-wave-slide-x 1.1s linear infinite;
+}
+
+@keyframes hb-wave-slide-y {
+  0% {
+    transform: translate3d(-2px, 0%, 0);
+  }
+  100% {
+    transform: translate3d(-2px, -50%, 0);
+  }
+}
+
+@keyframes hb-wave-slide-x {
+  0% {
+    transform: translate3d(0%, 2px, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 2px, 0);
+  }
+}
+
+/* Dual-layer labels for crisp contrast across the liquid wave */
+.hb-label-base,
+.hb-label-fill {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  transition:
+    opacity 220ms ease,
+    filter 220ms ease;
+}
+
+.hb-label-base {
+  color: var(--hb-idle-text);
+}
+
+.hb-label-fill {
+  position: absolute;
+  inset: 0;
+  color: var(--hb-done-text);
+  pointer-events: none;
+}
+
+.hb-btn[data-direction="right"] .hb-label-fill {
+  clip-path: inset(0 calc((1 - var(--hb-p)) * 100%) 0 0);
+}
+
+.hb-btn[data-direction="up"] .hb-label-fill {
+  clip-path: inset(calc((1 - var(--hb-p)) * 100%) 0 0 0);
+}
+
+.hb-label-swap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  animation: hb-blur-fade 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes hb-blur-fade {
+  0% {
+    opacity: 0;
+    filter: blur(6px);
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: scale(1);
+  }
+}
+
+.hb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-btn,
+  .hb-label-base,
+  .hb-label-fill {
+    transition: none;
+  }
+  .hb-wave {
+    display: none;
+  }
+  .hb-btn[data-holding="true"] {
+    transform: none;
+  }
+  .hb-label-swap {
+    animation: none;
+  }
+}
