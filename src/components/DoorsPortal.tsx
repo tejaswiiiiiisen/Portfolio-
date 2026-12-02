@@ -1084,17 +1084,17 @@ export default function DoorsPortal() {
               animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 28, filter: transitionPhase === "revealing" || transitionPhase === "inside" ? "blur(0px)" : "blur(8px)" }}
               transition={{ duration: reducedMotion ? 0.22 : 0.42, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 3, ease: "easeOut" }}
             >
-              {/* Breadcrumb */}
-              <div className="flex items-center gap-2 text-xs font-mono text-[#A1A1AA]">
+              {/* Sleek Pill Back Button + Active Room Badge */}
+              <div className="flex items-center gap-2.5 text-xs font-mono">
                 <button
                   onClick={handleBackToDoors}
-                  className="hover:text-white transition-colors flex items-center gap-1.5 font-bold text-white group"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] hover:border-amber-500/50 hover:bg-amber-500/15 px-3.5 py-1.5 font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.6)] transition-all hover:scale-105 active:scale-95 cursor-pointer group"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 text-[#F59E0B] group-hover:-translate-x-0.5 transition-transform" />
                   <span>Doors</span>
                 </button>
-                <span>/</span>
-                <span className="text-amber-400 font-bold uppercase tracking-wider">
+                <span className="text-neutral-600">/</span>
+                <span className="inline-flex items-center rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.18)]">
                   {activeCategory.name}
                 </span>
               </div>
