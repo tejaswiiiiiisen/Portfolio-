@@ -9,7 +9,6 @@ import { asset } from "@/lib/assetPath";
 import {
   ArrowLeft,
   Calendar,
-  Sparkles,
   Briefcase,
   GraduationCap,
   ChevronRight,
@@ -821,7 +820,10 @@ export default function DoorsPortal() {
                           className="absolute -top-28 left-1/2 -translate-x-1/2 w-64 z-40 p-3 rounded-2xl bg-black/95 border border-amber-500/35 backdrop-blur-xl shadow-[0_12px_32px_rgba(0,0,0,0.95)] pointer-events-none"
                         >
                           <div className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 mb-1 flex items-center gap-1.5">
-                            <Sparkles className="w-3 h-3" style={{ color: cat.lightAccent }} />
+                            <span
+                              className="w-1.5 h-1.5 rounded-full"
+                              style={{ backgroundColor: cat.lightAccent }}
+                            />
                             <span>{cat.name}</span>
                           </div>
                           <ul className="text-xs text-neutral-200 space-y-1">

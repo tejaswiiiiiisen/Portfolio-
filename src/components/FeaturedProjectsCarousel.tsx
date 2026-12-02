@@ -2,7 +2,7 @@
 
 import React, { useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Github, Play, ArrowRight, ArrowLeft, ExternalLink, ChevronDown, Bot, Sparkles, Layers, Youtube } from "lucide-react";
+import { Github, Play, ArrowRight, ArrowLeft, ExternalLink, ChevronDown, Layers, Youtube } from "lucide-react";
 import { asset } from "@/lib/assetPath";
 
 interface FeaturedProject {
@@ -338,14 +338,6 @@ export default function FeaturedProjectsCarousel() {
                       className="w-full h-full object-cover object-center rounded-xl"
                     />
 
-                    {/* AI Neon Blue Badge if AI project */}
-                    {project.isAi && (
-                      <div className="absolute top-2 right-2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-cyan-950/80 border border-cyan-400/50 text-[10px] font-mono text-cyan-300 backdrop-blur-md shadow-[0_0_12px_rgba(0,210,255,0.5)]">
-                        <Bot className="w-3 h-3 text-cyan-400" />
-                        <span>AI ACTIVE</span>
-                      </div>
-                    )}
-
                     {/* Subtle Curved Glass Reflection */}
                     <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.08] to-transparent opacity-80" />
                   </div>
@@ -431,17 +423,12 @@ export default function FeaturedProjectsCarousel() {
         </div>
       </div>
 
-      {/* Subtle Bottom Navigation Cue with Animated Down Indicator & Glowing 4-Point Star */}
+      {/* Subtle Bottom Navigation Cue with Animated Down Indicator */}
       <div className="relative mx-auto max-w-7xl mt-16 pt-6 border-t border-white/10 flex items-center justify-between z-10 text-[11px] font-mono text-neutral-400">
         <div className="flex items-center gap-2">
           <span>Scroll horizontally or up/down to browse</span>
           <ChevronDown className="w-3.5 h-3.5 text-orange-400 animate-bounce" />
         </div>
-
-        {/* Ambient Glowing 4-Point Star */}
-        <span className="text-white text-base drop-shadow-[0_0_12px_rgba(255,255,255,0.9)] animate-pulse">
-          ✦
-        </span>
       </div>
     </section>
   );
