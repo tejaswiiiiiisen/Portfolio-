@@ -8,7 +8,7 @@ import MagicalFoliage from "@/components/MagicalFoliage";
 
 export default function ContactPage() {
   return (
-    <main className="relative min-h-screen w-full bg-black text-white overflow-hidden">
+    <main className="relative min-h-screen w-full bg-black text-white overflow-x-clip">
       <MagicalFoliage variant="ambient" />
       <Navbar />
 

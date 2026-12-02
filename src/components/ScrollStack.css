@@ -1,0 +1,103 @@
+.scroll-stack-container {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-stack-container[data-window-scroll="false"] {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scroll-stack-container[data-window-scroll="true"] {
+  overflow: visible;
+}
+
+.scroll-stack-inner {
+  position: relative;
+  width: 100%;
+}
+
+.scroll-stack-slot {
+  position: sticky;
+  width: 100%;
+  margin-bottom: var(--ss-item-distance, 100px);
+}
+
+.scroll-stack-slot:last-of-type {
+  margin-bottom: 0;
+}
+
+.scroll-stack-card {
+  --scroll-stack-dim: 0;
+
+  position: relative;
+  width: 100%;
+  min-height: 20rem;
+  border-radius: 28px;
+  padding: 2.5rem;
+  overflow: hidden;
+  transform-origin: 50% 0;
+  will-change: transform, filter;
+  transition: border-color 220ms ease;
+}
+
+.scroll-stack-container[data-theme="dark"] .scroll-stack-card {
+  background: linear-gradient(180deg, #1b1b1f 0%, #141417 100%);
+  color: #f5f5f5;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.85),
+    0 4px 16px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.scroll-stack-container[data-theme="light"] .scroll-stack-card {
+  background: #ffffff;
+  color: #18181b;
+  border: 1px solid rgba(24, 24, 27, 0.1);
+  box-shadow:
+    0 24px 60px -18px rgba(0, 0, 0, 0.16),
+    0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+.scroll-stack-dim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: #000000;
+  opacity: var(--scroll-stack-dim, 0);
+  z-index: 20;
+  border-radius: inherit;
+}
+
+.scroll-stack-content {
+  position: relative;
+  z-index: 10;
+  height: 100%;
+}
+
+.scroll-stack-spacer {
+  width: 100%;
+  height: var(--ss-hold-distance, 200px);
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .scroll-stack-card {
+    min-height: 17.5rem;
+    padding: 1.5rem;
+    border-radius: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-stack-card {
+    transform: none !important;
+    filter: none !important;
+  }
+  .scroll-stack-dim {
+    opacity: 0 !important;
+  }
+}
