@@ -35,7 +35,7 @@ export const projects10Data: ProjectItem[] = [
     description:
       "HRMS is a centralized platform designed to simplify HR management by helping HR managers manage employees, attendance, leaves, payroll, and performance while allowing employees to access and manage their daily work activities efficiently.",
     image: "/images/projects/hrms-preview.jpg",
-    tags: ["Stack // MERN", "HRMS // Enterprise", "Auth // JWT", "UI // Tailwind"],
+    tags: ["Stack // MERN", "HRMS // Enterprise", "Auth // JWT", "RBAC // Payroll"],
     mockupAccent: "#ff7a18",
     githubUrl: "https://github.com/tejaswiiiiiisen",
     liveUrl: "https://tejaswiiiiiisen.github.io/HRMS-project-/",
@@ -51,7 +51,7 @@ export const projects10Data: ProjectItem[] = [
     description:
       "A smart platform that allows businesses to customize and manage websites under their own brand. It supports both code and no-code customization, enabling developers and non-technical users to modify website content, images, logos, colors, and forms without building everything from scratch.",
     image: "/images/projects/whitelabeling-preview.jpg",
-    tags: ["No-Code // CMS", "Multi-Tenant", "Core // Next.js", "UI // Tailwind"],
+    tags: ["No-Code // CMS", "Multi-Tenant", "Core // Next.js", "Custom Themes"],
     mockupAccent: "#38bdf8",
     githubUrl: "https://github.com/tejaswiiiiiisen",
     liveUrl: "https://tejaswiiiiiisen.github.io/WhiteLabeling/",
@@ -67,7 +67,7 @@ export const projects10Data: ProjectItem[] = [
     description:
       "A centralized hotel management platform that allows a single organization to manage multiple hotels from one dashboard. It enables administrators to monitor hotel operations, manage employees, track room availability, handle client details, orders, bookings, check-ins, and check-outs while maintaining complete control over all hotel activities.",
     image: "/images/projects/hotel-team.jpg",
-    tags: ["Full-Stack", "Multi-Hotel", "Bookings // POS", "UI // Tailwind"],
+    tags: ["Full-Stack", "Multi-Hotel", "Bookings // POS", "Room & Staff"],
     mockupAccent: "#f59e0b",
     githubUrl: "https://github.com/tejaswiiiiiisen",
     liveUrl: "https://tejaswiiiiiisen.github.io/Hotel-Management-System/#/login",
@@ -83,7 +83,7 @@ export const projects10Data: ProjectItem[] = [
     description:
       "Smart Salon Management System is a modern platform designed to simplify and manage daily salon operations. It helps salon owners manage appointments, customer records, staff details, services, billing, payments, and booking schedules from a single dashboard. The platform makes salon management easier, improves customer experience, tracks business performance, and keeps all salon activities organized and efficient.",
     image: "/images/projects/smart-salon-preview.jpg",
-    tags: ["Full-Stack", "Salon Operations", "Billing & Bookings", "UI // Tailwind"],
+    tags: ["Full-Stack", "Salon Operations", "Billing & Bookings", "Appointments"],
     mockupAccent: "#ec4899",
     githubUrl: "https://github.com/tejaswiiiiiisen",
     liveUrl: "https://tejaswiiiiiisen.github.io/Nexora-Hair-Studio/",
@@ -99,7 +99,7 @@ export const projects10Data: ProjectItem[] = [
     description:
       "BookStore is an online book shopping platform where users can explore books, view details, search for their favourite titles, and purchase books through a simple and user-friendly interface.",
     image: "/images/projects/bookstore-preview.jpg",
-    tags: ["E-Commerce", "Book Catalog", "Cart & Checkout", "UI // Tailwind"],
+    tags: ["E-Commerce", "Book Catalog", "Cart & Checkout", "Search & Orders"],
     mockupAccent: "#d97706",
     githubUrl: "https://github.com/tejaswiiiiiisen",
     liveUrl: "https://tejaswiiiiiisen.github.io/BookStore/",
@@ -244,7 +244,7 @@ export const projects10Data: ProjectItem[] = [
     description:
       "Agile project orchestration tool with optimistic UI drag-and-drop card reordering, granular role-based access control, sprint velocity trackers, and real-time activity audit streams.",
     image: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=800&q=80",
-    tags: ["Stack // MERN", "Auth // JWT", "State // Redux", "UI // Tailwind"],
+    tags: ["Stack // MERN", "Auth // JWT", "State // Redux", "Drag & Drop"],
     mockupAccent: "#f59e0b",
     githubUrl: "https://github.com",
     liveUrl: "https://github.com",
