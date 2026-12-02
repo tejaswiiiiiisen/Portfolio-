@@ -217,14 +217,14 @@ export default function CoreTechBento() {
               <Github className="h-3.5 w-3.5" />
             </a>
             <a
-              href="mailto:tejaswisen@gmail.com"
+              href="mailto:tejaswisen27@gmail.com"
               onClick={() => {
-                navigator.clipboard?.writeText("tejaswisen@gmail.com").catch(() => {});
+                navigator.clipboard?.writeText("tejaswisen27@gmail.com").catch(() => {});
                 setCopiedEmail(true);
                 setTimeout(() => setCopiedEmail(false), 2000);
               }}
               aria-label="Email"
-              title={copiedEmail ? "Copied tejaswisen@gmail.com!" : "Email tejaswisen@gmail.com"}
+              title={copiedEmail ? "Copied tejaswisen27@gmail.com!" : "Email tejaswisen27@gmail.com"}
               className="relative flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-orange-300 transition-colors hover:border-[#B7471F] hover:bg-[#B7471F]/15 hover:text-orange-200"
             >
               {copiedEmail ? <Check className="h-3.5 w-3.5 text-emerald-400" /> : <Mail className="h-3.5 w-3.5" />}

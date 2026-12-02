@@ -32,7 +32,7 @@ export default function Contact() {
     setSubmitted(false);
 
     try {
-      const response = await fetch("https://formsubmit.co/ajax/tejaswisen@gmail.com", {
+      const response = await fetch("https://formsubmit.co/ajax/tejaswisen27@gmail.com", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -57,7 +57,7 @@ export default function Contact() {
       setFormData({ name: "", email: "", subject: "", message: "" });
       setTimeout(() => setSubmitted(false), 6000);
     } catch {
-      setErrorMessage("Could not send message right now. Please try again or email tejaswisen@gmail.com directly.");
+      setErrorMessage("Could not send message right now. Please try again or email tejaswisen27@gmail.com directly.");
     } finally {
       setIsSending(false);
     }
@@ -112,7 +112,7 @@ export default function Contact() {
                 <span>EMAIL</span>
               </div>
               <button
-                onClick={(e) => handleCopy("tejaswisen@gmail.com", "email", e)}
+                onClick={(e) => handleCopy("tejaswisen27@gmail.com", "email", e)}
                 className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md border border-white/10 hover:border-orange-500/40 text-[11px] text-neutral-400 hover:text-white transition-colors cursor-pointer"
                 title="Copy Email"
               >
@@ -130,10 +130,10 @@ export default function Contact() {
               </button>
             </div>
             <a
-              href="mailto:tejaswisen@gmail.com"
+              href="mailto:tejaswisen27@gmail.com"
               className="text-xs sm:text-sm font-medium text-white truncate hover:text-orange-300 transition-colors"
             >
-              tejaswisen@gmail.com
+              tejaswisen27@gmail.com
             </a>
           </div>
 
