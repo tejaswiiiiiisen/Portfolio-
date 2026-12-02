@@ -5,6 +5,7 @@ import { motion, AnimatePresence, MotionValue } from "framer-motion";
 import { ArrowRight, Github, ExternalLink, Youtube } from "lucide-react";
 import { asset } from "@/lib/assetPath";
 import { subscribeToFrame } from "@/lib/animationFrame";
+import OptionWheel from "@/components/OptionWheel";
 
 export interface ProjectItem {
   id: number;
@@ -600,8 +601,9 @@ function SelectedProjects({ scrollYProgress }: SelectedProjectsProps) {
         {/* ================= CENTER COLUMN: Clear Area for Portrait (Fixed & Crisp) ================= */}
         <div className="flex-1 pointer-events-none" />
 
-        {/* ================= RIGHT COLUMN: Synced Project Information with Sand-Smoke Effect ================= */}
-        <div className="relative flex flex-col items-start text-left z-20 max-w-[90vw] sm:max-w-[420px] lg:max-w-[460px]">
+        {/* ================= RIGHT COLUMN: Synced Project Information + Right-Side OptionWheel ================= */}
+        <div className="relative flex items-center gap-4 lg:gap-6 z-20 max-w-[95vw] sm:max-w-[560px] lg:max-w-[650px]">
+          <div className="relative flex flex-col items-start text-left flex-1 min-w-0 max-w-[90vw] sm:max-w-[380px] lg:max-w-[420px]">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentProject.id}
@@ -685,6 +687,30 @@ function SelectedProjects({ scrollYProgress }: SelectedProjectsProps) {
               </div>
             </motion.div>
           </AnimatePresence>
+          </div>
+
+          {/* Right-Side Physics-Driven 3D Arc OptionWheel for the 7 Projects */}
+          <div className="hidden md:block w-[170px] lg:w-[205px] h-[300px] shrink-0">
+            <OptionWheel
+              items={projects.map((p) => p.titleWhite)}
+              value={activeIdx}
+              onChange={(idx) => handleSelectCard(idx)}
+              side="right"
+              inset={22}
+              fontSize={1.05}
+              spacing={1.85}
+              curve={1}
+              tilt={6}
+              smoothing={180}
+              fade={0.25}
+              minOpacity={0.08}
+              blur={1.8}
+              loop={true}
+              draggable={true}
+              activeColor="#B7471F"
+              textColor="#737373"
+            />
+          </div>
         </div>
       </div>
     </div>
