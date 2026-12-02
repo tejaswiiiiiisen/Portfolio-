@@ -1517,13 +1517,13 @@ export default function DoorsPortal() {
                                     </div>
                                   </div>
                                 ) : (
-                                  /* Sleek Device Mockup Frame for Projects */
-                                  <div className="rounded-xl overflow-hidden border border-neutral-700/60 bg-[#0A0A0C] shadow-[0_8px_30px_rgba(0,0,0,0.85)] p-1.5 flex items-center justify-center group/img">
-                                    <div className="relative w-full aspect-[16/11] rounded-lg overflow-hidden bg-black/95 flex items-center justify-center">
+                                  /* Sleek Device Mockup Frame for Projects (Corner-to-Corner Fit) */
+                                  <div className="rounded-xl overflow-hidden border border-neutral-700/60 bg-[#0A0A0C] shadow-[0_8px_30px_rgba(0,0,0,0.85)] group/img">
+                                    <div className="relative w-full aspect-[16/11] overflow-hidden bg-black">
                                       <img
                                         src={asset(milestone.image)}
                                         alt={milestone.role}
-                                        className="w-full h-full object-contain object-center transition-transform duration-500 group-hover/img:scale-105"
+                                        className="w-full h-full object-cover object-center transition-transform duration-500 group-hover/img:scale-105"
                                       />
                                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-tr from-transparent via-white/[0.04] to-transparent" />
                                     </div>
