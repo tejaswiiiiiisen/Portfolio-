@@ -1150,17 +1150,6 @@ export default function DoorsPortal() {
 
                       {/* Faint Golden Glow Highlights */}
                       <div className="pointer-events-none absolute -inset-1 rounded-2xl bg-gradient-to-tr from-amber-500/15 via-transparent to-amber-500/15 blur-sm" />
-
-                      {/* Back to the doors button */}
-                      <div className="absolute bottom-4 left-4 z-20">
-                        <button
-                          onClick={handleBackToDoors}
-                          className="inline-flex items-center gap-2.5 rounded-full border border-white/25 bg-black/85 hover:bg-black px-5 py-2.5 text-xs font-mono font-bold text-white backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.9)] hover:border-amber-400/60 hover:text-amber-300 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                        >
-                          <ArrowLeft className="w-3.5 h-3.5 text-[#F59E0B]" />
-                          <span>Back to the doors</span>
-                        </button>
-                      </div>
                     </div>
                   </div>
                 ) : (
@@ -1382,22 +1371,6 @@ export default function DoorsPortal() {
                         </div>
                       </div>
                     </div>
-
-                    {/* Bottom Section: Back Button in Natural Flow */}
-                    <motion.div
-                      className="pt-2 shrink-0"
-                      initial={{ opacity: 0, y: 18 }}
-                      animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18 }}
-                      transition={{ duration: reducedMotion ? 0.22 : 0.38, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 4, ease: "easeOut" }}
-                    >
-                      <button
-                        onClick={handleBackToDoors}
-                        className="inline-flex items-center gap-3 rounded-full border border-white/25 bg-black/90 hover:bg-black px-6 py-3 sm:px-7 sm:py-3 text-xs sm:text-sm font-mono font-bold text-white backdrop-blur-2xl shadow-[0_12px_36px_rgba(0,0,0,0.9)] hover:border-amber-400/60 hover:text-amber-300 transition-all hover:scale-105 active:scale-95 cursor-pointer"
-                      >
-                        <ArrowLeft className="w-4 h-4 text-[#F59E0B]" />
-                        <span>Back to the doors</span>
-                      </button>
-                    </motion.div>
                   </div>
                 </div>
                 </div>
