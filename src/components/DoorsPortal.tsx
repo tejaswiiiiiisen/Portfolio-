@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { DarkRevealItem } from "@/components/DarkReveal";
 import MagicalFoliage from "@/components/MagicalFoliage";
 import HoldButton from "@/components/HoldButton";
+import StarBorder from "@/components/StarBorder";
 import { DOOR_TRANSITION_TIMING, useDoorTransition } from "@/hooks/useDoorTransition";
 import { asset } from "@/lib/assetPath";
 import {
@@ -1005,8 +1006,28 @@ export default function DoorsPortal() {
       </motion.div>
 
       {/* Featured Isabella project shown below the doors on the landing view */}
-      <div className="relative z-10 w-full px-0 pb-20 mt-4 sm:mt-6">
-        <div className="w-full rounded-none border-y border-amber-400/35 bg-[#08080a] p-3 shadow-[0_0_42px_rgba(245,158,11,0.12),0_28px_80px_rgba(0,0,0,0.7)] sm:p-4 lg:p-5">
+      <div className="relative z-10 w-full px-3 sm:px-5 pb-20 mt-4 sm:mt-6">
+        <StarBorder
+          as="div"
+          block={true}
+          color="#B7471F"
+          trailColor="#B7471F"
+          backgroundColor="#08080a"
+          borderColor="rgba(183, 71, 31, 0.25)"
+          textColor="#fafafa"
+          duration={4}
+          direction="clockwise"
+          stars={1}
+          trailLength={0.35}
+          thickness={1.2}
+          radius={12}
+          glow={0.75}
+          hover="lap"
+          sparkle={false}
+          clickPulse={true}
+          theme="dark"
+          className="w-full p-3 shadow-[0_0_42px_rgba(245,158,11,0.12),0_28px_80px_rgba(0,0,0,0.7)] sm:p-4 lg:p-5"
+        >
           <div className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-[0.9fr_1.1fr] lg:gap-7">
           <div className="flex flex-col overflow-hidden rounded-[28px] border border-amber-400/35 bg-[#09090b] shadow-[0_0_35px_rgba(245,158,11,0.12),0_24px_70px_rgba(0,0,0,0.65)]">
             <div className="relative block aspect-video min-h-[240px] overflow-hidden bg-black ring-1 ring-inset ring-amber-300/20 lg:aspect-auto lg:flex-1">
@@ -1112,7 +1133,7 @@ export default function DoorsPortal() {
             </div>
           </div>
         </div>
-        </div>
+        </StarBorder>
       </div>
 
       {/* =========================================================================
