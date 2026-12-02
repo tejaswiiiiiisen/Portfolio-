@@ -21,6 +21,7 @@ import {
   Database,
   ShieldCheck,
   Wrench,
+  Film,
 } from "lucide-react";
 
 export default function AboutSection() {
@@ -358,6 +359,56 @@ export default function AboutSection() {
 
               </div>
             </div>
+          </div>
+        </div>
+
+        {/* =====================================================================
+           BEYOND CODE (SEPARATE SECTION)
+           ===================================================================== */}
+        <div className="mb-16 sm:mb-20">
+          <div className="flex items-center gap-3 mb-6">
+            <span className="inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-amber-300">
+              Beyond Code
+            </span>
+            <div className="h-px flex-1 bg-gradient-to-r from-amber-500/30 via-white/10 to-transparent" />
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+            {[
+              {
+                title: "Cinematic Video Editing & Storytelling",
+                icon: Film,
+                body: "Beyond backend systems, I craft cinematic edits, promotional reels, and visual stories—from capturing hostel events and campus moments to producing high-energy brand videos for academies like Captain Rawat Academy and SkilloraPath.",
+              },
+              {
+                title: "National Athlete & Combat Sports Discipline",
+                icon: Award,
+                body: "As a national-level gymnast, athlete, and MMA practitioner, sports have shaped how I approach engineering—bringing daily consistency, mental toughness, and calm execution under pressure.",
+              },
+              {
+                title: "System-First Mindset",
+                icon: Layers,
+                body: "Whether debugging a complex API or pacing a fight, I focus on breaking problems down into fundamentals, eliminating noise, and executing cleanly.",
+              },
+            ].map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.title}
+                  className="group relative rounded-2xl border border-white/10 bg-[#0c0c0e]/90 p-6 backdrop-blur-xl transition-all duration-300 hover:border-amber-400/35 hover:shadow-[0_12px_36px_rgba(245,158,11,0.08)]"
+                >
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-500/10 text-amber-300">
+                    <Icon className="h-5 w-5" />
+                  </div>
+                  <h4 className="text-base sm:text-lg font-bold text-white tracking-tight mb-2.5">
+                    {item.title}
+                  </h4>
+                  <p className="text-sm leading-relaxed text-neutral-300">
+                    {item.body}
+                  </p>
+                </div>
+              );
+            })}
           </div>
         </div>
 
