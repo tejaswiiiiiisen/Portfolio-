@@ -535,7 +535,7 @@ export default function SplashCursor({
         if (uDarkTheme < 0.5) {
           c = clamp(c, 0.0, 1.0);
         }
-        float alpha = clamp(max(c.r, max(c.g, c.b)) * 1.15, 0.0, 1.0);
+        float alpha = clamp(max(c.r, max(c.g, c.b)) * 0.72, 0.0, 0.75);
         outColor = vec4(c, alpha);
       }
     `;
@@ -954,9 +954,9 @@ export default function SplashCursor({
       gl.uniform1f(crownProg.uniforms.radius, splashRadius);
       gl.uniform3f(
         crownProg.uniforms.color,
-        color[0] * 1.25,
-        color[1] * 1.25,
-        color[2] * 1.25
+        color[0] * 0.85,
+        color[1] * 0.85,
+        color[2] * 0.85
       );
       blit(dye.write);
       dye.swap();
