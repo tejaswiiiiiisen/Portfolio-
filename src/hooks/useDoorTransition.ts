@@ -44,7 +44,7 @@ export function useDoorTransition() {
   }, []);
 
   const enter = useCallback((onBlack: () => void) => {
-    if (phaseRef.current !== "idle") return false;
+    if (phaseRef.current !== "idle" && phaseRef.current !== "returning") return false;
     clearTimer();
     updatePhase("entering");
     // Start the veil as the camera crosses the doorway, before the zoom finishes.

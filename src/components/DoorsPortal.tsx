@@ -503,7 +503,7 @@ export default function DoorsPortal() {
     e: React.MouseEvent<HTMLDivElement>,
     category: DoorCategory
   ) => {
-    if (transitionPhase !== "idle") return;
+    if (transitionPhase !== "idle" && transitionPhase !== "returning") return;
 
     savedScrollYRef.current = window.scrollY;
 
@@ -804,9 +804,10 @@ export default function DoorsPortal() {
                   <div
                     key={cat.id}
                     onMouseEnter={() => setHoveredDoor(cat.id)}
+                    onPointerEnter={() => setHoveredDoor(cat.id)}
                     onMouseLeave={() => setHoveredDoor(null)}
                     onClick={(e) => handleEnterDoor(e, cat)}
-                    className="group relative flex flex-col items-center cursor-pointer select-none"
+                    className="group relative z-30 flex flex-col items-center cursor-pointer select-none pointer-events-auto"
                     style={{ perspective: 1200 }}
                   >
                     {/* Floating Skills Tooltip (Revealed on hover) */}
