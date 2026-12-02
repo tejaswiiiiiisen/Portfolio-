@@ -990,15 +990,25 @@ export default function DoorsPortal() {
                 }`}
               />
               {!isProjectVideoRevealed && (
-                <div className="absolute inset-0 flex items-center justify-center bg-black/25">
+                <div className="absolute inset-0 flex flex-wrap items-center justify-center gap-3 bg-black/25 px-4">
                   <button
                     type="button"
                     onClick={() => setIsProjectVideoRevealed(true)}
-                    className="animate-pulse rounded-full border border-amber-200/80 bg-amber-500 px-7 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-black shadow-[0_0_30px_rgba(245,158,11,0.65)] transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 cursor-pointer"
+                    className="animate-pulse rounded-full border border-amber-200/80 bg-amber-500 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-black shadow-[0_0_30px_rgba(245,158,11,0.65)] transition-transform hover:scale-105 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-amber-300 cursor-pointer"
                     aria-label="Play Isabella AI project video"
                   >
                     ▶ Play video
                   </button>
+                  <a
+                    href="https://www.youtube.com/shorts/mbvlXdWlE0U"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-amber-300/60 bg-black/75 px-6 py-3 font-mono text-xs font-bold uppercase tracking-[0.18em] text-amber-300 backdrop-blur-md shadow-[0_0_24px_rgba(245,158,11,0.35)] transition-transform hover:scale-105 hover:border-amber-300 hover:bg-amber-500/20 hover:text-amber-200 cursor-pointer"
+                    aria-label="Watch Isabella AI Shorts"
+                  >
+                    <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 fill-current" aria-hidden="true"><path d="M17.77 10.32c-.77-.32-1.2-.5-1.2-.5L18 9.06c1.84-.96 2.53-3.23 1.56-5.06s-3.24-2.53-5.07-1.56L6 6.94c-1.29.68-2.07 2.04-2 3.49.07 1.42.93 2.67 2.22 3.25.03.01 1.2.5 1.2.5L6 14.93c-1.83.97-2.53 3.24-1.56 5.07.97 1.83 3.24 2.53 5.07 1.56l8.5-4.5c1.29-.68 2.06-2.04 1.99-3.49-.07-1.42-.94-2.68-2.23-3.25zM10 14.65v-5.3L15 12l-5 2.65z" /></svg>
+                    Shorts
+                  </a>
                 </div>
               )}
             </div>
