@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Github, Twitter, Linkedin, ArrowUp, MapPin, Terminal } from "lucide-react";
+import { Github, Twitter, Linkedin, ArrowUp, MapPin } from "lucide-react";
 import { DarkRevealSection } from "@/components/DarkReveal";
 
 export default function Footer() {
@@ -25,15 +25,6 @@ export default function Footer() {
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] shadow-sm">
               <span className="text-amber-400 font-bold">© 2026</span>
               <span className="text-white font-bold tracking-wide">Tejaswi sen</span>
-            </div>
-
-            {/* Glowing separator */}
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 shadow-[0_0_6px_#F59E0B]" />
-
-            {/* Role badge */}
-            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 font-medium tracking-wide shadow-[0_0_12px_rgba(245,158,11,0.12)]">
-              <Terminal className="w-3.5 h-3.5 text-amber-400" />
-              <span>Java backend developer</span>
             </div>
 
             {/* Glowing separator */}
