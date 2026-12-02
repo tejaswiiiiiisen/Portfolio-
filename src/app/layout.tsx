@@ -36,7 +36,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={inter.variable}>
-      <body className="bg-black text-[#ededed] antialiased selection:bg-sky-500/30 selection:text-white">
+      <body className="relative bg-black text-[#ededed] antialiased selection:bg-sky-500/30 selection:text-white">
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
         <div className="dark-reveal-vignette" aria-hidden="true" />
       </body>

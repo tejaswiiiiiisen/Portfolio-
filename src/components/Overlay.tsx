@@ -8,7 +8,6 @@ import {
   useAnimationFrame,
   useMotionValue,
   useMotionValueEvent,
-  useScroll,
   useSpring,
   useTransform,
   useVelocity,
@@ -32,18 +31,17 @@ function Overlay({ scrollYProgress }: OverlayProps) {
   const titleX1 = useTransform(scrollYProgress, [0, 0.24], ["0vw", "24vw"]);
 
   // Scroll-velocity-driven kinetic marquee (slow ambient base, surges on scroll up, smooth decay + skew)
-  const { scrollY } = useScroll();
-  const scrollVelocity = useVelocity(scrollY);
+  const scrollVelocity = useVelocity(scrollYProgress);
   const smoothVelocity = useSpring(scrollVelocity, { damping: 45, stiffness: 320 });
   const marqueePercent = useMotionValue(0);
-  const marqueeSkew = useTransform(smoothVelocity, [-3000, 0, 3000], [-8, 0, 8]);
+  const marqueeSkew = useTransform(smoothVelocity, [-1.2, 0, 1.2], [-8, 0, 8]);
   const marqueeX = useTransform(marqueePercent, (v) => `${v}%`);
 
   useAnimationFrame((_, delta) => {
     const dt = Math.min(delta, 50) / 1000;
     const baseSpeed = 0.55; // Slow ambient base speed (~90s loop)
     const v = smoothVelocity.get();
-    const boost = v < 0 ? Math.abs(v) * 0.018 : Math.abs(v) * 0.008;
+    const boost = v < 0 ? Math.abs(v) * 45 : Math.abs(v) * 20;
     let next = marqueePercent.get() - (baseSpeed + boost) * dt;
     if (next <= -50) next += 50;
     marqueePercent.set(next);
