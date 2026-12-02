@@ -383,6 +383,7 @@ export default function AboutSection() {
               {
                 title: "National Athlete & Combat Sports Discipline",
                 icon: Award,
+                blinkOnceOnView: true,
                 body: "As a national-level gymnast, athlete, and MMA practitioner, sports have shaped how I approach engineering—bringing daily consistency, mental toughness, and calm execution under pressure.",
               },
               {
@@ -395,8 +396,18 @@ export default function AboutSection() {
               return (
                 <div
                   key={item.title}
-                  className="group relative rounded-2xl border border-white/10 bg-[#0c0c0e]/90 p-6 backdrop-blur-xl transition-all duration-300 hover:border-amber-400/35 hover:shadow-[0_12px_36px_rgba(245,158,11,0.08)]"
+                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c0e]/90 p-6 backdrop-blur-xl transition-all duration-300 hover:border-amber-400/35 hover:shadow-[0_12px_36px_rgba(245,158,11,0.08)]"
                 >
+                  {item.blinkOnceOnView && (
+                    <motion.div
+                      aria-hidden="true"
+                      initial={{ opacity: 0 }}
+                      whileInView={{ opacity: [0, 1, 0] }}
+                      viewport={{ once: false, amount: 0.45 }}
+                      transition={{ duration: 0.7, times: [0, 0.35, 1], ease: "easeInOut" }}
+                      className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-amber-400/90 bg-amber-400/10 shadow-[inset_0_0_28px_rgba(245,158,11,0.35),0_0_32px_rgba(245,158,11,0.45)]"
+                    />
+                  )}
                   <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-500/10 text-amber-300">
                     <Icon className="h-5 w-5" />
                   </div>
