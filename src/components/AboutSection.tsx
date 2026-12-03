@@ -4,7 +4,6 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { asset } from "@/lib/assetPath";
-import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
 import {
   Sparkles,
   MapPin,
@@ -374,35 +373,20 @@ export default function AboutSection() {
             <div className="h-px flex-1 bg-gradient-to-r from-amber-500/30 via-white/10 to-transparent" />
           </div>
 
-          <ScrollStack
-            theme="dark"
-            stackPosition="15%"
-            itemDistance={100}
-            itemStackDistance={24}
-            itemScale={0.05}
-            baseScale={0.8}
-            dimAmount={0.2}
-            holdDistance={200}
-            useWindowScroll={true}
-            smoothScroll={true}
-            snap={false}
-          >
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
             {[
               {
-                tag: "01 // Storytelling",
                 title: "Cinematic Video Editing & Storytelling",
                 icon: Film,
                 body: "Beyond backend systems, I craft cinematic edits, promotional reels, and visual stories—from capturing hostel events and campus moments to producing high-energy brand videos for academies like Captain Rawat Academy and SkilloraPath.",
               },
               {
-                tag: "02 // Athletics",
                 title: "National Athlete & Combat Sports Discipline",
                 icon: Award,
                 blinkOnceOnView: true,
                 body: "As a national-level gymnast, athlete, and MMA practitioner, sports have shaped how I approach engineering—bringing daily consistency, mental toughness, and calm execution under pressure.",
               },
               {
-                tag: "03 // Engineering",
                 title: "System-First Mindset",
                 icon: Layers,
                 body: "Whether debugging a complex API or pacing a fight, I focus on breaking problems down into fundamentals, eliminating noise, and executing cleanly.",
@@ -410,7 +394,10 @@ export default function AboutSection() {
             ].map((item) => {
               const Icon = item.icon;
               return (
-                <ScrollStackItem key={item.title} className="relative h-full">
+                <div
+                  key={item.title}
+                  className="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#0c0c0e]/90 p-6 backdrop-blur-xl transition-all duration-300 hover:border-amber-400/35 hover:shadow-[0_12px_36px_rgba(245,158,11,0.08)]"
+                >
                   {item.blinkOnceOnView && (
                     <motion.div
                       aria-hidden="true"
@@ -418,31 +405,22 @@ export default function AboutSection() {
                       whileInView={{ opacity: [0, 1, 0] }}
                       viewport={{ once: false, amount: 0.45 }}
                       transition={{ duration: 0.7, times: [0, 0.35, 1], ease: "easeInOut" }}
-                      className="pointer-events-none absolute -inset-6 rounded-[24px] border-2 border-amber-400/90 bg-amber-400/10 shadow-[inset_0_0_28px_rgba(245,158,11,0.35),0_0_32px_rgba(245,158,11,0.45)]"
+                      className="pointer-events-none absolute inset-0 rounded-2xl border-2 border-amber-400/90 bg-amber-400/10 shadow-[inset_0_0_28px_rgba(245,158,11,0.35),0_0_32px_rgba(245,158,11,0.45)]"
                     />
                   )}
-                  <div className="relative z-10 flex h-full flex-col justify-between gap-6">
-                    <div className="flex items-center justify-between gap-4">
-                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-500/10 text-amber-300">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <span className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">
-                        {item.tag}
-                      </span>
-                    </div>
-                    <div>
-                      <h4 className="text-xl sm:text-2xl font-bold text-white tracking-tight mb-3">
-                        {item.title}
-                      </h4>
-                      <p className="text-sm sm:text-base leading-relaxed text-neutral-300 max-w-3xl">
-                        {item.body}
-                      </p>
-                    </div>
+                  <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-500/10 text-amber-300">
+                    <Icon className="h-5 w-5" />
                   </div>
-                </ScrollStackItem>
+                  <h4 className="text-base sm:text-lg font-bold text-white tracking-tight mb-2.5">
+                    {item.title}
+                  </h4>
+                  <p className="text-sm leading-relaxed text-neutral-300">
+                    {item.body}
+                  </p>
+                </div>
               );
             })}
-          </ScrollStack>
+          </div>
         </div>
 
         {/* =====================================================================

@@ -2,9 +2,9 @@
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { DarkRevealItem } from "@/components/DarkReveal";
 import MagicalFoliage from "@/components/MagicalFoliage";
 import HoldButton from "@/components/HoldButton";
-import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
 import { DOOR_TRANSITION_TIMING, useDoorTransition } from "@/hooks/useDoorTransition";
 import { asset } from "@/lib/assetPath";
 import {
@@ -1448,48 +1448,95 @@ export default function DoorsPortal() {
               </motion.div>
 
               {/* =====================================================================
-                 RIGHT COLUMN: STICKY STACKED SCROLL VIEWPORT (PROJECTS / EXPERIENCE / CERTIFICATES)
+                 RIGHT COLUMN: INDEPENDENT SCROLLABLE VIEWPORT (EXACT 50% WIDTH)
                  ===================================================================== */}
               <motion.div
-                className="h-full min-h-0 pl-2 sm:pl-4 pr-2 sm:pr-5 lg:pr-6 relative z-10"
+                ref={rightScrollContainerRef}
+                data-lenis-prevent
+                className="h-full min-h-0 overflow-y-auto overscroll-contain pl-3 sm:pl-4 pr-3 sm:pr-5 lg:pr-6 relative z-10"
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18 }}
                 transition={{ duration: reducedMotion ? 0.22 : 0.46, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 2, ease: "easeOut" }}
+                style={{
+                  scrollbarWidth: "none",
+                  msOverflowStyle: "none",
+                  overscrollBehavior: "contain",
+                }}
               >
-                <ScrollStack
-                  scrollContainerRef={rightScrollContainerRef}
-                  theme="dark"
-                  stackPosition="15%"
-                  itemStackDistance={24}
-                  itemDistance={100}
-                  holdDistance={200}
-                  itemScale={0.05}
-                  baseScale={0.8}
-                  dimAmount={0.2}
-                  smoothScroll={true}
-                  snap={false}
-                  onActiveIndexChange={updateActiveMilestoneIndex}
-                  className="h-full"
-                >
+                {/* Continuous Vertical Timeline Track Line - Positioned flush against the cards */}
+                <div className="relative border-l border-white/10 pl-3 sm:pl-3.5 py-[22vh] space-y-12 sm:space-y-14 w-full">
                   {milestones.map((milestone, idx) => {
+                    const isActive = idx === activeMilestoneIndex;
+
                     return (
-                      <ScrollStackItem
+                      <DarkRevealItem
                         key={milestone.id}
-                        className={
-                          activeCategory.id === "experience"
-                            ? "!p-6 sm:!p-8 lg:!p-9 !border-amber-500/35 !bg-gradient-to-br !from-[#181822] !via-[#121217] !to-[#0A0A0E] shadow-[0_0_40px_rgba(245,158,11,0.18),0_20px_50px_rgba(0,0,0,0.95)] ring-1 ring-amber-400/25"
-                            : "!p-6 sm:!p-8 lg:!p-9 !bg-[#18181b] hover:!border-white/25"
-                        }
+                        root={rightScrollContainerRef}
+                        threshold={0.22}
+                        delay={idx === 0 ? 0 : 0.09}
                       >
+                      <div
+                        data-milestone-index={idx}
+                        ref={(el) => {
+                          cardRefs.current[milestone.id] = el;
+                        }}
+                        className="relative transition-all duration-500 ease-out w-full"
+                        style={{
+                          opacity: isActive ? 1 : 0.2,
+                          transform: isActive ? "scale(1)" : "scale(0.98)",
+                        }}
+                      >
+                        {/* Glowing Circular Double-Ring Indicator Dot with Neon LED Light Trail */}
+                        {isActive ? (
+                          <motion.div
+                            layoutId="activeYellowTimelineDot"
+                            transition={{
+                              type: "spring",
+                              stiffness: 300,
+                              damping: 24,
+                              mass: 0.7,
+                            }}
+                            className="absolute -left-[20px] sm:-left-[22px] top-6 z-30 cursor-pointer flex flex-col items-center"
+                          >
+                            {/* Slender Vibrant Neon / LED Light Trail extending downward */}
+                            <div
+                              className="absolute top-3 w-[2.5px] h-36 sm:h-44 pointer-events-none rounded-full"
+                              style={{
+                                background: "linear-gradient(180deg, #FFFFFF 0%, #FBBF24 20%, #F59E0B 50%, rgba(245,158,11,0.2) 80%, transparent 100%)",
+                                boxShadow: "0 0 10px #F59E0B, 0 0 20px rgba(245,158,11,0.6)",
+                              }}
+                            />
+
+                            {/* Lens Flare Ambient Bloom Aura */}
+                            <div className="absolute -inset-2 rounded-full bg-amber-500/25 blur-md animate-pulse pointer-events-none" />
+
+                            {/* Outer Glowing Ring */}
+                            <div className="w-[18px] h-[18px] rounded-full bg-gradient-to-tr from-[#D97706] via-[#F59E0B] to-[#FDE68A] p-[2px] shadow-[0_0_16px_#F59E0B,0_0_36px_rgba(245,158,11,0.85)] flex items-center justify-center relative z-10">
+                              {/* Inner Golden Ring */}
+                              <div className="w-full h-full rounded-full bg-[#18181B] flex items-center justify-center p-[2px]">
+                                {/* Intense Center White Core */}
+                                <div className="w-full h-full rounded-full bg-white shadow-[0_0_8px_#FFFFFF,0_0_14px_#FDE68A]" />
+                              </div>
+                            </div>
+                          </motion.div>
+                        ) : (
+                          <div
+                            onClick={() => scrollToMilestone(idx)}
+                            className="absolute -left-[16px] sm:-left-[18px] top-7 w-2.5 h-2.5 rounded-full bg-white/20 hover:bg-[#F59E0B]/60 transition-colors duration-300 cursor-pointer"
+                            title={`Jump to ${milestone.role}`}
+                          />
+                        )}
+
+                        {/* Pixel-Precise Card Design matching reference structure */}
                         <div
-                          data-milestone-index={idx}
-                          ref={(el) => {
-                            cardRefs.current[milestone.id] = el;
-                          }}
-                          className="relative w-full"
+                          className={`relative rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-9 backdrop-blur-xl transition-all overflow-hidden ${
+                            activeCategory.id === "experience"
+                              ? "border border-amber-500/35 bg-gradient-to-br from-[#181822] via-[#121217] to-[#0A0A0E] shadow-[0_0_40px_rgba(245,158,11,0.18),0_20px_50px_rgba(0,0,0,0.95)] ring-1 ring-amber-400/25"
+                              : "border border-white/10 bg-[#161619] shadow-[0_16px_40px_rgba(0,0,0,0.85)] hover:border-white/20"
+                          }`}
                         >
                           {/* Faint Watermark Year in Top-Right Corner */}
-                          <div className="pointer-events-none absolute right-2 -top-2 text-5xl sm:text-6xl font-black text-white/[0.04] select-none font-mono">
+                          <div className="pointer-events-none absolute right-6 top-3 text-5xl sm:text-6xl font-black text-white/[0.04] select-none font-mono">
                             {milestone.watermarkYear}
                           </div>
 
@@ -1660,10 +1707,11 @@ export default function DoorsPortal() {
                             </div>
                           </div>
                         </div>
-                      </ScrollStackItem>
+                      </div>
+                      </DarkRevealItem>
                     );
                   })}
-                </ScrollStack>
+                </div>
               </motion.div>
             </div>
           </motion.div>

@@ -152,9 +152,8 @@ export default function CoreTechBento() {
                 <button
                   key={i}
                   onClick={() => setPage(i)}
-                  className={`h-1.5 rounded-full transition-all duration-300 ${
-                    page === i ? "w-3.5 bg-[#ff9900]" : "w-1.5 bg-white/20 hover:bg-white/40"
-                  }`}
+                  className={`h-1.5 rounded-full transition-all duration-300 ${page === i ? "w-3.5 bg-[#ff9900]" : "w-1.5 bg-white/20 hover:bg-white/40"
+                    }`}
                   title={`Page ${i + 1}`}
                 />
               ))}
@@ -218,7 +217,7 @@ export default function CoreTechBento() {
             <a
               href="mailto:tejaswisen27@gmail.com"
               onClick={() => {
-                navigator.clipboard?.writeText("tejaswisen27@gmail.com").catch(() => {});
+                navigator.clipboard?.writeText("tejaswisen27@gmail.com").catch(() => { });
                 setCopiedEmail(true);
                 setTimeout(() => setCopiedEmail(false), 2000);
               }}

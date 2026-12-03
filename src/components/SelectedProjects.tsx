@@ -422,302 +422,6 @@ const SandSmokeCanvas = memo(function SandSmokeCanvas() {
   );
 });
 
-function wrapArcIndex(index: number, count: number): number {
-  if (count <= 0) return 0;
-  return ((index % count) + count) % count;
-}
-
-function shortestArcDelta(pos: number, itemIndex: number, count: number): number {
-  let d = itemIndex - (pos % count);
-  if (d > count / 2) d -= count;
-  if (d < -count / 2) d += count;
-  return d;
-}
-
-interface RightProjectArcProps {
-  projects: ProjectItem[];
-  activeIdx: number;
-  onSelect: (index: number) => void;
-}
-
-function RightProjectArc({ projects, activeIdx, onSelect }: RightProjectArcProps) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const arcItemRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const targetPosRef = useRef<number>(activeIdx);
-  const currentPosRef = useRef<number>(activeIdx);
-  const lastNotifiedRef = useRef<number>(activeIdx);
-  const snapTimerRef = useRef<number | null>(null);
-  const dragRef = useRef({ active: false, pointerId: -1, lastY: 0, totalMove: 0, wasDragged: false });
-
-  const count = projects.length;
-  const currentProject = projects[activeIdx] || projects[0];
-
-  useEffect(() => {
-    if (count <= 0) return;
-    if (activeIdx !== lastNotifiedRef.current) {
-      lastNotifiedRef.current = activeIdx;
-      const delta = shortestArcDelta(targetPosRef.current, activeIdx, count);
-      targetPosRef.current += delta;
-    }
-  }, [activeIdx, count]);
-
-  useEffect(() => {
-    if (count <= 0) return;
-    let rafId = 0;
-    let lastTime = performance.now();
-    const smoothing = 180;
-    const itemStepPx = 56;
-    const radiusPx = 300;
-    const curve = 1;
-    const tilt = 6;
-    const fade = 0.25;
-    const minOpacity = 0.08;
-    const blur = 1.8;
-
-    const runFrame = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-
-      const rate = 1000 / smoothing;
-      const alpha = 1 - Math.exp(-rate * dt);
-      currentPosRef.current += (targetPosRef.current - currentPosRef.current) * alpha;
-
-      const pos = currentPosRef.current;
-      for (let i = 0; i < count; i++) {
-        const el = arcItemRefs.current[i];
-        if (!el) continue;
-
-        const delta = shortestArcDelta(pos, i, count);
-        const absDelta = Math.abs(delta);
-
-        // Hide the center slot label because the full active project card renders there
-        if (absDelta < 0.48) {
-          el.style.opacity = "0";
-          el.style.pointerEvents = "none";
-          continue;
-        }
-
-        // Push neighboring arc items cleanly above & below the full active project card
-        const signedOffset = delta > 0 ? delta + 2.35 : delta - 2.35;
-        const angleRad = (signedOffset * itemStepPx) / radiusPx;
-        const y = Math.sin(angleRad) * radiusPx;
-        const arcOffset = (1 - Math.cos(angleRad)) * radiusPx * curve * 0.45;
-        const x = -arcOffset;
-        const rotateDeg = -delta * tilt;
-
-        const proximity = Math.max(0, 1 - absDelta * 0.45);
-        const opacity = Math.max(minOpacity, 0.82 - (absDelta - 0.5) * fade);
-        const itemBlur = Math.min(6, Math.max(0.6, (absDelta - 0.3) * blur));
-
-        el.style.transform = `translate3d(${x.toFixed(2)}px, calc(-50% + ${y.toFixed(2)}px), 0) rotate(${rotateDeg.toFixed(2)}deg)`;
-        el.style.opacity = opacity.toFixed(3);
-        el.style.filter = `blur(${itemBlur.toFixed(2)}px)`;
-        el.style.setProperty("--ow-p", proximity.toFixed(3));
-        el.style.pointerEvents = opacity > minOpacity + 0.03 ? "auto" : "none";
-      }
-
-      rafId = requestAnimationFrame(runFrame);
-    };
-
-    rafId = requestAnimationFrame(runFrame);
-    return () => cancelAnimationFrame(rafId);
-  }, [count]);
-
-  const commitPos = useCallback(
-    (rawPos: number) => {
-      const idx = wrapArcIndex(Math.round(rawPos), count);
-      if (idx !== lastNotifiedRef.current) {
-        lastNotifiedRef.current = idx;
-        onSelect(idx);
-      }
-    },
-    [count, onSelect]
-  );
-
-  useEffect(() => {
-    const el = containerRef.current;
-    if (!el || count <= 0) return;
-
-    const handleWheel = (e: WheelEvent) => {
-      e.preventDefault();
-      e.stopPropagation();
-      const step = (e.deltaY || e.deltaX) * 0.0085;
-      targetPosRef.current += step;
-      commitPos(targetPosRef.current);
-
-      if (snapTimerRef.current !== null) window.clearTimeout(snapTimerRef.current);
-      snapTimerRef.current = window.setTimeout(() => {
-        const snapped = Math.round(targetPosRef.current);
-        targetPosRef.current = snapped;
-        commitPos(snapped);
-      }, 140);
-    };
-
-    el.addEventListener("wheel", handleWheel, { passive: false });
-    return () => {
-      el.removeEventListener("wheel", handleWheel);
-      if (snapTimerRef.current !== null) window.clearTimeout(snapTimerRef.current);
-    };
-  }, [commitPos, count]);
-
-  return (
-    <div
-      ref={containerRef}
-      tabIndex={0}
-      role="region"
-      aria-label="Featured projects wheel"
-      onPointerDown={(e) => {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-        dragRef.current = { active: true, pointerId: e.pointerId, lastY: e.clientY, totalMove: 0, wasDragged: false };
-      }}
-      onPointerMove={(e) => {
-        const d = dragRef.current;
-        if (!d.active || d.pointerId !== e.pointerId) return;
-        const dy = e.clientY - d.lastY;
-        d.lastY = e.clientY;
-        d.totalMove += Math.abs(dy);
-        if (d.totalMove > 4) {
-          d.wasDragged = true;
-          targetPosRef.current -= dy / 56;
-          commitPos(targetPosRef.current);
-        }
-      }}
-      onPointerUp={(e) => {
-        const d = dragRef.current;
-        if (!d.active || d.pointerId !== e.pointerId) return;
-        d.active = false;
-        if (d.wasDragged) {
-          const snapped = Math.round(targetPosRef.current);
-          targetPosRef.current = snapped;
-          commitPos(snapped);
-          window.setTimeout(() => {
-            dragRef.current.wasDragged = false;
-          }, 50);
-        }
-      }}
-      onKeyDown={(e) => {
-        if (e.key === "ArrowDown" || e.key === "ArrowRight") {
-          e.preventDefault();
-          onSelect(wrapArcIndex(activeIdx + 1, count));
-        } else if (e.key === "ArrowUp" || e.key === "ArrowLeft") {
-          e.preventDefault();
-          onSelect(wrapArcIndex(activeIdx - 1, count));
-        }
-      }}
-      style={{ "--ow-active": "#B7471F", "--ow-text": "#737373" } as React.CSSProperties}
-      className="relative flex flex-col items-start justify-center text-left z-20 w-full max-w-[90vw] sm:max-w-[420px] lg:max-w-[460px] min-h-[470px] outline-none"
-    >
-      {/* Curved 3D-Arc Neighboring Project Titles Above & Below */}
-      <div className="pointer-events-none absolute inset-0 overflow-visible hidden sm:block">
-        {projects.map((p, i) => (
-          <button
-            key={`arc-${p.id}`}
-            ref={(el) => {
-              arcItemRefs.current[i] = el;
-            }}
-            type="button"
-            onClick={() => {
-              if (dragRef.current.wasDragged) return;
-              onSelect(i);
-            }}
-            style={{
-              color:
-                "color-mix(in srgb, var(--ow-text) calc((1 - var(--ow-p, 0)) * 100%), var(--ow-active) calc(var(--ow-p, 0) * 100%))",
-            }}
-            className="absolute left-0 top-1/2 origin-left text-left font-black uppercase tracking-tight text-2xl lg:text-3xl whitespace-nowrap cursor-pointer transition-colors"
-          >
-            {p.titleWhite} <span className="text-[#B7471F]/80">{p.titleOrange}</span>
-          </button>
-        ))}
-      </div>
-
-      {/* Active Center Project Card */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={currentProject.id}
-          initial={{ opacity: 0, y: 18, scale: 0.97, filter: "blur(4px)" }}
-          animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
-          exit={{ opacity: 0, y: -18, scale: 0.97, filter: "blur(4px)" }}
-          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="relative z-10 flex flex-col w-full"
-        >
-          {/* Atmospheric Warm Ember Mist Aura in Background */}
-          <div className="pointer-events-none absolute -inset-10 bg-[radial-gradient(ellipse_at_35%_45%,rgba(255,122,24,0.35)_0%,rgba(234,88,12,0.14)_45%,transparent_75%)] blur-3xl opacity-85" />
-
-          {/* Massive Bold Split-Color Headline with LIVE Embers Particles Canvas */}
-          <div className="relative z-10">
-            <div className="absolute -inset-x-12 -inset-y-8 pointer-events-none z-0 overflow-hidden">
-              <SandSmokeCanvas />
-            </div>
-
-            <h2 className="relative z-10 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[0.95] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
-              <span className="text-white block uppercase tracking-tight drop-shadow-[0_0_24px_rgba(255,255,255,0.25)]">
-                {currentProject.titleWhite}
-              </span>
-              <span className="bg-gradient-to-r from-[#ff9900] via-[#ff7a18] to-[#ff5500] bg-clip-text text-transparent block mt-1 uppercase tracking-tight drop-shadow-[0_0_30px_rgba(255,122,24,0.7)] animate-sandSmokeGlow">
-                {currentProject.titleOrange}
-              </span>
-            </h2>
-          </div>
-
-          {/* Concise Description Paragraph */}
-          <p className="relative z-10 mt-4 text-xs sm:text-sm text-neutral-300 leading-relaxed font-light">
-            {currentProject.description}
-          </p>
-
-          {/* 4 Dark Pill-Shaped Tech Stack Tags with Glowing Amber Dots */}
-          <div className="relative z-10 mt-5 grid grid-cols-2 gap-2.5 w-full">
-            {currentProject.tags.map((tag, i) => (
-              <div
-                key={i}
-                className="flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/10 bg-black/60 backdrop-blur-md text-[11px] font-mono text-neutral-300 hover:border-orange-500/40 hover:text-white transition-all truncate shadow-sm"
-              >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#ff9900] shadow-[0_0_6px_#ff9900]" />
-                <span className="truncate">{tag}</span>
-              </div>
-            ))}
-          </div>
-
-          {/* Action Buttons */}
-          <div className="relative z-10 mt-5 flex items-center gap-3 w-full">
-            <a
-              href={currentProject.githubUrl || "https://github.com"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-black/60 backdrop-blur-md hover:bg-white/10 hover:border-white/40 text-xs font-mono text-white transition-all shadow-sm active:scale-95"
-            >
-              <Github className="w-4 h-4 text-neutral-300" />
-              <span>GitHub</span>
-            </a>
-
-            {currentProject.youtubeUrl && (
-              <a
-                href={currentProject.youtubeUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-2 px-4 py-2 rounded-full border border-red-400/30 bg-red-950/40 text-xs font-mono text-red-200 transition-all hover:border-red-400/60 hover:bg-red-900/50 active:scale-95"
-              >
-                <Youtube className="w-4 h-4 text-red-400" />
-                <span>YouTube</span>
-              </a>
-            )}
-
-            <a
-              href={currentProject.liveUrl || "https://github.com"}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#ff9900] to-[#ff7a18] hover:from-[#ffa726] hover:to-[#ff8a3d] text-black font-bold text-xs font-mono transition-all shadow-[0_0_20px_rgba(255,153,0,0.55)] active:scale-95"
-            >
-              <ExternalLink className="w-4 h-4 text-black" />
-              <span>Visit Now</span>
-            </a>
-          </div>
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  );
-}
-
 interface SelectedProjectsProps {
   scrollYProgress?: MotionValue<number>;
 }
@@ -763,10 +467,10 @@ function SelectedProjects({ scrollYProgress }: SelectedProjectsProps) {
     <div className="relative w-full h-full flex flex-col justify-between p-4 sm:p-8 md:p-12 pointer-events-auto select-none">
       {/* 3-Column Luxury Layout Framing the Fixed Portrait in Center */}
       <div className="relative w-full h-full flex items-center justify-between">
-
+        
         {/* ================= LEFT COLUMN: 10-Project Sliding Window Wallet Stack ================= */}
         <div className="relative flex items-center gap-4 z-20 max-w-[90vw] sm:max-w-[420px] lg:max-w-[450px]">
-
+          
           {/* Far-Left Vertical Progress Rail & Counter */}
           <div className="flex flex-col items-center justify-between self-stretch py-4">
             {/* Top Counter */}
@@ -783,10 +487,11 @@ function SelectedProjects({ scrollYProgress }: SelectedProjectsProps) {
                   <button
                     key={p.id}
                     onClick={() => handleSelectCard(idx)}
-                    className={`relative z-10 rounded-full transition-all duration-300 ${isActive
+                    className={`relative z-10 rounded-full transition-all duration-300 ${
+                      isActive
                         ? "w-2.5 h-2.5 bg-[#ff9900] shadow-[0_0_10px_#ff9900]"
                         : "w-1.5 h-1.5 bg-white/20 hover:bg-white/50"
-                      }`}
+                    }`}
                     title={p.titleWhite}
                   />
                 );
@@ -895,12 +600,92 @@ function SelectedProjects({ scrollYProgress }: SelectedProjectsProps) {
         {/* ================= CENTER COLUMN: Clear Area for Portrait (Fixed & Crisp) ================= */}
         <div className="flex-1 pointer-events-none" />
 
-        {/* ================= RIGHT COLUMN: OptionWheel Arc + Synced Project Information ================= */}
-        <RightProjectArc
-          projects={projects}
-          activeIdx={activeIdx}
-          onSelect={handleSelectCard}
-        />
+        {/* ================= RIGHT COLUMN: Synced Project Information with Sand-Smoke Effect ================= */}
+        <div className="relative flex flex-col items-start text-left z-20 max-w-[90vw] sm:max-w-[420px] lg:max-w-[460px]">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={currentProject.id}
+              initial={{ opacity: 0, x: 25, scale: 0.98 }}
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={{ opacity: 0, x: -20, scale: 1.02 }}
+              transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+              className="relative flex flex-col"
+            >
+              {/* Atmospheric Warm Ember Mist Aura in Background */}
+              <div className="pointer-events-none absolute -inset-10 bg-[radial-gradient(ellipse_at_35%_45%,rgba(255,122,24,0.35)_0%,rgba(234,88,12,0.14)_45%,transparent_75%)] blur-3xl opacity-85" />
+
+              {/* Massive Bold Split-Color Headline with LIVE Embers Particles Canvas */}
+              <div className="relative z-10">
+                {/* 60fps Warm Embers particle canvas behind the headline letters */}
+                <div className="absolute -inset-x-12 -inset-y-8 pointer-events-none z-0 overflow-hidden">
+                  <SandSmokeCanvas />
+                </div>
+
+                <h2 className="relative z-10 text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[0.95] drop-shadow-[0_4px_24px_rgba(0,0,0,0.95)]">
+                  <span className="text-white block uppercase tracking-tight drop-shadow-[0_0_24px_rgba(255,255,255,0.25)]">
+                    {currentProject.titleWhite}
+                  </span>
+                  <span className="bg-gradient-to-r from-[#ff9900] via-[#ff7a18] to-[#ff5500] bg-clip-text text-transparent block mt-1 uppercase tracking-tight drop-shadow-[0_0_30px_rgba(255,122,24,0.7)] animate-sandSmokeGlow">
+                    {currentProject.titleOrange}
+                  </span>
+                </h2>
+              </div>
+
+              {/* Concise Description Paragraph */}
+              <p className="relative z-10 mt-4 text-xs sm:text-sm text-neutral-300 leading-relaxed font-light">
+                {currentProject.description}
+              </p>
+
+              {/* 4 Dark Pill-Shaped Tech Stack Tags with Glowing Amber Dots */}
+              <div className="relative z-10 mt-5 grid grid-cols-2 gap-2.5 w-full">
+                {currentProject.tags.map((tag, i) => (
+                  <div
+                    key={i}
+                    className="flex items-center gap-2 px-3.5 py-2 rounded-full border border-white/10 bg-black/60 backdrop-blur-md text-[11px] font-mono text-neutral-300 hover:border-orange-500/40 hover:text-white transition-all truncate shadow-sm"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#ff9900] shadow-[0_0_6px_#ff9900]" />
+                    <span className="truncate">{tag}</span>
+                  </div>
+                ))}
+              </div>
+
+              {/* Two Prominent Action Buttons in Project Details */}
+              <div className="relative z-10 mt-5 flex items-center gap-3 w-full">
+                <a
+                  href={currentProject.githubUrl || "https://github.com"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-4 py-2 rounded-full border border-white/20 bg-black/60 backdrop-blur-md hover:bg-white/10 hover:border-white/40 text-xs font-mono text-white transition-all shadow-sm active:scale-95"
+                >
+                  <Github className="w-4 h-4 text-neutral-300" />
+                  <span>GitHub</span>
+                </a>
+
+                {currentProject.youtubeUrl && (
+                  <a
+                    href={currentProject.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 px-4 py-2 rounded-full border border-red-400/30 bg-red-950/40 text-xs font-mono text-red-200 transition-all hover:border-red-400/60 hover:bg-red-900/50 active:scale-95"
+                  >
+                    <Youtube className="w-4 h-4 text-red-400" />
+                    <span>YouTube</span>
+                  </a>
+                )}
+
+                <a
+                  href={currentProject.liveUrl || "https://github.com"}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 px-5 py-2 rounded-full bg-gradient-to-r from-[#ff9900] to-[#ff7a18] hover:from-[#ffa726] hover:to-[#ff8a3d] text-black font-bold text-xs font-mono transition-all shadow-[0_0_20px_rgba(255,153,0,0.55)] active:scale-95"
+                >
+                  <ExternalLink className="w-4 h-4 text-black" />
+                  <span>Visit Now</span>
+                </a>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
       </div>
     </div>
   );

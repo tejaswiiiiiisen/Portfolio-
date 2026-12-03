@@ -8,7 +8,7 @@ import MagicalFoliage from "@/components/MagicalFoliage";
 
 export default function MyStoryPage() {
   return (
-    <main className="relative min-h-screen w-full bg-black text-white overflow-x-clip">
+    <main className="relative min-h-screen w-full bg-black text-white overflow-hidden">
       <MagicalFoliage variant="ambient" />
       {/* Floating navigation dock */}
       <Navbar />

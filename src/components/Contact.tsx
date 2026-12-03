@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { Mail, Phone, Linkedin, Github, Copy, Check, ArrowUpRight, Send, CheckCircle2 } from "lucide-react";
-import ScrollStack, { ScrollStackItem } from "@/components/ScrollStack";
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -323,63 +322,6 @@ export default function Contact() {
               </div>
             </div>
           </form>
-        </div>
-
-        {/* Sticky Stacked Collaboration Cards */}
-        <div className="mt-20">
-          <div className="mb-8 flex items-center gap-3">
-            <span className="inline-flex items-center rounded-full border border-amber-400/30 bg-amber-500/10 px-3.5 py-1 text-[11px] font-mono font-semibold uppercase tracking-[0.2em] text-amber-300">
-              Ways to Collaborate
-            </span>
-            <div className="h-px flex-1 bg-gradient-to-r from-amber-500/30 via-white/10 to-transparent" />
-          </div>
-          <ScrollStack
-            theme="dark"
-            stackPosition="15%"
-            itemDistance={100}
-            itemStackDistance={24}
-            itemScale={0.05}
-            baseScale={0.8}
-            dimAmount={0.2}
-            holdDistance={200}
-            useWindowScroll={true}
-            smoothScroll={true}
-            snap={false}
-          >
-            <ScrollStackItem>
-              <div className="flex h-full flex-col justify-between gap-6">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">01 // Backend &amp; API Engineering</span>
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Full-Stack &amp; Scalable Backends</h3>
-                  <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-neutral-300">
-                    Need a reliable Node.js, Express, and MongoDB backend or a complete Next.js product shipped end-to-end? Let&apos;s architect it cleanly.
-                  </p>
-                </div>
-              </div>
-            </ScrollStackItem>
-            <ScrollStackItem>
-              <div className="flex h-full flex-col justify-between gap-6">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">02 // AI Integration</span>
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Smart Automation &amp; AI Workflows</h3>
-                  <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-neutral-300">
-                    From Gemini API assistants and n8n pipelines to custom Python desktop automation, I build practical AI features that solve real bottlenecks.
-                  </p>
-                </div>
-              </div>
-            </ScrollStackItem>
-            <ScrollStackItem>
-              <div className="flex h-full flex-col justify-between gap-6">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-amber-400">03 // Internships &amp; Full-Time Roles</span>
-                <div>
-                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">Open to Engineering Teams</h3>
-                  <p className="mt-3 max-w-2xl text-sm sm:text-base leading-relaxed text-neutral-300">
-                    Final-year BCA developer with 3 months of on-site production internship experience at Macenza — ready to contribute from day one.
-                  </p>
-                </div>
-              </div>
-            </ScrollStackItem>
-          </ScrollStack>
         </div>
 
       </div>

@@ -2,7 +2,6 @@
 
 import React, { memo, useState } from "react";
 import Link from "next/link";
-import StarBorder from "@/components/StarBorder";
 import {
   motion,
   MotionValue,
@@ -177,66 +176,30 @@ function Overlay({ scrollYProgress }: OverlayProps) {
             I&apos;m <strong className="font-semibold text-white">Tejaswi</strong>, a developer focused on building applications, designing APIs, integrating modern technologies, and creating reliable solutions. I turn ideas into functional products through clean code and practical problem-solving.
           </p>
 
-          {/* Two Buttons with StarBorder Perimeter Light */}
+          {/* Two Buttons: One in Orange, Another in Transparent */}
           <div className="mt-4 flex flex-wrap items-center gap-3">
-            {/* Primary Button -> Opens Projects Portal */}
-            <StarBorder
-              as="button"
+            {/* Orange Button -> Opens Projects Portal */}
+            <button
               type="button"
               onClick={() => {
                 window.dispatchEvent(
                   new CustomEvent("open-door-portal", { detail: { id: "projects" } })
                 );
               }}
-              color="#B7471F"
-              trailColor="#B7471F"
-              backgroundColor="#0c0c0f"
-              borderColor="rgba(183, 71, 31, 0.25)"
-              textColor="#fafafa"
-              duration={4}
-              direction="clockwise"
-              stars={1}
-              trailLength={0.35}
-              thickness={1.2}
-              radius={12}
-              glow={0.75}
-              hover="lap"
-              sparkle={false}
-              clickPulse={true}
-              theme="dark"
-              className="group font-bold text-xs sm:text-sm px-5 py-2.5 hover:scale-105 active:scale-95 cursor-pointer"
-              innerClassName="inline-flex items-center gap-2"
+              className="group inline-flex items-center gap-2 rounded-full bg-[#ff6a00] hover:bg-[#ff7a18] text-black font-bold text-xs sm:text-sm px-5 py-2.5 shadow-lg shadow-orange-500/30 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
             >
               <span>Explore My Work</span>
-              <ArrowRight className="h-4 w-4 text-[#E86A33] transition-transform group-hover:translate-x-1" />
-            </StarBorder>
+              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+            </button>
 
-            {/* Secondary Button -> Contact Page */}
-            <StarBorder
-              as={Link}
+            {/* Transparent Button -> Contact Page */}
+            <Link
               href="/contact"
-              color="#B7471F"
-              trailColor="#B7471F"
-              backgroundColor="#0c0c0f"
-              borderColor="rgba(183, 71, 31, 0.25)"
-              textColor="#fafafa"
-              duration={4}
-              direction="clockwise"
-              stars={1}
-              trailLength={0.35}
-              thickness={1.2}
-              radius={12}
-              glow={0.75}
-              hover="lap"
-              sparkle={false}
-              clickPulse={true}
-              theme="dark"
-              className="font-medium text-xs sm:text-sm px-5 py-2.5 hover:scale-105 active:scale-95 cursor-pointer"
-              innerClassName="inline-flex items-center gap-2"
+              className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-transparent hover:bg-white/10 text-white font-medium text-xs sm:text-sm px-5 py-2.5 backdrop-blur-md hover:border-white/40 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer"
             >
               <span>Get In Touch</span>
-              <ArrowUpRight className="h-4 w-4 text-[#E86A33]" />
-            </StarBorder>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
 
           {/* My Core Tech Stack Bento Grid (Moved to Left Side Under Buttons as Requested) */}
