@@ -4,7 +4,7 @@ const basePath = isGithubPages ? '/Portfolio-' : '';
 
 const nextConfig = {
   reactStrictMode: true,
-  output: 'export',
+  ...(isGithubPages ? { output: 'export', trailingSlash: true } : {}),
   basePath: basePath,
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath,
@@ -12,7 +12,6 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  trailingSlash: true,
 };
 
 export default nextConfig;
