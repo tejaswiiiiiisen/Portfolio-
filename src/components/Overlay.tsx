@@ -2,6 +2,7 @@
 
 import React, { memo, useState } from "react";
 import Link from "next/link";
+import SplitFlapText from "./SplitFlapText";
 import {
   motion,
   MotionValue,
@@ -91,20 +92,50 @@ function Overlay({ scrollYProgress }: OverlayProps) {
         >
           <motion.div
             style={{ x: titleX1 }}
-            className="w-full max-w-[95vw] flex items-center justify-between gap-4 sm:gap-8"
+            className="w-full max-w-[95vw] flex items-center justify-between gap-2 sm:gap-6"
           >
-            <span
-              className="neon-orange-outline text-[clamp(2.2rem,8.4vw,8.2rem)] font-medium tracking-[-0.02em] whitespace-nowrap leading-none inline-block origin-center"
-              style={{ transform: "scaleY(1.25)" }}
-            >
-              SOFTWARE
-            </span>
-            <span
-              className="neon-orange-outline text-[clamp(2.2rem,8.4vw,8.2rem)] font-medium tracking-[-0.02em] whitespace-nowrap leading-none inline-block origin-center"
-              style={{ transform: "scaleY(1.25)" }}
-            >
-              ENGINEER
-            </span>
+            <SplitFlapText
+              words={["SOFTWARE", "BACKEND", "CREATIVE"]}
+              flipDuration={0.12}
+              stagger={0.06}
+              cycleDelay={2600}
+              charset="alphanumeric"
+              flipsPerChar={8}
+              order="left"
+              align="left"
+              tileStyle="board"
+              tileColor="#111114"
+              textColor="#fb923c"
+              glare={0.25}
+              depth={0.65}
+              tileRadius={8}
+              gap="clamp(2px, 0.4vw, 6px)"
+              fontSize="clamp(1.15rem, 4.5vw, 4.8rem)"
+              loop
+              padTo={8}
+              intro
+            />
+            <SplitFlapText
+              words={["ENGINEER", "ARCHITECT", "DEVELOPER"]}
+              flipDuration={0.12}
+              stagger={0.06}
+              cycleDelay={2600}
+              charset="alphanumeric"
+              flipsPerChar={8}
+              order="right"
+              align="right"
+              tileStyle="board"
+              tileColor="#111114"
+              textColor="#fb923c"
+              glare={0.25}
+              depth={0.65}
+              tileRadius={8}
+              gap="clamp(2px, 0.4vw, 6px)"
+              fontSize="clamp(1.15rem, 4.5vw, 4.8rem)"
+              loop
+              padTo={9}
+              intro
+            />
           </motion.div>
           <div className="mt-4 sm:mt-6 w-full max-w-[95vw] overflow-hidden">
             <motion.div
