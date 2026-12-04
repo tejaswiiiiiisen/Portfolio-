@@ -172,7 +172,7 @@ export default function LaserFlow({
   seed = 1,
   dust = 0.9,
   streaks = 0.9,
-  dots = 0.38,
+  dots = 0,
   pulse = 0.6,
   speed = 1,
   mouseInteraction = true,
@@ -324,7 +324,7 @@ export default function LaserFlow({
         float surfRight = surfLeft + surfW;
         float surfCenterX = surfLeft + surfW * 0.5;
 
-        float beamPxX = clamp(surfLeft + surfW * uBeamX, surfLeft + 12.0, surfRight - 12.0);
+        float beamPxX = clamp(uBeamX * uResolution.x, surfLeft + 16.0, surfRight - 16.0);
         float beamTipY = mix(-20.0, surfTop, uIntro);
 
         float breath = 1.0 + uPulse * 0.14 * sin(uTime * 2.2) + uPulse * 0.06 * sin(uTime * 5.3);
@@ -422,9 +422,10 @@ export default function LaserFlow({
           dotPattern = mix(1.0, 0.85 + 0.25 * dotMask, uDots);
         }
 
-        // Combine energy outside card + crisp rim
+        // Combine energy outside card + crisp rim, and prevent light from bleeding past card's right gap
+        float rightBleedGuard = smoothstep(surfRight + 36.0, surfRight + 4.0, fragPx.x);
         float interiorMask = max(outsideCard, exp(-abs(boxDist) / 3.5));
-        float totalEnergy = ((beamVal + flareCore * 1.5 + flareWide * 0.85 + topSpill) * interiorMask + rimGlow * 1.25 + sideSpill + streakVal + fogVal + dustVal) * uIntensity * dotPattern;
+        float totalEnergy = ((beamVal + flareCore * 1.5 + flareWide * 0.85 + topSpill) * interiorMask + rimGlow * 1.25 + sideSpill + streakVal + fogVal + dustVal) * rightBleedGuard * uIntensity * dotPattern;
 
         // Map through 16-tone HSV palette
         float palettePos = clamp(1.0 - totalEnergy * 0.52, 0.0, 1.0);

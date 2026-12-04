@@ -6,17 +6,19 @@ import { DarkRevealItem } from "@/components/DarkReveal";
 import MagicalFoliage from "@/components/MagicalFoliage";
 import HoldButton from "@/components/HoldButton";
 import LaserFlow from "@/components/LaserFlow";
+import FlexCarousel from "@/components/FlexCarousel";
+import ParticleText from "@/components/ParticleText";
 import { DOOR_TRANSITION_TIMING, useDoorTransition } from "@/hooks/useDoorTransition";
 import { asset } from "@/lib/assetPath";
 import {
   ArrowLeft,
-  Calendar,
   Briefcase,
   GraduationCap,
   ChevronRight,
   Clock,
   Layers,
   Github,
+  ArrowUpRight,
 } from "lucide-react";
 
 export interface TimelineMilestone {
@@ -493,7 +495,7 @@ export default function DoorsPortal() {
   const doorsContainerRef = useRef<HTMLDivElement | null>(null);
   const rightScrollContainerRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
-  const activeSurfaceRef = useRef<HTMLDivElement | null>(null);
+  const leftCardRef = useRef<HTMLDivElement | null>(null);
   const savedScrollYRef = useRef<number>(0);
 
   const activeCategory =
@@ -1146,84 +1148,63 @@ export default function DoorsPortal() {
             className="fixed inset-0 z-[100] w-screen h-screen overflow-hidden flex flex-col pt-16 sm:pt-20 bg-[#050505] select-none"
             style={{ pointerEvents: transitionPhase === "inside" || transitionPhase === "revealing" ? "auto" : "none" }}
           >
-            {/* Fiery orange LaserFlow starting from the top Navbar down onto the active card */}
-            <LaserFlow
-              key={activeCategory.id}
-              color="#ff6b00"
-              surfaceRef={activeSurfaceRef}
-              beamPosition={0.5}
-              beamWidth={1}
-              intensity={1}
-              intro={true}
-              flare={1}
-              spread={1}
-              spill={1}
-              fog={0.9}
-              dust={0}
-              streaks={0.9}
-              dots={0.38}
-              pulse={0.6}
-              speed={1}
-              mouseInteraction={true}
-              theme="dark"
-              paused={transitionPhase !== "inside" && transitionPhase !== "revealing"}
-              zIndex={35}
-            />
+            {/* Fixed/sticky full-viewport WebGL2 LaserFlow background at z-0 (Projects & Certificates only) */}
+            {activeCategory.id !== "experience" && (
+              <div className="pointer-events-none fixed inset-0 z-0 h-screen w-screen overflow-hidden">
+                <LaserFlow
+                  key={activeCategory.id}
+                  color="#ff5a1f"
+                  surfaceRef={leftCardRef}
+                  beamPosition={0.14}
+                  beamWidth={2.2}
+                  intensity={1.8}
+                  intro={true}
+                  flare={1.1}
+                  spread={0.65}
+                  spill={1.4}
+                  fog={0.35}
+                  dust={0.4}
+                  streaks={2}
+                  dots={0.5}
+                  pulse={1.5}
+                  seed={3}
+                  speed={1.5}
+                  mouseInteraction={true}
+                  theme="dark"
+                  paused={false}
+                  zIndex={0}
+                />
+              </div>
+            )}
 
-            {/* Top Bar with Category Breadcrumbs & Links */}
+            {/* Minimal Floating Doors Back Button (Bar Removed) */}
             <motion.div
-              className="h-14 shrink-0 border-b border-white/10 px-6 sm:px-12 flex items-center justify-between z-30 bg-[#080808]/95 backdrop-blur-md"
-              initial={{ opacity: 0, y: 28, filter: "blur(8px)" }}
-              animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 28, filter: transitionPhase === "revealing" || transitionPhase === "inside" ? "blur(0px)" : "blur(8px)" }}
+              className="pointer-events-none shrink-0 px-6 sm:px-12 pt-2 pb-1 flex items-center relative z-20"
+              initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+              animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 20, filter: transitionPhase === "revealing" || transitionPhase === "inside" ? "blur(0px)" : "blur(8px)" }}
               transition={{ duration: reducedMotion ? 0.22 : 0.42, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 3, ease: "easeOut" }}
             >
-              {/* Sleek Pill Back Button + Active Room Badge */}
-              <div className="flex items-center gap-2.5 text-xs font-mono">
-                <button
-                  onClick={handleBackToDoors}
-                  className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] hover:border-amber-500/50 hover:bg-amber-500/15 px-3.5 py-1.5 font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.6)] transition-all hover:scale-105 active:scale-95 cursor-pointer group"
-                >
-                  <ArrowLeft className="w-3.5 h-3.5 text-[#F59E0B] group-hover:-translate-x-0.5 transition-transform" />
-                  <span>Doors</span>
-                </button>
-                <span className="text-neutral-600">/</span>
-                <span className="inline-flex items-center rounded-full border border-amber-500/35 bg-amber-500/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-amber-400 shadow-[0_0_12px_rgba(245,158,11,0.18)]">
-                  {activeCategory.name}
-                </span>
-              </div>
-
-              {/* Category Switcher Pills */}
-              <div className="flex items-center gap-2">
-                {doorCategories.map((c) => (
-                  <button
-                    key={c.id}
-                    onClick={() => {
-                      setActiveDoorId(c.id);
-                      updateActiveMilestoneIndex(0);
-                      if (rightScrollContainerRef.current) {
-                        rightScrollContainerRef.current.scrollTop = 0;
-                      }
-                    }}
-                    className={`px-3 py-1 rounded-full text-xs font-mono transition-all ${
-                      c.id === activeCategory.id
-                        ? "bg-amber-500/20 text-amber-400 border border-amber-500/40 font-bold shadow-[0_0_12px_rgba(245,158,11,0.2)]"
-                        : "text-neutral-400 hover:text-white border border-white/5 bg-white/[0.03] hover:bg-white/[0.08]"
-                    }`}
-                  >
-                    {c.name}
-                  </button>
-                ))}
-              </div>
+              <button
+                onClick={handleBackToDoors}
+                className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/70 backdrop-blur-md hover:border-amber-500/50 hover:bg-amber-500/15 px-3.5 py-1.5 font-mono text-xs font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.6)] transition-all hover:scale-105 active:scale-95 cursor-pointer group"
+              >
+                <ArrowLeft className="w-3.5 h-3.5 text-[#F59E0B] group-hover:-translate-x-0.5 transition-transform" />
+                <span>Doors</span>
+              </button>
             </motion.div>
 
-            {/* Split Screen Container: 50/50 Balanced Center Split */}
-            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-1 overflow-hidden relative">
+            {/* Split Screen Container: Balanced Center Split with Clean Breathing Gap */}
+            <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-1 lg:gap-8 xl:gap-12 overflow-hidden relative">
               
               {/* =====================================================================
-                 LEFT COLUMN: 100% STATIC, BOLTED IN PLACE (EXACT 50% WIDTH)
+                 LEFT COLUMN: 100% STATIC, LOWERED FOR LASER HEADROOM (z-10)
                  ===================================================================== */}
               <motion.div
-                className="h-full min-h-0 overflow-hidden flex flex-col justify-center p-3 sm:p-4 lg:p-6 border-r border-white/10 select-none relative z-20 bg-[#121214]"
+                className={`h-full min-h-0 overflow-hidden flex flex-col p-3 sm:p-4 lg:p-6 border-r border-white/10 select-none relative z-10 ${
+                  activeCategory.id === "experience"
+                    ? "justify-center bg-[#121214]"
+                    : "justify-end lg:pr-8 xl:pr-10 bg-transparent"
+                }`}
                 initial={{ opacity: 0, y: 18, scale: 0.96 }}
                 animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18, scale: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0.96 }}
                 transition={{ duration: reducedMotion ? 0.22 : 0.46, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger, ease: "easeOut" }}
@@ -1246,237 +1227,147 @@ export default function DoorsPortal() {
                     </div>
                   </div>
                 ) : (
-                  /* Floating Curved Card Container (for Projects, Certificates, Skills) */
-                  <div className="relative w-full h-full flex items-center justify-center">
-                    {/* Soft Golden Ambient Light Spill behind the card */}
-                    <div className="pointer-events-none absolute -inset-2.5 rounded-[32px] bg-gradient-to-br from-amber-500/25 via-transparent to-amber-600/15 blur-2xl" />
-
-                    {/* Subtle Floating Dust Particles around glowing edges */}
-                    <div className="pointer-events-none absolute inset-0 overflow-visible z-30">
-                      <div className="absolute -top-1 left-12 w-1.5 h-1.5 rounded-full bg-[#FEF08A] shadow-[0_0_8px_#F59E0B] animate-pulse" />
-                      <div className="absolute top-28 -left-1.5 w-1.5 h-1.5 rounded-full bg-[#FBBF24] shadow-[0_0_10px_#F59E0B] animate-ping opacity-75" style={{ animationDuration: '3.2s' }} />
-                      <div className="absolute top-64 -left-1 w-1 h-1 rounded-full bg-[#FDE68A] shadow-[0_0_6px_#F59E0B] animate-pulse" style={{ animationDuration: '2.5s' }} />
-                      <div className="absolute -bottom-1.5 right-16 w-1.5 h-1.5 rounded-full bg-[#F59E0B] shadow-[0_0_10px_#F59E0B] animate-pulse" style={{ animationDuration: '3.8s' }} />
-                    </div>
-
-                    {/* Sleek Rounded Dark-Charcoal UI Card Border with Concentrated Neon Glow */}
+                  /* Clean Matte-Black Card Container (for Projects, Certificates) */
+                  <div className="relative mt-20 sm:mt-24 w-full flex items-end justify-center">
                     <div
-                      className="relative w-full h-full rounded-2xl sm:rounded-3xl p-[1.5px] sm:p-[2px] transition-all shadow-[0_0_45px_rgba(245,158,11,0.22),-8px_0_35px_rgba(245,158,11,0.3),12px_20px_45px_rgba(245,158,11,0.18),0_25px_60px_rgba(0,0,0,0.95)]"
-                      style={{
-                        background: "linear-gradient(135deg, #FDE68A 0%, #F59E0B 20%, #B45309 42%, rgba(255,255,255,0.06) 65%, #D97706 88%, #FBBF24 100%)",
-                      }}
+                      ref={leftCardRef}
+                      className="relative w-full rounded-2xl sm:rounded-3xl border border-white/15 bg-[#0c0c10] p-5 sm:p-6 flex flex-col justify-between gap-3.5 overflow-hidden select-none shadow-[0_20px_50px_rgba(0,0,0,0.9)]"
                     >
-                      {/* Bright White-Gold Glowing Node Dot on the upper-left vertical border */}
-                      <div className="absolute -left-[6px] top-28 z-40 flex flex-col items-center pointer-events-none">
-                        {/* Faint Vertical Light Trail extending up and down */}
-                        <div
-                          className="w-[1.5px] h-16 sm:h-20 -mb-2"
-                          style={{
-                            background: "linear-gradient(180deg, transparent 0%, rgba(245,158,11,0.3) 30%, #F59E0B 70%, #FFFFFF 100%)",
-                            filter: "drop-shadow(0 0 6px #F59E0B)",
-                          }}
-                        />
-                        {/* Node Dot: Outer Ring + Center White Core */}
-                        <div className="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-[#D97706] via-[#F59E0B] to-[#FEF08A] p-[1.5px] shadow-[0_0_12px_#F59E0B,0_0_24px_rgba(245,158,11,0.9)] flex items-center justify-center">
-                          <div className="w-full h-full rounded-full bg-[#18181B] flex items-center justify-center p-[1px]">
-                            <div className="w-full h-full rounded-full bg-white shadow-[0_0_6px_#FFFFFF]" />
-                          </div>
-                        </div>
-                        {/* Trail Downward */}
-                        <div
-                          className="w-[1.5px] h-16 sm:h-20 -mt-2"
-                          style={{
-                            background: "linear-gradient(180deg, #FFFFFF 0%, #F59E0B 30%, rgba(245,158,11,0.2) 70%, transparent 100%)",
-                            filter: "drop-shadow(0 0 6px #F59E0B)",
-                          }}
-                        />
+                      {/* Clean Timeline Header */}
+                      <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-white/10">
+                        <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white leading-tight">
+                          Let&apos;s go <span className="text-amber-400">back in time.</span>
+                        </h2>
                       </div>
 
-                      {/* Inner Dark Charcoal Card Body */}
-                      <div className="w-full h-full rounded-[calc(theme(borderRadius.2xl)-1.5px)] sm:rounded-[calc(theme(borderRadius.3xl)-2px)] bg-[#141417] p-5 sm:p-7 lg:p-8 flex flex-col justify-between relative overflow-hidden select-none">
-                        {/* Subtle inner ambient shading */}
-                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-amber-500/[0.04] via-transparent to-black/40" />
-                    {/* Top Section: Hanging Swinging Nameplate Plaque */}
-                    <div className="relative pt-2 pb-4 -mt-2">
-                      {/* Top Ceiling Mounting Pegs (Fixed to ceiling bar) */}
-                      <div className="w-full max-w-[430px] flex justify-between px-10 relative z-30 pointer-events-none">
-                        <div className="flex flex-col items-center">
-                          <div className="w-4 h-4 rounded-full bg-gradient-to-br from-[#F3F4F6] via-[#9CA3AF] to-[#374151] shadow-lg border border-black/40 flex items-center justify-center">
-                            <div className="w-1.5 h-1.5 rounded-full bg-[#111827]" />
-                          </div>
-                        </div>
-                        <div className="flex flex-col items-center">
-                          <div className="w-4 h-4 rounded-full bg-gradient-to-br from-[#F3F4F6] via-[#9CA3AF] to-[#374151] shadow-lg border border-black/40 flex items-center justify-center">
-                            <div className="w-1.5 h-1.5 rounded-full bg-[#111827]" />
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Swinging Assembly: Chains + Plaque */}
-                      <motion.div
-                        className="relative w-full max-w-[430px] -mt-1.5 origin-top"
-                        style={{ transformOrigin: "50% -8px" }}
-                        animate={{
-                          rotate: [-4.8, 4.8, -4.8],
-                          x: [-2.5, 2.5, -2.5],
-                        }}
-                        transition={{
-                          duration: 4.8,
-                          repeat: Infinity,
-                          ease: "easeInOut",
-                        }}
-                      >
-                        {/* Vintage Golden-Brass Suspension Chains */}
-                        <div className="flex justify-between px-10 relative z-10 pointer-events-none">
-                          {/* Left Golden-Brass Chain */}
-                          <svg width="12" height="38" viewBox="0 0 12 38" fill="none" className="overflow-visible drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
-                            <ellipse cx="6" cy="6" rx="4" ry="6" stroke="#D97706" strokeWidth="2" fill="#78350F" />
-                            <ellipse cx="6" cy="15" rx="3.5" ry="5.5" stroke="#FBBF24" strokeWidth="1.8" fill="#92400E" />
-                            <ellipse cx="6" cy="24" rx="4" ry="6" stroke="#D97706" strokeWidth="2" fill="#78350F" />
-                            <ellipse cx="6" cy="33" rx="3.5" ry="5.5" stroke="#FEF08A" strokeWidth="1.8" fill="#B45309" />
-                          </svg>
-                          {/* Right Golden-Brass Chain */}
-                          <svg width="12" height="38" viewBox="0 0 12 38" fill="none" className="overflow-visible drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]">
-                            <ellipse cx="6" cy="6" rx="4" ry="6" stroke="#D97706" strokeWidth="2" fill="#78350F" />
-                            <ellipse cx="6" cy="15" rx="3.5" ry="5.5" stroke="#FBBF24" strokeWidth="1.8" fill="#92400E" />
-                            <ellipse cx="6" cy="24" rx="4" ry="6" stroke="#D97706" strokeWidth="2" fill="#78350F" />
-                            <ellipse cx="6" cy="33" rx="3.5" ry="5.5" stroke="#FEF08A" strokeWidth="1.8" fill="#B45309" />
-                          </svg>
-                        </div>
-
-                        {/* Skin/Cardstock Hanging Plaque */}
-                        <motion.div
-                          className="relative rounded-2xl p-5 sm:p-6 border border-[#B08658]/70 select-none overflow-hidden"
-                          style={{
-                            background: "linear-gradient(175deg, #EAD0B0 0%, #DCBA95 38%, #C79F74 78%, #B88E62 100%)",
-                          }}
-                          animate={{
-                            boxShadow: [
-                              "14px 26px 38px -6px rgba(0, 0, 0, 0.75), 0 0 15px rgba(184, 142, 98, 0.2)",
-                              "-14px 26px 38px -6px rgba(0, 0, 0, 0.75), 0 0 15px rgba(184, 142, 98, 0.2)",
-                              "14px 26px 38px -6px rgba(0, 0, 0, 0.75), 0 0 15px rgba(184, 142, 98, 0.2)",
-                            ],
-                          }}
-                          transition={{
-                            duration: 4.8,
-                            repeat: Infinity,
-                            ease: "easeInOut",
-                          }}
-                        >
-                          {/* Subtle Paper / Leather Surface Highlights */}
-                          <div className="absolute inset-0 bg-gradient-to-b from-white/20 via-transparent to-black/15 pointer-events-none" />
-                          <div className="absolute inset-[3px] rounded-xl border border-white/20 pointer-events-none" />
-
-                          {/* Top Brass Eyelets (Where chains attach) */}
-                          <div className="absolute top-2.5 left-8 w-4 h-4 rounded-full bg-gradient-to-tr from-[#92400E] via-[#FBBF24] to-[#FEF3C7] shadow-md border border-[#78350F] flex items-center justify-center">
-                            <div className="w-1.5 h-1.5 rounded-full bg-[#29180A] shadow-inner" />
-                          </div>
-                          <div className="absolute top-2.5 right-8 w-4 h-4 rounded-full bg-gradient-to-tr from-[#92400E] via-[#FBBF24] to-[#FEF3C7] shadow-md border border-[#78350F] flex items-center justify-center">
-                            <div className="w-1.5 h-1.5 rounded-full bg-[#29180A] shadow-inner" />
-                          </div>
-
-                          {/* Bottom Brass Corner Pins */}
-                          <div className="absolute bottom-2.5 left-3 w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-[#92400E] via-[#FBBF24] to-[#FEF3C7] shadow-sm border border-[#78350F]" />
-                          <div className="absolute bottom-2.5 right-3 w-2.5 h-2.5 rounded-full bg-gradient-to-tr from-[#92400E] via-[#FBBF24] to-[#FEF3C7] shadow-sm border border-[#78350F]" />
-
-                          {/* Plaque Content */}
-                          <div className="space-y-2 pt-1 relative z-10">
-                            <div className="inline-flex items-center gap-2 font-mono text-[11px] sm:text-xs uppercase tracking-widest text-[#6E4F28] font-bold">
-                              <span className="w-2 h-2 rounded-full bg-[#E58A1F] shadow-[0_0_8px_#E58A1F] animate-pulse" />
-                              <span>{activeCategory.name.toUpperCase()} // TIMELINE</span>
-                            </div>
-
-                            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black tracking-tight text-[#171412] leading-tight">
-                              Let&apos;s go back in time.
-                            </h2>
-
-                            <p className="text-[11px] sm:text-xs text-[#4F3E2F] font-medium max-w-sm leading-relaxed">
-                              A chronological retrospective of software engineering, design systems, and academic milestones.
-                            </p>
-                          </div>
-                        </motion.div>
-                      </motion.div>
-                    </div>
-
-                    {/* Center Section: Dynamic Active Project Name & Step Indicator */}
-                    <div className="my-auto py-3">
-                      <div className="min-h-[110px] sm:min-h-[130px] flex items-center overflow-hidden">
+                      {/* Center Section: Active Title, Description & 2 Action Buttons */}
+                      <div className="py-0.5">
                         <AnimatePresence mode="wait">
                           <motion.div
                             key={currentMilestone.id}
-                            initial={{ opacity: 0, y: 16 }}
+                            initial={{ opacity: 0, y: 12 }}
                             animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -16 }}
-                            transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                            className="space-y-1.5"
+                            exit={{ opacity: 0, y: -12 }}
+                            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                            className="w-full space-y-2.5"
                           >
-                            <div className="inline-flex items-center gap-2 text-[11px] font-mono uppercase tracking-widest text-[#F59E0B] font-semibold">
-                              <span className="w-2 h-2 rounded-full bg-[#F59E0B] animate-pulse shadow-[0_0_8px_#F59E0B]" />
-                              <span>PROJECT {currentMilestone.stepNumber} // ACTIVE</span>
-                            </div>
-                            <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-white tracking-tight leading-snug drop-shadow-[0_4px_24px_rgba(255,255,255,0.18)]">
-                              {currentMilestone.role}
-                            </h3>
-                            <p className="text-xs font-mono text-neutral-400 uppercase tracking-wide">
+                            {(() => {
+                              const parenIdx = currentMilestone.role.indexOf("(");
+                              const primaryTitle =
+                                parenIdx > 0
+                                  ? currentMilestone.role.slice(0, parenIdx).trim()
+                                  : currentMilestone.role;
+                              const secondaryTitle =
+                                parenIdx > 0
+                                  ? currentMilestone.role.slice(parenIdx).trim()
+                                  : null;
+                              return (
+                                <h3 className="tracking-tight leading-tight">
+                                  <span className="block text-2xl sm:text-3xl font-black text-white">
+                                    {primaryTitle}
+                                  </span>
+                                  {secondaryTitle && (
+                                    <span className="mt-0.5 block text-sm sm:text-base font-medium text-neutral-300">
+                                      {secondaryTitle}
+                                    </span>
+                                  )}
+                                </h3>
+                              );
+                            })()}
+
+                            <p className="text-[11px] font-mono text-amber-400/85 uppercase tracking-[0.14em] truncate">
                               {currentMilestone.company}
                             </p>
+
+                            {/* Clear Description of Selected Image/Project */}
+                            <p className="text-xs sm:text-[13px] text-neutral-300 leading-relaxed line-clamp-4">
+                              {currentMilestone.bullets.slice(0, 2).join(" ")}
+                            </p>
+
+                            {/* 2 Action Buttons: GitHub + Visit Now (or LinkedIn + View Certificate) */}
+                            <div className="pt-1 flex flex-wrap items-center gap-2.5">
+                              <a
+                                href={
+                                  activeCategory.id === "certificates"
+                                    ? "https://www.linkedin.com/in/tejaswi-sen/"
+                                    : currentMilestone.githubUrl || "https://github.com/tejaswiiiiiisen"
+                                }
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-amber-500/40 hover:bg-amber-500/15 px-4 py-2 text-xs font-mono font-bold text-neutral-200 hover:text-amber-300 transition-all"
+                              >
+                                {activeCategory.id === "certificates" ? (
+                                  <Briefcase className="w-3.5 h-3.5 text-amber-400" />
+                                ) : (
+                                  <Github className="w-3.5 h-3.5" />
+                                )}
+                                <span>{activeCategory.id === "certificates" ? "LinkedIn" : "GitHub"}</span>
+                              </a>
+                              {(currentMilestone.liveUrl || currentMilestone.image) && (
+                                <a
+                                  href={
+                                    activeCategory.id === "certificates"
+                                      ? currentMilestone.image ? asset(currentMilestone.image) : "#"
+                                      : currentMilestone.liveUrl || currentMilestone.githubUrl || "#"
+                                  }
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-black px-4 py-2 text-xs font-mono font-bold transition-all"
+                                >
+                                  <span>{activeCategory.id === "certificates" ? "View Certificate" : "Visit Now"}</span>
+                                  <ArrowUpRight className="w-3.5 h-3.5" />
+                                </a>
+                              )}
+                            </div>
                           </motion.div>
                         </AnimatePresence>
-                      </div>
 
-                      <div className="text-xs sm:text-sm font-mono tracking-widest uppercase text-neutral-300 mt-2 flex items-center gap-2">
-                        <Calendar className="w-4 h-4 text-[#F59E0B]" />
-                        <span className="text-white font-bold">{currentMilestone.dateRange}</span>
-                      </div>
-
-                      <div className="w-full max-w-xs flex flex-col gap-2 mt-4">
-                        <div className="flex items-center justify-between text-xs font-mono">
-                          <span className="text-amber-400 font-bold">{currentMilestone.stepNumber}</span>
-                          <span className="text-[#A1A1AA]">
-                            / {milestones.length < 10 ? `0${milestones.length}` : milestones.length}
+                        {/* Bottom Multi-Segment Navigation Track */}
+                        <div className="mt-3.5 pt-3 border-t border-white/10 flex items-center gap-3">
+                          <span className="font-mono text-xs font-bold text-amber-400 shrink-0">
+                            {currentMilestone.stepNumber}
                           </span>
-                        </div>
 
-                        <div className="flex items-center gap-1 sm:gap-1.5 w-full">
-                          {milestones.map((m, sI) => {
-                            const isActiveSegment = sI === activeMilestoneIndex;
-                            const isPassedSegment = sI < activeMilestoneIndex;
+                          <div className="flex flex-1 items-center gap-1 sm:gap-1.5">
+                            {milestones.map((m, sI) => {
+                              const isActiveSegment = sI === activeMilestoneIndex;
+                              const isPassedSegment = sI < activeMilestoneIndex;
 
-                            return (
-                              <button
-                                key={m.id}
-                                onClick={() => scrollToMilestone(sI)}
-                                className="flex-1 h-2 rounded-full cursor-pointer transition-all duration-300 focus:outline-none"
-                                style={{
-                                  backgroundColor: isActiveSegment
-                                    ? "#F59E0B"
-                                    : isPassedSegment
-                                    ? "#B45309"
-                                    : "#27272A",
-                                  boxShadow: isActiveSegment
-                                    ? "0 0 12px #F59E0B"
-                                    : "none",
-                                }}
-                                title={`Jump to ${m.role}`}
-                              />
-                            );
-                          })}
+                              return (
+                                <button
+                                  key={m.id}
+                                  onClick={() => scrollToMilestone(sI)}
+                                  className="flex-1 h-1.5 rounded-full cursor-pointer transition-all duration-300 focus:outline-none"
+                                  style={{
+                                    backgroundColor: isActiveSegment
+                                      ? "#F59E0B"
+                                      : isPassedSegment
+                                      ? "#B45309"
+                                      : "rgba(39, 39, 42, 0.7)",
+                                  }}
+                                  title={`Jump to ${m.role}`}
+                                />
+                              );
+                            })}
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                </div>
                 </div>
               )}
               </motion.div>
 
               {/* =====================================================================
-                 RIGHT COLUMN: INDEPENDENT SCROLLABLE VIEWPORT (EXACT 50% WIDTH)
+                 RIGHT COLUMN: FLEXCAROUSEL FOR PROJECTS & CERTIFICATES, TIMELINE FOR EXPERIENCE
                  ===================================================================== */}
               <motion.div
                 ref={rightScrollContainerRef}
                 data-lenis-prevent
-                className="h-full min-h-0 overflow-y-auto overscroll-contain pl-3 sm:pl-4 pr-3 sm:pr-5 lg:pr-6 relative z-10"
+                className={`h-full min-h-0 relative z-10 ${
+                  activeCategory.id === "experience"
+                    ? "overflow-y-auto overscroll-contain pl-4 sm:pl-6 lg:pl-8 pr-3 sm:pr-5 lg:pr-6"
+                    : "flex flex-col justify-between overflow-hidden px-2 sm:px-4"
+                }`}
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18 }}
                 transition={{ duration: reducedMotion ? 0.22 : 0.46, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 2, ease: "easeOut" }}
@@ -1486,7 +1377,66 @@ export default function DoorsPortal() {
                   overscrollBehavior: "contain",
                 }}
               >
-                {/* Continuous Vertical Timeline Track Line - Positioned flush against the cards */}
+                {activeCategory.id !== "experience" ? (
+                  <div className="flex h-full min-h-0 flex-col py-2">
+                    {/* Interactive ParticleText for Active Project / Certificate */}
+                    <div className="shrink-0 h-[88px] sm:h-[104px] w-full text-white">
+                      <ParticleText
+                        text={(() => {
+                          const p = currentMilestone.role.indexOf("(");
+                          return p > 0
+                            ? currentMilestone.role.slice(0, p).trim()
+                            : currentMilestone.role;
+                        })()}
+                        particleSize={2}
+                        density={4}
+                        color="currentColor"
+                        highlightColor="#ff5a36"
+                        highlightMode="motion"
+                        shape="circle"
+                        intro="gather"
+                        scatter={180}
+                        gatherDuration={1600}
+                        stagger={420}
+                        clickBurst
+                        burstStrength={1}
+                        pointerRepel={40}
+                        repelRadius={120}
+                        idleDrift={0.7}
+                        trigger="hover"
+                        fontSize="clamp(1.85rem, 3.8vw, 3.25rem)"
+                        fontWeight={800}
+                        fontFamily="inherit"
+                        glow
+                      />
+                    </div>
+
+                    {/* Interactive WebGL2 Liquid-Glass FlexCarousel */}
+                    <div className="relative flex-1 min-h-[300px] w-full">
+                      <FlexCarousel
+                        key={activeCategory.id}
+                        items={milestones.map((m) => ({
+                          src: m.image ? asset(m.image) : asset("/images/projects/hrms-preview.jpg"),
+                          alt: m.role,
+                          title: m.role,
+                          subtitle: m.company,
+                        }))}
+                        preset="liquid"
+                        intro="rise"
+                        fit="square"
+                        cardHeight={0.68}
+                        gap={16}
+                        radius={18}
+                        squeeze={0.2}
+                        focusOnClick
+                        captions={false}
+                        activeIndex={activeMilestoneIndex}
+                        onChange={(idx) => updateActiveMilestoneIndex(idx)}
+                      />
+                    </div>
+                  </div>
+                ) : (
+                /* Continuous Vertical Timeline Track Line - Experience */
                 <div className="relative border-l border-white/10 pl-3 sm:pl-3.5 py-[22vh] space-y-12 sm:space-y-14 w-full">
                   {milestones.map((milestone, idx) => {
                     const isActive = idx === activeMilestoneIndex;
@@ -1552,9 +1502,6 @@ export default function DoorsPortal() {
 
                         {/* Pixel-Precise Card Design matching reference structure */}
                         <div
-                          ref={(el) => {
-                            if (isActive) activeSurfaceRef.current = el;
-                          }}
                           className={`relative rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-9 backdrop-blur-xl transition-all overflow-hidden ${
                             activeCategory.id === "experience"
                               ? "border border-amber-500/35 bg-gradient-to-br from-[#181822] via-[#121217] to-[#0A0A0E] shadow-[0_0_40px_rgba(245,158,11,0.18),0_20px_50px_rgba(0,0,0,0.95)] ring-1 ring-amber-400/25"
@@ -1738,6 +1685,7 @@ export default function DoorsPortal() {
                     );
                   })}
                 </div>
+                )}
               </motion.div>
             </div>
           </motion.div>
