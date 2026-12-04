@@ -329,65 +329,73 @@ export default function LaserFlow({
 
         float breath = 1.0 + uPulse * 0.14 * sin(uTime * 2.2) + uPulse * 0.06 * sin(uTime * 5.3);
 
-        // 1. Vertical laser beam above surface
-        float dxBeam = abs(fragPx.x - beamPxX) / max(1.0, uBeamWidth * 1.0);
-        float aboveSurface = 1.0 - smoothstep(beamTipY - 4.0, beamTipY + 6.0, fragPx.y);
-        float beamCore = exp(-dxBeam * dxBeam * 0.24) * aboveSurface;
-        float beamMid = exp(-dxBeam * 0.12) * aboveSurface;
-        float beamHaze = exp(-dxBeam * 0.025) * aboveSurface;
+        // 1. Vertical laser beam with bell-shaped liquid-light flare approaching top edge
+        float distToTop = max(0.0, beamTipY - fragPx.y);
+        float approach = exp(-distToTop / 120.0);
+        float bellWidth = mix(uBeamWidth, surfW * 0.48 * uSpread, pow(approach, 2.4));
 
-        // Subtle plasma turbulence inside the vertical beam
-        float beamFlow = fbm(vec2(fragPx.x * 0.04, fragPx.y * 0.015 - uTime * 2.8 + uSeed * 7.0));
-        float beamVal = (beamCore * 1.45 + beamMid * 0.72 + beamHaze * 0.25) * (0.85 + 0.3 * beamFlow) * breath;
+        float dxBeam = abs(fragPx.x - beamPxX);
+        float aboveSurface = 1.0 - smoothstep(beamTipY - 2.0, beamTipY + 4.0, fragPx.y);
+        float beamCore = exp(-pow(dxBeam / max(1.0, uBeamWidth * 0.55), 2.0)) * aboveSurface;
+        float bellFlare = exp(-pow(dxBeam / max(1.0, bellWidth), 2.0)) * approach * aboveSurface;
+        float beamHaze = exp(-dxBeam / max(28.0, 72.0 * uSpread)) * aboveSurface;
 
-        // 2. Impact flare on top edge of surface
-        vec2 impactDelta = vec2((fragPx.x - beamPxX) / max(1.0, spreadFactor), fragPx.y - beamTipY);
-        float impactDist = length(vec2((fragPx.x - beamPxX) / max(24.0, 95.0 * uSpread), (fragPx.y - beamTipY) / 22.0));
-        float flareCore = exp(-impactDist * impactDist * 2.2) * uIntro * uFlare;
-        float flareWide = exp(-abs(fragPx.x - beamPxX) / max(40.0, 220.0 * uSpread)) * exp(-abs(fragPx.y - beamTipY) / 28.0) * uIntro * uFlare;
+        // Subtle plasma turbulence inside the vertical beam & upper smoke
+        float beamFlow = fbm(vec2(fragPx.x * 0.035, fragPx.y * 0.014 - uTime * 2.6 + uSeed * 7.0));
+        float beamVal = (beamCore * 1.65 + bellFlare * 1.15 + beamHaze * 0.28) * (0.86 + 0.28 * beamFlow) * breath;
 
-        // 3. Top-edge horizontal spread & corner spill hugging surfaceRef borderRadius
+        // 2. Impact flare & bright sheet across top edge of surface
+        float impactDist = length(vec2((fragPx.x - beamPxX) / max(30.0, surfW * 0.36 * uSpread), (fragPx.y - beamTipY) / 26.0));
+        float flareCore = exp(-impactDist * impactDist * 1.8) * uIntro * uFlare;
+        float flareWide = exp(-abs(fragPx.x - beamPxX) / max(60.0, surfW * 0.58 * uSpread)) * exp(-abs(fragPx.y - beamTipY) / 34.0) * uIntro * uFlare;
+
+        // 3. Card perimeter SDF & exterior mask (keeps card interior dark & readable)
         vec2 boxCenter = vec2(surfCenterX, surfTop + surfH * 0.5);
         vec2 halfSize = vec2(surfW * 0.5, surfH * 0.5);
-        float boxDist = sdRoundedBox(fragPx - boxCenter, halfSize, min(uSurfaceRadius, min(halfSize.x, halfSize.y)));
+        float r = min(uSurfaceRadius, min(halfSize.x, halfSize.y));
+        float boxDist = sdRoundedBox(fragPx - boxCenter, halfSize, r);
+        float outsideCard = smoothstep(-2.0, 2.5, boxDist);
 
-        // Edge band tightly hugging the rounded perimeter
-        float edgeGlow = exp(-abs(boxDist) / 7.5);
-        float outerAura = exp(-max(boxDist, 0.0) / 34.0);
+        // Crisp white-orange rim hugging the top edge & top corners
+        float topProximity = exp(-max(fragPx.y - surfTop, -24.0) / 28.0) * step(surfTop - 28.0, fragPx.y);
+        float horizSpread = exp(-abs(fragPx.x - beamPxX) / max(80.0, surfW * 0.68 * uSpread));
+        float rimGlow = exp(-abs(boxDist) / 3.2) * (topProximity * 1.25 + 0.15) * horizSpread * uIntro;
+        float outerAura = exp(-max(boxDist, 0.0) / 38.0) * outsideCard;
 
-        // Top-edge weight: strongest at impact and fading horizontally toward corners
-        float horizSpread = exp(-abs(fragPx.x - beamPxX) / max(60.0, surfW * 0.62 * uSpread));
-        float topProximity = exp(-max(fragPx.y - surfTop, -24.0) / 18.0) * step(surfTop - 26.0, fragPx.y);
+        // 4. Both-sides waterfall spill pouring down from left & right corners outside the card
+        float fallY = max(0.0, fragPx.y - surfTop);
+        float belowTop = smoothstep(surfTop - 10.0, surfTop + 14.0, fragPx.y);
+        float fallFade = exp(-fallY / max(80.0, surfH * 0.92 * uSpill));
+        float sideFan = fallY * 0.085;
 
-        // Corner spill: orange light pouring over left & right corners and flowing down the sides
-        float distLeftCorner = length(fragPx - vec2(surfLeft + uSurfaceRadius * 0.4, surfTop + uSurfaceRadius * 0.4));
-        float distRightCorner = length(fragPx - vec2(surfRight - uSurfaceRadius * 0.4, surfTop + uSurfaceRadius * 0.4));
-        float onLeftSide = exp(-abs(fragPx.x - surfLeft) / 14.0) * smoothstep(surfTop - 6.0, surfTop + 22.0, fragPx.y) * exp(-max(fragPx.y - surfTop, 0.0) / (150.0 * uSpill + 1.0));
-        float onRightSide = exp(-abs(fragPx.x - surfRight) / 14.0) * smoothstep(surfTop - 6.0, surfTop + 22.0, fragPx.y) * exp(-max(fragPx.y - surfTop, 0.0) / (150.0 * uSpill + 1.0));
-        float cornerPools = (exp(-distLeftCorner / 42.0) + exp(-distRightCorner / 42.0)) * 0.85 * uSpill;
+        float leftEdgeDist = max(0.0, surfLeft - fragPx.x);
+        float rightEdgeDist = max(0.0, fragPx.x - surfRight);
+        float leftSheet = exp(-pow(max(0.0, leftEdgeDist - sideFan * 0.35) / (26.0 + sideFan), 2.0)) * step(fragPx.x, surfLeft + 8.0);
+        float rightSheet = exp(-pow(max(0.0, rightEdgeDist - sideFan * 0.35) / (26.0 + sideFan), 2.0)) * step(surfRight - 8.0, fragPx.x);
 
-        // Flowing animated plasma along the top & side edges
-        float edgeNoise = fbm(vec2(fragPx.x * 0.025 + uTime * 0.6, fragPx.y * 0.025 - uTime * 1.1 + uSeed));
-        float topSpill = edgeGlow * (horizSpread * 1.15 * topProximity) * (0.78 + 0.45 * edgeNoise) * uIntro;
-        float sideSpill = (onLeftSide + onRightSide + cornerPools) * (0.7 + 0.5 * edgeNoise) * uIntro * uSpill;
+        float waterfallNoise = fbm(vec2(fragPx.x * 0.032, fragPx.y * 0.012 - uTime * 1.9 + uSeed * 3.0));
+        float streakLines = 0.72 + 0.45 * sin(fragPx.x * 0.35 + waterfallNoise * 4.0);
+        float sideSpill = (leftSheet + rightSheet) * belowTop * fallFade * outsideCard * (0.75 + 0.45 * waterfallNoise) * streakLines * 1.35 * uIntro * uSpill;
 
-        // 4. Radial splash streaks at impact
+        float topSpill = exp(-abs(boxDist) / 9.0) * horizSpread * topProximity * (0.8 + 0.4 * waterfallNoise) * uIntro;
+
+        // 5. Fine vertical/radial splash streaks
         vec2 splashVec = fragPx - vec2(beamPxX, beamTipY);
         float splashAngle = atan(splashVec.y, splashVec.x);
-        float streakNoise = pow(max(0.0, sin(splashAngle * 14.0 + uTime * 3.0 + uSeed * 5.0) * 0.5 + 0.5), 4.0);
-        float streakMask = exp(-length(splashVec) / (135.0 * uSpread)) * step(-40.0, splashVec.y) * step(splashVec.y, 45.0);
-        float streakVal = streakNoise * streakMask * 0.65 * uStreaks * uIntro;
+        float streakNoise = pow(max(0.0, sin(splashAngle * 18.0 + uTime * 2.5 + uSeed * 5.0) * 0.5 + 0.5), 4.0);
+        float streakMask = exp(-length(splashVec) / (150.0 * uSpread)) * step(-45.0, splashVec.y) * step(splashVec.y, 40.0);
+        float streakVal = streakNoise * streakMask * 0.6 * uStreaks * uIntro * outsideCard;
 
-        // 5. Volumetric FBM fog around beam & top edge
+        // 6. Volumetric FBM smoke/fog around upper beam & corners
         vec2 fogUv = vec2(fragPx.x * 0.0045, fragPx.y * 0.0045 - uTime * 0.14) + vec2(uSeed * 3.1, uSeed * 1.7);
         float fogSample = fbm(fogUv);
-        float fogEnvelope = (beamHaze * 0.85 + outerAura * horizSpread * 0.9 + flareWide * 0.55);
-        float fogVal = fogSample * fogEnvelope * 0.72 * uFog;
+        float fogEnvelope = (beamHaze * 0.9 + outerAura * horizSpread * 0.85 + flareWide * 0.45) * outsideCard;
+        float fogVal = fogSample * fogEnvelope * 0.78 * uFog;
 
-        // 6. Rising golden-orange sparkling dust particles
+        // 7. Rising golden-orange sparkling dust particles
         float dustVal = 0.0;
         if (uDust > 0.01) {
-          vec2 dustGrid = vec2(fragPx.x * 0.042, (fragPx.y + uTime * 48.0 * 1.0) * 0.042);
+          vec2 dustGrid = vec2(fragPx.x * 0.042, (fragPx.y + uTime * 48.0) * 0.042);
           vec2 cell = floor(dustGrid);
           vec2 local = fract(dustGrid) - 0.5;
           float rnd = hash21(cell + uSeed * 13.7);
@@ -397,34 +405,34 @@ export default function LaserFlow({
             float twinkle = 0.55 + 0.45 * sin(uTime * 6.0 + rnd * 40.0);
             float spark = smoothstep(0.18, 0.02, d) * twinkle;
             float nearBeamOrEdge = clamp(beamHaze * 1.4 + outerAura * horizSpread * 1.5 + sideSpill, 0.0, 1.0);
-            dustVal = spark * nearBeamOrEdge * 0.95 * uDust;
+            dustVal = spark * nearBeamOrEdge * 0.95 * uDust * outsideCard;
           }
         }
 
-        // 7. Interactive cursor lens brightening fog & sparks
+        // 8. Interactive cursor lens brightening fog & sparks
         float cursorDist = length(fragPx - vec2(uMouse.x * uResolution.x, (1.0 - uMouse.y) * uResolution.y));
         float cursorLens = exp(-cursorDist * cursorDist / max(1.0, uRevealRadius * uRevealRadius * 0.65)) * uMouse.z;
-        fogVal += fogSample * cursorLens * 0.38 * uFog;
-        dustVal *= (1.0 + cursorLens * 0.85);
+        fogVal += fogSample * cursorLens * 0.35 * uFog * outsideCard;
 
-        // 8. Subtle halftone dot-grid texture
+        // 9. Subtle halftone dot-grid texture
         float dotPattern = 1.0;
         if (uDots > 0.01) {
           vec2 dotCell = fract(fragPx / 6.0) - 0.5;
           float dotMask = smoothstep(0.32, 0.14, length(dotCell));
-          dotPattern = mix(1.0, 0.82 + 0.28 * dotMask, uDots);
+          dotPattern = mix(1.0, 0.85 + 0.25 * dotMask, uDots);
         }
 
-        // Combine energy and map through 16-tone HSV palette
-        float totalEnergy = (beamVal + flareCore * 1.65 + flareWide * 0.85 + topSpill + sideSpill + streakVal + fogVal + dustVal) * uIntensity * dotPattern;
+        // Combine energy outside card + crisp rim
+        float interiorMask = max(outsideCard, exp(-abs(boxDist) / 3.5));
+        float totalEnergy = ((beamVal + flareCore * 1.5 + flareWide * 0.85 + topSpill) * interiorMask + rimGlow * 1.25 + sideSpill + streakVal + fogVal + dustVal) * uIntensity * dotPattern;
 
-        // White-hot core at high energy -> fiery orange -> deep burnt-orange haze
+        // Map through 16-tone HSV palette
         float palettePos = clamp(1.0 - totalEnergy * 0.52, 0.0, 1.0);
         vec3 col = samplePalette(palettePos) * totalEnergy;
 
-        // Add subtle white-hot core highlight inside beam & impact center
-        float whiteHot = clamp((beamCore * 0.75 + flareCore * 1.2) * uIntensity, 0.0, 1.0);
-        col += vec3(1.0, 0.94, 0.84) * whiteHot * 0.65;
+        // White-hot core highlight inside beam, impact center, and top rim
+        float whiteHot = clamp((beamCore * 0.85 + flareCore * 1.15 + rimGlow * 0.9) * uIntensity * interiorMask, 0.0, 1.0);
+        col += vec3(1.0, 0.94, 0.84) * whiteHot * 0.72;
 
         // Optional background UI reveal around cursor
         if (uHasReveal > 0.5 && cursorLens > 0.01) {
