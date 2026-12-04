@@ -55,7 +55,7 @@ export default function RootLayout({
           quality="high"
           intro={true}
           contained={false}
-          zIndex={50}
+          zIndex={10060}
         />
         <SmoothScrollProvider>{children}</SmoothScrollProvider>
         <div className="dark-reveal-vignette" aria-hidden="true" />
