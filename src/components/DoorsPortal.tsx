@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { DarkRevealItem } from "@/components/DarkReveal";
 import MagicalFoliage from "@/components/MagicalFoliage";
 import HoldButton from "@/components/HoldButton";
+import LaserFlow from "@/components/LaserFlow";
 import { DOOR_TRANSITION_TIMING, useDoorTransition } from "@/hooks/useDoorTransition";
 import { asset } from "@/lib/assetPath";
 import {
@@ -492,6 +493,7 @@ export default function DoorsPortal() {
   const doorsContainerRef = useRef<HTMLDivElement | null>(null);
   const rightScrollContainerRef = useRef<HTMLDivElement | null>(null);
   const cardRefs = useRef<{ [key: string]: HTMLDivElement | null }>({});
+  const activeSurfaceRef = useRef<HTMLDivElement | null>(null);
   const savedScrollYRef = useRef<number>(0);
 
   const activeCategory =
@@ -1450,10 +1452,33 @@ export default function DoorsPortal() {
               {/* =====================================================================
                  RIGHT COLUMN: INDEPENDENT SCROLLABLE VIEWPORT (EXACT 50% WIDTH)
                  ===================================================================== */}
-              <motion.div
-                ref={rightScrollContainerRef}
-                data-lenis-prevent
-                className="h-full min-h-0 overflow-y-auto overscroll-contain pl-3 sm:pl-4 pr-3 sm:pr-5 lg:pr-6 relative z-10"
+              <div className="relative h-full min-h-0">
+                <LaserFlow
+                  key={activeCategory.id}
+                  color="#ff6b00"
+                  surfaceRef={activeSurfaceRef}
+                  beamPosition={0.5}
+                  beamWidth={1}
+                  intensity={1}
+                  intro={true}
+                  flare={1}
+                  spread={1}
+                  spill={1}
+                  fog={0.9}
+                  dust={0.9}
+                  streaks={0.9}
+                  dots={0.38}
+                  pulse={0.6}
+                  speed={1}
+                  mouseInteraction={true}
+                  theme="dark"
+                  paused={transitionPhase !== "inside" && transitionPhase !== "revealing"}
+                  zIndex={25}
+                />
+                <motion.div
+                  ref={rightScrollContainerRef}
+                  data-lenis-prevent
+                  className="h-full min-h-0 overflow-y-auto overscroll-contain pl-3 sm:pl-4 pr-3 sm:pr-5 lg:pr-6 relative z-10"
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18 }}
                 transition={{ duration: reducedMotion ? 0.22 : 0.46, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 2, ease: "easeOut" }}
@@ -1529,6 +1554,9 @@ export default function DoorsPortal() {
 
                         {/* Pixel-Precise Card Design matching reference structure */}
                         <div
+                          ref={(el) => {
+                            if (isActive) activeSurfaceRef.current = el;
+                          }}
                           className={`relative rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-9 backdrop-blur-xl transition-all overflow-hidden ${
                             activeCategory.id === "experience"
                               ? "border border-amber-500/35 bg-gradient-to-br from-[#181822] via-[#121217] to-[#0A0A0E] shadow-[0_0_40px_rgba(245,158,11,0.18),0_20px_50px_rgba(0,0,0,0.95)] ring-1 ring-amber-400/25"
@@ -1713,6 +1741,7 @@ export default function DoorsPortal() {
                   })}
                 </div>
               </motion.div>
+              </div>
             </div>
           </motion.div>
         )}
