@@ -1146,8 +1146,29 @@ export default function DoorsPortal() {
             className="fixed inset-0 z-[100] w-screen h-screen overflow-hidden flex flex-col pt-16 sm:pt-20 bg-[#050505] select-none"
             style={{ pointerEvents: transitionPhase === "inside" || transitionPhase === "revealing" ? "auto" : "none" }}
           >
-            {/* Fiery sparks behind Projects, Certificates & Experience cards/images */}
-            <MagicalFoliage variant="ambient" zIndex={5} />
+            {/* Fiery orange LaserFlow starting from the top Navbar down onto the active card */}
+            <LaserFlow
+              key={activeCategory.id}
+              color="#ff6b00"
+              surfaceRef={activeSurfaceRef}
+              beamPosition={0.5}
+              beamWidth={1}
+              intensity={1}
+              intro={true}
+              flare={1}
+              spread={1}
+              spill={1}
+              fog={0.9}
+              dust={0}
+              streaks={0.9}
+              dots={0.38}
+              pulse={0.6}
+              speed={1}
+              mouseInteraction={true}
+              theme="dark"
+              paused={transitionPhase !== "inside" && transitionPhase !== "revealing"}
+              zIndex={35}
+            />
 
             {/* Top Bar with Category Breadcrumbs & Links */}
             <motion.div
@@ -1452,33 +1473,10 @@ export default function DoorsPortal() {
               {/* =====================================================================
                  RIGHT COLUMN: INDEPENDENT SCROLLABLE VIEWPORT (EXACT 50% WIDTH)
                  ===================================================================== */}
-              <div className="relative h-full min-h-0">
-                <LaserFlow
-                  key={activeCategory.id}
-                  color="#ff6b00"
-                  surfaceRef={activeSurfaceRef}
-                  beamPosition={0.5}
-                  beamWidth={1}
-                  intensity={1}
-                  intro={true}
-                  flare={1}
-                  spread={1}
-                  spill={1}
-                  fog={0.9}
-                  dust={0.9}
-                  streaks={0.9}
-                  dots={0.38}
-                  pulse={0.6}
-                  speed={1}
-                  mouseInteraction={true}
-                  theme="dark"
-                  paused={transitionPhase !== "inside" && transitionPhase !== "revealing"}
-                  zIndex={25}
-                />
-                <motion.div
-                  ref={rightScrollContainerRef}
-                  data-lenis-prevent
-                  className="h-full min-h-0 overflow-y-auto overscroll-contain pl-3 sm:pl-4 pr-3 sm:pr-5 lg:pr-6 relative z-10"
+              <motion.div
+                ref={rightScrollContainerRef}
+                data-lenis-prevent
+                className="h-full min-h-0 overflow-y-auto overscroll-contain pl-3 sm:pl-4 pr-3 sm:pr-5 lg:pr-6 relative z-10"
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18 }}
                 transition={{ duration: reducedMotion ? 0.22 : 0.46, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 2, ease: "easeOut" }}
@@ -1741,7 +1739,6 @@ export default function DoorsPortal() {
                   })}
                 </div>
               </motion.div>
-              </div>
             </div>
           </motion.div>
         )}

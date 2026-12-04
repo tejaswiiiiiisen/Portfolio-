@@ -324,7 +324,7 @@ export default function LaserFlow({
         float surfRight = surfLeft + surfW;
         float surfCenterX = surfLeft + surfW * 0.5;
 
-        float beamPxX = clamp(uBeamX * uResolution.x, surfLeft + 12.0, surfRight - 12.0);
+        float beamPxX = clamp(surfLeft + surfW * uBeamX, surfLeft + 12.0, surfRight - 12.0);
         float beamTipY = mix(-20.0, surfTop, uIntro);
 
         float breath = 1.0 + uPulse * 0.14 * sin(uTime * 2.2) + uPulse * 0.06 * sin(uTime * 5.3);
