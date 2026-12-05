@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Search, Command, X } from "lucide-react";
+import StarBorder from "@/components/StarBorder";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -91,7 +92,7 @@ export default function Navbar() {
           isVisible || isDoorOpen ? "translate-y-0 opacity-100" : "-translate-y-28 opacity-0"
         }`}
       >
-        <nav className="pointer-events-auto flex items-center justify-between w-full max-w-2xl sm:max-w-3xl h-12 sm:h-13 px-3.5 sm:px-5 rounded-full border border-white/10 bg-white/[0.05] backdrop-blur-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.5)] transition-all">
+        <nav className="pointer-events-auto flex items-center justify-between w-full max-w-2xl sm:max-w-3xl h-12 sm:h-13 px-3.5 sm:px-5 rounded-full border border-white/10 bg-black/75 backdrop-blur-md shadow-[0_8px_32px_0_rgba(0,0,0,0.65)] transition-all">
           {/* Left: Brand Moniker */}
           <div className="flex items-center gap-3">
             <Link
@@ -105,21 +106,38 @@ export default function Navbar() {
           </div>
 
           {/* Center: Navigation Links */}
-          <div className="hidden md:flex items-center gap-1 lg:gap-3">
+          <div className="hidden md:flex items-center gap-1.5 lg:gap-3">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               return (
-                <Link
+                <StarBorder
                   key={link.name}
+                  as={Link}
                   href={link.href}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${
+                  color="#ffffff"
+                  trailColor="#f59e0b"
+                  duration={4}
+                  direction="clockwise"
+                  stars={1}
+                  trailLength={0.3}
+                  thickness={1}
+                  radius={999}
+                  glow={isActive ? 0.65 : 0.45}
+                  hover={isActive ? "lap" : "reveal"}
+                  sparkle={false}
+                  clickPulse
+                  theme="dark"
+                  backgroundColor={isActive ? "rgba(255, 255, 255, 0.14)" : "transparent"}
+                  borderColor={isActive ? "rgba(255, 255, 255, 0.12)" : "transparent"}
+                  textColor={isActive ? "#ffffff" : "#d4d4d8"}
+                  className={`px-3.5 py-1.5 text-xs transition-all duration-200 ${
                     isActive
-                      ? "text-white font-semibold bg-white/15 border border-white/10 shadow-sm"
-                      : "text-neutral-300 hover:text-white hover:bg-white/5"
+                      ? "font-semibold shadow-sm"
+                      : "font-medium hover:text-white hover:bg-white/5"
                   }`}
                 >
                   {link.name}
-                </Link>
+                </StarBorder>
               );
             })}
           </div>

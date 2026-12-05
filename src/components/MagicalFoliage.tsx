@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useRef, memo, type CSSProperties } from "react";
 import { useInView, useReducedMotion } from "framer-motion";
 
 // Pure fiery golden-orange sparks & bokeh embers (no flames) for Magic happens behind the doors
@@ -86,7 +86,7 @@ const ambientSparkParticles: Array<[number, number, number, number, number, numb
   [95.0, 16, 9.6, -14, 0, 0.36, "bokeh"],
 ];
 
-export default function MagicalFoliage({
+function MagicalFoliage({
   variant = "full",
   zIndex,
 }: {
@@ -139,3 +139,5 @@ export default function MagicalFoliage({
     </div>
   );
 }
+
+export default memo(MagicalFoliage);

@@ -20,7 +20,7 @@ export default function SmoothScrollProvider({
     }
 
     const lenis = new Lenis({
-      lerp: 0.09,
+      lerp: 0.08,
       autoRaf: false,
       smoothWheel: true,
       anchors: true,

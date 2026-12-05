@@ -157,7 +157,7 @@ function buildTints(baseRgb: [number, number, number]): Float32Array {
   return out;
 }
 
-export default function LaserFlow({
+function LaserFlow({
   color = "#ff6b00",
   beamPosition = 0.5,
   beamWidth = 1,
@@ -187,6 +187,8 @@ export default function LaserFlow({
   const containerRef = useRef<HTMLDivElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const tintsRef = useRef<Float32Array>(buildTints([1, 0.42, 0]));
+  const introRef = useRef(intro);
+  introRef.current = intro;
 
   useEffect(() => {
     tintsRef.current = buildTints(toRgb(color));
@@ -217,8 +219,9 @@ export default function LaserFlow({
     let simTime = 0;
 
     // Intro drop spring state
-    let introPos = intro && !prefersReducedMotion ? 0 : 1;
+    let introPos = !introRef.current || prefersReducedMotion ? (introRef.current ? 1 : 0) : 0;
     let introVel = 0;
+    let spillPos = !introRef.current || prefersReducedMotion ? (introRef.current ? 1 : 0) : 0;
 
     // Pointer spring state (normalized UV [0..1], y=0 bottom in GL)
     let targetMouseX = 0.5;
@@ -249,6 +252,7 @@ export default function LaserFlow({
       uniform vec2 uResolution;
       uniform float uTime;
       uniform float uIntro;
+      uniform float uSpillDrop;
       uniform float uBeamX;
       uniform float uBeamWidth;
       uniform float uIntensity;
@@ -329,83 +333,88 @@ export default function LaserFlow({
 
         float breath = 1.0 + uPulse * 0.14 * sin(uTime * 2.2) + uPulse * 0.06 * sin(uTime * 5.3);
 
-        // 1. Vertical laser beam with bell-shaped liquid-light flare approaching top edge
-        float distToTop = max(0.0, beamTipY - fragPx.y);
-        float approach = exp(-distToTop / 120.0);
-        float bellWidth = mix(uBeamWidth, surfW * 0.48 * uSpread, pow(approach, 2.4));
-
-        float dxBeam = abs(fragPx.x - beamPxX);
-        float aboveSurface = 1.0 - smoothstep(beamTipY - 2.0, beamTipY + 4.0, fragPx.y);
-        float beamCore = exp(-pow(dxBeam / max(1.0, uBeamWidth * 0.55), 2.0)) * aboveSurface;
-        float bellFlare = exp(-pow(dxBeam / max(1.0, bellWidth), 2.0)) * approach * aboveSurface;
-        float beamHaze = exp(-dxBeam / max(28.0, 72.0 * uSpread)) * aboveSurface;
-
-        // Subtle plasma turbulence inside the vertical beam & upper smoke
-        float beamFlow = fbm(vec2(fragPx.x * 0.035, fragPx.y * 0.014 - uTime * 2.6 + uSeed * 7.0));
-        float beamVal = (beamCore * 1.65 + bellFlare * 1.15 + beamHaze * 0.28) * (0.86 + 0.28 * beamFlow) * breath;
-
-        // 2. Impact flare & bright sheet across top edge of surface
-        float impactDist = length(vec2((fragPx.x - beamPxX) / max(30.0, surfW * 0.36 * uSpread), (fragPx.y - beamTipY) / 26.0));
-        float flareCore = exp(-impactDist * impactDist * 1.8) * uIntro * uFlare;
-        float flareWide = exp(-abs(fragPx.x - beamPxX) / max(60.0, surfW * 0.58 * uSpread)) * exp(-abs(fragPx.y - beamTipY) / 34.0) * uIntro * uFlare;
-
-        // 3. Card perimeter SDF & exterior mask (keeps card interior dark & readable)
+        // Card perimeter SDF & exterior mask (computed first so flare & side spill respect rounded corners)
         vec2 boxCenter = vec2(surfCenterX, surfTop + surfH * 0.5);
         vec2 halfSize = vec2(surfW * 0.5, surfH * 0.5);
         float r = min(uSurfaceRadius, min(halfSize.x, halfSize.y));
         float boxDist = sdRoundedBox(fragPx - boxCenter, halfSize, r);
         float outsideCard = smoothstep(-2.0, 2.5, boxDist);
 
-        // Crisp white-orange rim hugging the top edge & top corners
-        float topProximity = exp(-max(fragPx.y - surfTop, -24.0) / 28.0) * step(surfTop - 28.0, fragPx.y);
-        float horizSpread = exp(-abs(fragPx.x - beamPxX) / max(80.0, surfW * 0.68 * uSpread));
-        float rimGlow = exp(-abs(boxDist) / 3.2) * (topProximity * 1.25 + 0.15) * horizSpread * uIntro;
-        float outerAura = exp(-max(boxDist, 0.0) / 38.0) * outsideCard;
+        // 1. Vertical laser beam with bell-shaped liquid-light flare contained inside rounded corners
+        float cornerInset = max(24.0, r * 1.5);
+        float withinCardWidth = smoothstep(surfLeft, surfLeft + cornerInset, fragPx.x) * smoothstep(surfRight, surfRight - cornerInset, fragPx.x);
+        float distToTop = max(0.0, beamTipY - fragPx.y);
+        float approach = exp(-distToTop / 75.0);
+        float bellWidth = mix(uBeamWidth, surfW * 0.3 * uSpread, pow(approach, 2.8));
 
-        // 4. Both-sides waterfall spill pouring down from left & right corners outside the card
+        float dxBeam = abs(fragPx.x - beamPxX);
+        float aboveSurface = 1.0 - smoothstep(beamTipY - 2.0, beamTipY + 4.0, fragPx.y);
+        float beamCore = exp(-pow(dxBeam / max(1.0, uBeamWidth * 0.45), 2.0)) * aboveSurface;
+        float bellFlare = exp(-pow(dxBeam / max(1.0, bellWidth), 2.0)) * approach * aboveSurface * withinCardWidth;
+        float beamHaze = exp(-dxBeam / max(12.0, uBeamWidth * 3.2)) * aboveSurface * withinCardWidth;
+
+        // Subtle plasma turbulence inside the vertical beam & upper smoke
+        float beamFlow = fbm(vec2(fragPx.x * 0.035, fragPx.y * 0.014 - uTime * 2.6 + uSeed * 7.0));
+        float beamVal = (beamCore * 1.65 + bellFlare * 1.15 + beamHaze * 0.28) * (0.86 + 0.28 * beamFlow) * breath;
+
+        // 2. Impact flare & bright sheet across top edge (ignites when beam hits card top)
+        float impactHit = smoothstep(0.82, 1.0, uIntro);
+        float impactDist = length(vec2((fragPx.x - beamPxX) / max(30.0, surfW * 0.32 * uSpread), (fragPx.y - beamTipY) / 24.0));
+        float flareCore = exp(-impactDist * impactDist * 2.0) * impactHit * uFlare * withinCardWidth;
+        float flareWide = exp(-abs(fragPx.x - beamPxX) / max(60.0, surfW * 0.44 * uSpread)) * exp(-pow((fragPx.y - beamTipY) / 22.0, 2.0)) * impactHit * uFlare * withinCardWidth;
+
+        // 3. Unified continuous rim & liquid perimeter flow (top -> rounded corners -> sides -> bottom)
+        float topProximity = exp(-pow(max(0.0, surfTop - fragPx.y) / 18.0, 2.0)) * exp(-max(0.0, fragPx.y - surfTop) / 24.0);
+        float horizSpread = exp(-abs(fragPx.x - beamPxX) / max(80.0, surfW * 0.52 * uSpread)) * withinCardWidth;
         float fallY = max(0.0, fragPx.y - surfTop);
-        float belowTop = smoothstep(surfTop - 10.0, surfTop + 14.0, fragPx.y);
-        float fallFade = exp(-fallY / max(80.0, surfH * 0.92 * uSpill));
-        float sideFan = fallY * 0.085;
+        float fallFade = exp(-fallY / max(80.0, surfH * 0.85 * uSpill));
+        float spillFrontY = surfTop + uSpillDrop * (surfH + 120.0);
+        float spillDropMask = 1.0 - smoothstep(spillFrontY - 90.0, spillFrontY + 10.0, fragPx.y);
+        float onPerimeter = smoothstep(surfTop - 18.0, surfTop + 2.0, fragPx.y);
+        float rimGlow = exp(-abs(boxDist) / 3.0) * onPerimeter * fallFade * mix(0.45, 1.0, horizSpread * topProximity) * impactHit * spillDropMask;
+        float outerAura = exp(-max(boxDist, 0.0) / 36.0) * outsideCard;
 
-        float leftEdgeDist = max(0.0, surfLeft - fragPx.x);
-        float rightEdgeDist = max(0.0, fragPx.x - surfRight);
-        float leftSheet = exp(-pow(max(0.0, leftEdgeDist - sideFan * 0.35) / (26.0 + sideFan), 2.0)) * step(fragPx.x, surfLeft + 8.0);
-        float rightSheet = exp(-pow(max(0.0, rightEdgeDist - sideFan * 0.35) / (26.0 + sideFan), 2.0)) * step(surfRight - 8.0, fragPx.x);
+        // 4. Smooth silky waterfall spill pouring down from top to bottom on both sides
+        float sideFan = fallY * 0.075;
+        float sideDist = max(0.0, boxDist);
+        float waterfallNoise = fbm(vec2(fragPx.x * 0.024, fragPx.y * 0.01 - uTime * 1.8 + uSeed * 3.0));
+        float sideSheets = exp(-pow(max(0.0, sideDist - sideFan * 0.35) / (18.0 + sideFan), 2.0));
+        float sideSpill = sideSheets * onPerimeter * fallFade * outsideCard * (0.84 + 0.30 * waterfallNoise) * 1.2 * impactHit * spillDropMask * uSpill;
 
-        float waterfallNoise = fbm(vec2(fragPx.x * 0.032, fragPx.y * 0.012 - uTime * 1.9 + uSeed * 3.0));
-        float streakLines = 0.72 + 0.45 * sin(fragPx.x * 0.35 + waterfallNoise * 4.0);
-        float sideSpill = (leftSheet + rightSheet) * belowTop * fallFade * outsideCard * (0.75 + 0.45 * waterfallNoise) * streakLines * 1.35 * uIntro * uSpill;
+        float topSpill = exp(-abs(boxDist) / 8.0) * horizSpread * topProximity * (0.82 + 0.35 * waterfallNoise) * impactHit;
 
-        float topSpill = exp(-abs(boxDist) / 9.0) * horizSpread * topProximity * (0.8 + 0.4 * waterfallNoise) * uIntro;
-
-        // 5. Fine vertical/radial splash streaks
+        // 5. Fine vertical/radial splash streaks (contained above top edge)
         vec2 splashVec = fragPx - vec2(beamPxX, beamTipY);
         float splashAngle = atan(splashVec.y, splashVec.x);
         float streakNoise = pow(max(0.0, sin(splashAngle * 18.0 + uTime * 2.5 + uSeed * 5.0) * 0.5 + 0.5), 4.0);
-        float streakMask = exp(-length(splashVec) / (150.0 * uSpread)) * step(-45.0, splashVec.y) * step(splashVec.y, 40.0);
-        float streakVal = streakNoise * streakMask * 0.6 * uStreaks * uIntro * outsideCard;
+        float streakMask = exp(-length(splashVec) / (150.0 * uSpread)) * smoothstep(-50.0, -25.0, splashVec.y) * aboveSurface * withinCardWidth;
+        float streakVal = streakNoise * streakMask * 0.6 * uStreaks * impactHit * outsideCard;
 
-        // 6. Volumetric FBM smoke/fog around upper beam & corners
-        vec2 fogUv = vec2(fragPx.x * 0.0045, fragPx.y * 0.0045 - uTime * 0.14) + vec2(uSeed * 3.1, uSeed * 1.7);
+        // 6. Volumetric FBM smoke/fog billowing around the vertical laser beam & upper aura
+        vec2 fogUv = vec2(fragPx.x * 0.0042, fragPx.y * 0.0042 - uTime * 0.18) + vec2(uSeed * 3.1, uSeed * 1.7);
+        vec2 fogUv2 = vec2(fragPx.x * 0.0075 + uTime * 0.06, fragPx.y * 0.0065 - uTime * 0.28) + vec2(uSeed * 5.3, uSeed * 2.9);
         float fogSample = fbm(fogUv);
-        float fogEnvelope = (beamHaze * 0.9 + outerAura * horizSpread * 0.85 + flareWide * 0.45) * outsideCard;
-        float fogVal = fogSample * fogEnvelope * 0.78 * uFog;
+        float fogSample2 = fbm(fogUv2);
+        float combinedFog = fogSample * 0.62 + fogSample2 * 0.48;
+        float beamFogBand = exp(-dxBeam / max(95.0, 175.0 * uSpread)) * (1.0 - smoothstep(surfTop - 24.0, surfTop + 12.0, fragPx.y));
+        float fogEnvelope = (beamFogBand * 0.95 + beamHaze * 0.9 + outerAura * mix(0.25, 0.95, horizSpread) + flareWide * 0.45) * outsideCard;
+        float fogVal = combinedFog * fogEnvelope * 1.15 * uFog;
 
-        // 7. Rising golden-orange sparkling dust particles
+        // 7. Rising golden-orange sparkling dust particles across the dark background & laser aura
         float dustVal = 0.0;
         if (uDust > 0.01) {
-          vec2 dustGrid = vec2(fragPx.x * 0.042, (fragPx.y + uTime * 48.0) * 0.042);
+          vec2 dustGrid = vec2(fragPx.x * 0.036, (fragPx.y + uTime * 44.0) * 0.036);
           vec2 cell = floor(dustGrid);
           vec2 local = fract(dustGrid) - 0.5;
           float rnd = hash21(cell + uSeed * 13.7);
-          if (rnd > 0.74) {
-            vec2 offset = vec2(hash21(cell + 1.3) - 0.5, hash21(cell + 7.9) - 0.5) * 0.6;
+          if (rnd > 0.68) {
+            vec2 offset = vec2(hash21(cell + 1.3) - 0.5, hash21(cell + 7.9) - 0.5) * 0.65;
             float d = length(local - offset);
-            float twinkle = 0.55 + 0.45 * sin(uTime * 6.0 + rnd * 40.0);
-            float spark = smoothstep(0.18, 0.02, d) * twinkle;
+            float twinkle = 0.5 + 0.5 * sin(uTime * 5.5 + rnd * 40.0);
+            float spark = smoothstep(0.18, 0.015, d) * twinkle;
             float nearBeamOrEdge = clamp(beamHaze * 1.4 + outerAura * horizSpread * 1.5 + sideSpill, 0.0, 1.0);
-            dustVal = spark * nearBeamOrEdge * 0.95 * uDust * outsideCard;
+            float bgVisibility = mix(0.42, 1.15, nearBeamOrEdge);
+            dustVal = spark * bgVisibility * 1.2 * uDust * outsideCard;
           }
         }
 
@@ -422,10 +431,9 @@ export default function LaserFlow({
           dotPattern = mix(1.0, 0.85 + 0.25 * dotMask, uDots);
         }
 
-        // Combine energy outside card + crisp rim, and prevent light from bleeding past card's right gap
-        float rightBleedGuard = smoothstep(surfRight + 36.0, surfRight + 4.0, fragPx.x);
+        // Combine energy outside card + crisp rim symmetrically on both left and right sides
         float interiorMask = max(outsideCard, exp(-abs(boxDist) / 3.5));
-        float totalEnergy = ((beamVal + flareCore * 1.5 + flareWide * 0.85 + topSpill) * interiorMask + rimGlow * 1.25 + sideSpill + streakVal + fogVal + dustVal) * rightBleedGuard * uIntensity * dotPattern;
+        float totalEnergy = ((beamVal + flareCore * 1.5 + flareWide * 0.85 + topSpill) * interiorMask + rimGlow * 1.25 + sideSpill + streakVal + fogVal + dustVal) * uIntensity * dotPattern;
 
         // Map through 16-tone HSV palette
         float palettePos = clamp(1.0 - totalEnergy * 0.52, 0.0, 1.0);
@@ -630,13 +638,25 @@ export default function LaserFlow({
       lastTime = now;
       simTime += dt * (prefersReducedMotion ? 0 : speed);
 
-      // Spring physics for intro drop
-      if (introPos < 0.999) {
-        const forceIntro = (1 - introPos) * 88;
-        introVel = (introVel + forceIntro * dt) * Math.exp(-12 * dt);
-        introPos = Math.min(1, introPos + introVel * dt);
-      } else {
+      // Spring physics for intro drop (top -> card) + waterfall spill drop (card top -> bottom)
+      if (!introRef.current) {
+        introPos = 0;
+        introVel = 0;
+        spillPos = 0;
+      } else if (prefersReducedMotion) {
         introPos = 1;
+        spillPos = 1;
+      } else {
+        if (introPos < 0.999) {
+          const forceIntro = (1 - introPos) * 42;
+          introVel = (introVel + forceIntro * dt) * Math.exp(-8.5 * dt);
+          introPos = Math.min(1, introPos + introVel * dt);
+        } else {
+          introPos = 1;
+        }
+        if (introPos > 0.86 && spillPos < 1) {
+          spillPos = Math.min(1, spillPos + dt * 1.85);
+        }
       }
 
       // Spring physics for cursor lens
@@ -682,6 +702,7 @@ export default function LaserFlow({
       gl.uniform2f(u("uResolution"), cw, ch);
       gl.uniform1f(u("uTime"), simTime);
       gl.uniform1f(u("uIntro"), introPos);
+      gl.uniform1f(u("uSpillDrop"), spillPos);
       gl.uniform1f(u("uBeamX"), beamPosition);
       gl.uniform1f(u("uBeamWidth"), beamWidth * dpr * 10.0);
       gl.uniform1f(u("uIntensity"), intensity);
@@ -731,7 +752,6 @@ export default function LaserFlow({
     flare,
     fog,
     intensity,
-    intro,
     mouseInteraction,
     paused,
     pulse,
@@ -759,3 +779,5 @@ export default function LaserFlow({
     </div>
   );
 }
+
+export default React.memo(LaserFlow);

@@ -1,13 +1,13 @@
 "use client";
 
 import React, { useState, useRef, useEffect, useCallback } from "react";
+import Lenis from "lenis";
 import { motion, AnimatePresence } from "framer-motion";
 import { DarkRevealItem } from "@/components/DarkReveal";
 import MagicalFoliage from "@/components/MagicalFoliage";
 import HoldButton from "@/components/HoldButton";
 import LaserFlow from "@/components/LaserFlow";
-import FlexCarousel from "@/components/FlexCarousel";
-import ParticleText from "@/components/ParticleText";
+import SpecularButton from "@/components/SpecularButton";
 import { DOOR_TRANSITION_TIMING, useDoorTransition } from "@/hooks/useDoorTransition";
 import { asset } from "@/lib/assetPath";
 import {
@@ -29,6 +29,7 @@ export interface TimelineMilestone {
   role: string;
   company: string;
   watermarkYear: string;
+  description?: string;
   bullets: string[];
   image?: string;
   githubUrl?: string;
@@ -65,15 +66,19 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "2026 — PRESENT",
         stepNumber: "01",
-        role: "HRMS (Human Resource Management System)",
+        role: "HRMS",
         company: "CENTRALIZED HR MANAGEMENT PLATFORM // FULL-STACK",
         image: "/images/projects/hrms-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/HRMS-project-/",
+        description:
+          "A comprehensive Human Resource Management System designed to simplify and automate everyday HR operations. The platform helps organizations manage employee information, attendance, leave requests, performance records, and daily workforce activities. It provides role-based access for administrators, HR managers, and employees, making employee management more organized, transparent, and efficient through a centralized dashboard.",
         bullets: [
-          "HRMS is a centralized platform designed to simplify HR management by helping HR managers manage employees, attendance, leaves, payroll, and performance while allowing employees to access and manage their daily work activities efficiently.",
-          "Streamlined end-to-end workforce operations featuring granular role-based access control (RBAC), biometric check-in sync, real-time leave approvals, and automated payroll pipelines.",
-          "Built intuitive modern dashboards empowering employees with self-service activity portals and managers with actionable organizational analytics.",
+          "Employee Management System",
+          "Attendance Tracking System",
+          "Leave Request Management",
+          "Role Based Access",
+          "Performance Monitoring Dashboard",
         ],
       },
       {
@@ -82,15 +87,19 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "2026 — PRESENT",
         stepNumber: "02",
-        role: "Whitelabeling (Website Customization Platform)",
+        role: "White-Labeling Platform",
         company: "WHITE-LABEL CMS & NO-CODE ENGINE // FULL-STACK",
         image: "/images/projects/whitelabeling-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/WhiteLabeling/",
+        description:
+          "A flexible and scalable white-labeling platform designed to help businesses launch customized digital products under their own brand identity. It supports multiple client projects with customizable branding, logos, colors, domains, and platform configurations. The system provides both code-based and no-code customization approaches, allowing businesses to manage different client requirements efficiently while maintaining a centralized platform for project management and deployment.",
         bullets: [
-          "A smart platform that allows businesses to customize and manage websites under their own brand. It supports both code and no-code customization, enabling developers and non-technical users to modify website content, images, logos, colors, and forms without building everything from scratch.",
-          "Engineered multi-tenant white-label architecture with dynamic theme token engines, custom domain DNS mapping, and instant client asset injection.",
-          "Built intuitive drag-and-drop live preview editors empowering brands to deploy customized digital portals in minutes.",
+          "Multi Client Management",
+          "Custom Brand Configuration",
+          "Flexible Platform Customization",
+          "Domain Management System",
+          "Scalable Business Solutions",
         ],
       },
       {
@@ -99,15 +108,19 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "2026 — PRESENT",
         stepNumber: "03",
-        role: "Hotel Management System",
+        role: "Hotel Management",
         company: "CENTRALIZED MULTI-HOTEL PLATFORM // FULL-STACK",
         image: "/images/projects/hotel-team.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/Hotel-Management-System/#/login",
+        description:
+          "A centralized multi-hotel management platform designed to manage multiple hotel properties under a single organization. It allows administrators to monitor room availability, customer bookings, check-ins, check-outs, revenue, and employee activities. The system supports different hotel departments, including housekeeping, kitchen, and accounting, while maintaining separate hotel records through unique hotel IDs for better data organization and management.",
         bullets: [
-          "A centralized hotel management platform that allows a single organization to manage multiple hotels from one dashboard. It enables administrators to monitor hotel operations, manage employees, track room availability, handle client details, orders, bookings, check-ins, and check-outs while maintaining complete control over all hotel activities.",
-          "Centralized multi-property inventory management with real-time room availability grids, dynamic pricing engines, and instantaneous booking confirmations.",
-          "Integrated staff operations and guest billing lifecycle, tracking daily room services, amenities, POS orders, and express check-in/check-out flows.",
+          "Multi Hotel Management",
+          "Room Booking System",
+          "Customer Record Management",
+          "Revenue Tracking Dashboard",
+          "Staff Activity Monitoring",
         ],
       },
       {
@@ -116,15 +129,19 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "2026 — PRESENT",
         stepNumber: "04",
-        role: "Smart Salon Management System",
+        role: "Smart Salon Management",
         company: "SALON OPERATIONS & APPOINTMENT SCHEDULER // FULL-STACK",
         image: "/images/projects/smart-salon-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/Nexora-Hair-Studio/",
+        description:
+          "A modern salon management platform designed to digitize and simplify salon operations. Customers can explore available services, check pricing, and book appointments conveniently. The system helps salon owners manage customer profiles, appointment schedules, staff availability, and service records. It provides an organized solution for improving customer experience, managing daily activities, and maintaining smooth salon operations.",
         bullets: [
-          "Smart Salon Management System is a modern platform designed to simplify and manage daily salon operations. It helps salon owners manage appointments, customer records, staff details, services, billing, payments, and booking schedules from a single dashboard.",
-          "The platform makes salon management easier, improves customer experience, tracks business performance, and keeps all salon activities organized and efficient.",
-          "Features real-time stylist availability calendars, instant digital appointment booking, service catalog pricing, and automated SMS/WhatsApp appointment reminders.",
+          "Online Appointment Booking",
+          "Salon Service Management",
+          "Customer Profile Management",
+          "Staff Schedule Management",
+          "Digital Payment Integration",
         ],
       },
       {
@@ -133,15 +150,19 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "2026 — PRESENT",
         stepNumber: "05",
-        role: "BookStore (Online Book Shopping Platform)",
+        role: "Book Store Management",
         company: "E-COMMERCE & DIGITAL BOOKSTORE // FULL-STACK",
         image: "/images/projects/bookstore-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/BookStore/",
+        description:
+          "An interactive online bookstore designed to provide users with a smooth and convenient book-shopping experience. The platform allows customers to explore different book categories, discover available collections, view detailed product information, and browse books with their pricing and descriptions. It also focuses on organized product management, inventory tracking, and a user-friendly shopping experience that makes discovering and purchasing books easier.",
         bullets: [
-          "BookStore is an online book shopping platform where users can explore books, view details, search for their favourite titles, and purchase books through a simple and user-friendly interface.",
-          "Designed with intuitive catalog search, genre categorization, rich book detail previews, and seamless shopping cart management.",
-          "Built secure order processing, responsive UI layouts, and administrative inventory controls for publishing and catalog updates.",
+          "Online Book Discovery",
+          "Product Information Management",
+          "Book Inventory Tracking",
+          "Shopping Cart Management",
+          "Secure Order Processing",
         ],
       },
       {
@@ -150,16 +171,20 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "2026 — PRESENT",
         stepNumber: "06",
-        role: "Laptop Assistant (Smart Desktop AI Agent)",
+        role: "AI Laptop Assistant",
         company: "INTELLIGENT DESKTOP AUTOMATION // AI & PYTHON",
         image: "/images/projects/laptop-assistant-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswisen.dev",
         youtubeUrl: "https://youtu.be/mbvlXdWlE0U",
+        description:
+          "An intelligent AI-powered desktop assistant designed to automate everyday computer operations and simplify digital workflows. It aims to handle tasks such as sending WhatsApp messages, composing and managing emails, assisting with calls, and controlling different laptop operations through simple voice or text commands. The assistant focuses on reducing repetitive manual work, improving productivity, and bringing multiple everyday tasks together into one smart interface.",
         bullets: [
-          "Laptop Assistant is an all-in-one smart desktop assistant designed to handle everyday tasks such as WhatsApp messaging, voice and video calling, sending emails, opening applications, managing files, browsing the internet, setting reminders, and controlling laptop operations through simple voice or text commands.",
-          "Features real-time speech recognition, voice synthesis, multi-app desktop process automation, and contextual conversational comprehension.",
-          "Engineered with background task scheduling, system volume & brightness controls, secure email dispatch, and browser orchestration.",
+          "Smart Desktop Automation",
+          "WhatsApp Message Handling",
+          "Email Communication Management",
+          "Voice Command Execution",
+          "Intelligent Task Automation",
         ],
       },
       {
@@ -168,13 +193,19 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "OCT 2025 — PRESENT",
         stepNumber: "07",
-        role: "Malik Brother",
+        role: "Malik Brothers",
         company: "FOOD DELIVERY & HOME SERVICES // MULTI-SERVICE PLATFORM",
         image: "/images/projects/malik-brothers-preview.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen/Malik-brothers",
         liveUrl: "https://tejaswiiiiiisen.github.io/Malik-brothers/",
+        description:
+          "An all-in-one digital service platform designed to connect customers with convenient food delivery and home service solutions. Users can explore different service categories, order food, request household services, and manage their service requirements through a single platform. It aims to simplify everyday needs by bringing multiple services together, providing an easy ordering experience, organized request management, and a convenient connection between customers and service providers.",
         bullets: [
-          "Malik Brother is a multi-service platform that allows customers to order food for home delivery and book various home services conveniently. It connects customers with service providers, making everyday needs like food delivery, home maintenance, and other household services accessible through a single platform.",
+          "Online Food Delivery",
+          "Home Service Booking",
+          "Multiple Service Categories",
+          "Order Management System",
+          "Customer Support Management",
         ],
       },
       {
@@ -188,8 +219,14 @@ export const doorCategories: DoorCategory[] = [
         image: "/images/projects/netflix-preview.svg",
         githubUrl: "https://github.com/tejaswiiiiiisen",
         liveUrl: "https://tejaswiiiiiisen.github.io/Netflixx-/",
+        description:
+          "A modern entertainment streaming platform inspired by popular OTT applications, designed to provide an engaging movie and web-series browsing experience. Users can explore different entertainment categories, discover movies, view posters, descriptions, and other content details through an interactive interface. The platform focuses on visually appealing layouts, organized content discovery, responsive design, and a smooth browsing experience across different screen sizes.",
         bullets: [
-          "Netflix-inspired streaming platform to explore movies and web series, browse categories, and view title details in a smooth, responsive experience.",
+          "Movie Browsing Experience",
+          "Dynamic Content Categories",
+          "Personalized Content Discovery",
+          "Movie Details Display",
+          "Responsive Streaming Interface",
         ],
       },
       {
@@ -203,8 +240,14 @@ export const doorCategories: DoorCategory[] = [
         image: "https://mir-s3-cdn-cf.behance.net/project_modules/fs/298982144900743.6294f733cde9c.jpg",
         githubUrl: "https://github.com/tejaswiiiiiisen/devconnect-ai",
         liveUrl: "https://tejaswiiiiiisen.github.io/Ai-chatbot/",
+        description:
+          "An intelligent AI-powered chatbot designed to provide interactive and human-like conversational experiences. It understands user queries, processes natural language, and generates relevant responses to different questions and requests. The platform aims to provide instant assistance, reduce repetitive manual communication, and make information accessible through a simple conversational interface. It can be used for customer support, general assistance, and automated query handling.",
         bullets: [
-          "An intelligent AI-powered chatbot that can do much more than just answer questions. It can understand user queries, engage in natural conversations, provide helpful suggestions, solve problems, generate content, and assist users with different tasks through smart and interactive communication.",
+          "Intelligent Chat Experience",
+          "Smart Query Understanding",
+          "Instant Response Generation",
+          "Natural Language Processing",
+          "Automated User Assistance",
         ],
       },
       {
@@ -213,11 +256,17 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "2026 — PRESENT",
         stepNumber: "10",
-        role: "Hostel Management System",
+        role: "Hostel Management",
         company: "CENTRALIZED HOSTEL OPERATIONS // MANAGEMENT PLATFORM",
         image: "/images/projects/hostel.jpg",
+        description:
+          "A smart and organized Hostel Management System developed to simplify hostel administration and student accommodation management. It enables administrators to manage student admissions, personal records, room allocation, attendance, fee payments, and pending dues. The platform provides a centralized dashboard to monitor hostel activities, maintain accurate student information, and make everyday administrative operations faster and more efficient.",
         bullets: [
-          "Hostel Management System is a smart platform designed to simplify hostel operations by managing student records, room allocation, fee payments, attendance, and daily activities. It helps hostel administrators track room availability, monitor student details, manage payments, and handle overall hostel operations through a single centralized dashboard.",
+          "Student Record Management",
+          "Room Allocation System",
+          "Fee Payment Tracking",
+          "Attendance Monitoring System",
+          "Hostel Administration Dashboard",
         ],
       },
     ],
@@ -247,7 +296,7 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "JUN 2026",
         stepNumber: "01",
-        role: "JPMorgan Chase & Co. — Software Engineering Job Simulation",
+        role: "JPMorgan Chase & Co.",
         company: "JPMORGAN CHASE & CO. // FORAGE VERIFIED",
         bullets: [
           "Completed hands-on enterprise tasks: Project Setup, Kafka real-time streaming, and in-memory H2 database integration.",
@@ -264,7 +313,7 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "JUN 2026",
         stepNumber: "02",
-        role: "Walmart Global Tech — Advanced Software Engineering Simulation",
+        role: "Walmart Global Tech",
         company: "WALMART GLOBAL TECH // FORAGE VERIFIED",
         bullets: [
           "Mastered advanced data structures, algorithmic performance benchmarking, and complex software architecture paradigms.",
@@ -281,7 +330,7 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "JUN 2026",
         stepNumber: "03",
-        role: "Commonwealth Bank — Software Engineering Job Simulation",
+        role: "Commonwealth Bank",
         company: "COMMONWEALTH BANK // FORAGE VERIFIED",
         bullets: [
           "Modified and scaled production-grade .NET backend services and React/Redux interactive banking frontend.",
@@ -298,7 +347,7 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "JUN 2026",
         stepNumber: "04",
-        role: "Deloitte — Data Analytics Job Simulation",
+        role: "Deloitte Analytics",
         company: "DELOITTE // FORAGE VERIFIED",
         bullets: [
           "Spearheaded enterprise data analytics, forensic data investigation, and client-ready telemetry dashboards.",
@@ -315,7 +364,7 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "JUL 2026",
         stepNumber: "05",
-        role: "Google Cloud — MLOps with Agent Platform: Model Evaluation",
+        role: "Google Cloud MLOps",
         company: "GOOGLE CLOUD ACCREDITATION",
         bullets: [
           "Earned official Google Cloud Completion Badge for Machine Learning Operations (MLOps) and Agent Platform pipelines.",
@@ -332,7 +381,7 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "JUL 2026",
         stepNumber: "06",
-        role: "AWS Training & Certification — Foundations of Prompt Engineering",
+        role: "AWS Prompt Engineering",
         company: "AMAZON WEB SERVICES (AWS)",
         bullets: [
           "Mastered generative AI prompting strategies, few-shot contextual steering, and zero-shot reasoning frameworks.",
@@ -349,7 +398,7 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "JUN 2026",
         stepNumber: "07",
-        role: "Datacom — Introduction to Cloud Job Simulation",
+        role: "Datacom Cloud",
         company: "DATACOM // FORAGE VERIFIED",
         bullets: [
           "Registered and deployed cloud applications with zero-trust networking and automated IAM permissions.",
@@ -366,7 +415,7 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "2026",
         stepNumber: "08",
-        role: "Macenza — Certificate of Internship Completion (90 Days)",
+        role: "Macenza Internship",
         company: "MACENZA // LEADERSHIP & CLIENT OPS",
         bullets: [
           "Successfully completed intensive 90-days leadership internship demonstrating team management and client-facing skills.",
@@ -383,7 +432,7 @@ export const doorCategories: DoorCategory[] = [
         watermarkYear: "2026",
         dateRange: "OCT 2026",
         stepNumber: "09",
-        role: "WordCamp Rajasthan 2026 — Certificate of Attendance",
+        role: "WordCamp Rajasthan",
         company: "WORDCAMP RAJASTHAN // RIC JAIPUR",
         bullets: [
           "Attended first-ever WordCamp Rajasthan held at Rajasthan International Centre (RIC), Jaipur.",
@@ -677,6 +726,75 @@ export default function DoorsPortal() {
     document.body.classList.remove("door-open");
   }, []);
 
+  // Auto-advance Projects & Certificates every 5.5s & switch on mouse wheel scroll
+  useEffect(() => {
+    if (
+      (transitionPhase !== "inside" && transitionPhase !== "revealing") ||
+      activeCategory.id === "experience" ||
+      milestones.length <= 1
+    ) {
+      return;
+    }
+
+    let lastWheelTime = 0;
+    const onWheel = (e: WheelEvent) => {
+      const now = performance.now();
+      if (now - lastWheelTime < 450) return;
+      const delta = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
+      if (Math.abs(delta) < 4) return;
+      lastWheelTime = now;
+      if (delta > 0) {
+        updateActiveMilestoneIndex((activeMilestoneIndexRef.current + 1) % milestones.length);
+      } else {
+        updateActiveMilestoneIndex(
+          (activeMilestoneIndexRef.current - 1 + milestones.length) % milestones.length
+        );
+      }
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: true });
+    return () => window.removeEventListener("wheel", onWheel);
+  }, [transitionPhase, activeCategory.id, milestones.length, updateActiveMilestoneIndex]);
+
+  useEffect(() => {
+    if (transitionPhase !== "inside" || activeCategory.id === "experience" || milestones.length <= 1) {
+      return;
+    }
+    const timer = window.setInterval(() => {
+      updateActiveMilestoneIndex((activeMilestoneIndexRef.current + 1) % milestones.length);
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [transitionPhase, activeCategory.id, milestones.length, activeMilestoneIndex, updateActiveMilestoneIndex]);
+
+  // Butter-smooth Lenis internal scrolling for Experience timeline without hijacking main viewport
+  useEffect(() => {
+    const root = rightScrollContainerRef.current;
+    if (!root || activeCategory.id !== "experience" || transitionPhase !== "inside") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const content = root.firstElementChild as HTMLElement | null;
+    if (!content) return;
+
+    const innerLenis = new Lenis({
+      wrapper: root,
+      content,
+      lerp: 0.08,
+      smoothWheel: true,
+    });
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      innerLenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      innerLenis.destroy();
+    };
+  }, [activeCategory.id, transitionPhase]);
+
   // Track the focused timeline card only when it crosses the observer band.
   useEffect(() => {
     const root = rightScrollContainerRef.current;
@@ -876,7 +994,7 @@ export default function DoorsPortal() {
 
                     {/* Outer Rounded-Arch Gate Frame (Dark iron & bronze architectural border) */}
                     <div
-                      className={`relative w-full aspect-[1/1.95] max-w-[245px] rounded-t-full bg-[#060608] p-2.5 border-[6px] overflow-hidden transition-shadow duration-500 ${outerBorderClass}`}
+                      className={`relative w-full aspect-[1/1.95] max-w-[245px] rounded-t-full bg-[#060608] p-2.5 border-[6px] overflow-hidden ${outerBorderClass}`}
                       style={{ boxShadow: outerAuraShadow }}
                     >
                       {/* Flat 2D hit-target overlay so 3D rotateY(-22deg) never breaks hover/click/touch on any edge */}
@@ -885,18 +1003,19 @@ export default function DoorsPortal() {
                       <div
                         className="pointer-events-none absolute inset-0 rounded-t-full bg-gradient-to-b from-black via-[#0a0807] to-black flex items-center justify-center"
                         style={{
-                          boxShadow: isDoorCracking
-                            ? `inset 0 0 42px ${cat.shadowColor}`
-                            : "inset 0 0 18px rgba(0,0,0,0.95)",
+                          boxShadow: "inset 0 0 20px rgba(0,0,0,0.95)",
                         }}
                       >
                         <div
-                          className="w-20 h-44 rounded-full blur-xl opacity-0 group-hover:opacity-50 transition-opacity duration-500"
-                          style={{ backgroundColor: cat.lightAccent }}
+                          className="w-24 h-48 rounded-full blur-xl transition-opacity duration-300"
+                          style={{
+                            backgroundColor: cat.lightAccent,
+                            opacity: isDoorCracking ? 0.55 : 0,
+                          }}
                         />
                       </div>
 
-                      {/* 3D Swing Door Panel on Left Hinge */}
+                      {/* 3D Swing Door Panel on Left Hinge (GPU-composited transform only) */}
                       <motion.div
                         animate={{
                           rotateY: doorRotation,
@@ -908,12 +1027,13 @@ export default function DoorsPortal() {
                         style={{
                           transformOrigin: "left center",
                           transformStyle: "preserve-3d",
+                          backfaceVisibility: "hidden",
+                          willChange: isHovered || isThisActiveDoor || transitionPhase !== "idle" ? "transform" : "auto",
                           background: doorSurfaceGradient,
-                          boxShadow: isThisActiveDoor && transitionPhase === "entering"
-                            ? `inset -24px 0 55px ${cat.shadowColor}, 0 0 48px ${cat.shadowColor}`
-                            : cat.id === "certificates"
-                            ? "inset 0 0 32px rgba(249, 115, 22, 0.28)"
-                            : "inset 0 2px 22px rgba(255, 215, 130, 0.2)",
+                          boxShadow:
+                            cat.id === "certificates"
+                              ? "inset 0 0 32px rgba(249, 115, 22, 0.28)"
+                              : "inset 0 2px 22px rgba(255, 215, 130, 0.2)",
                         }}
                         className="pointer-events-none relative w-full h-full rounded-t-full shadow-[0_10px_25px_rgba(0,0,0,0.85)] border border-amber-500/25 flex flex-col items-center justify-end pb-14 px-3 overflow-hidden"
                       >
@@ -1148,70 +1268,501 @@ export default function DoorsPortal() {
             className="fixed inset-0 z-[100] w-screen h-screen overflow-hidden flex flex-col pt-16 sm:pt-20 bg-[#050505] select-none"
             style={{ pointerEvents: transitionPhase === "inside" || transitionPhase === "revealing" ? "auto" : "none" }}
           >
-            {/* Fixed/sticky full-viewport WebGL2 LaserFlow background at z-0 (Projects & Certificates only) */}
+            {/* Fixed/sticky full-viewport WebGL2 LaserFlow + Homepage MagicalFoliage sparks at z-0/z-1 (Projects & Certificates only) */}
             {activeCategory.id !== "experience" && (
-              <div className="pointer-events-none fixed inset-0 z-0 h-screen w-screen overflow-hidden">
-                <LaserFlow
-                  key={activeCategory.id}
-                  color="#ff5a1f"
-                  surfaceRef={leftCardRef}
-                  beamPosition={0.14}
-                  beamWidth={2.2}
-                  intensity={1.8}
-                  intro={true}
-                  flare={1.1}
-                  spread={0.65}
-                  spill={1.4}
-                  fog={0.35}
-                  dust={0.4}
-                  streaks={2}
-                  dots={0.5}
-                  pulse={1.5}
-                  seed={3}
-                  speed={1.5}
-                  mouseInteraction={true}
-                  theme="dark"
-                  paused={false}
-                  zIndex={0}
-                />
-              </div>
+              <>
+                <div className="pointer-events-none fixed inset-0 z-0 h-screen w-screen overflow-hidden mix-blend-screen">
+                  <LaserFlow
+                    key={activeCategory.id}
+                    color="#ff5a1f"
+                    surfaceRef={leftCardRef}
+                    beamPosition={0.15}
+                    beamWidth={0.45}
+                    intensity={1.7}
+                    intro={transitionPhase === "revealing" || transitionPhase === "inside"}
+                    flare={1.15}
+                    spread={0.95}
+                    spill={1.45}
+                    fog={0.95}
+                    dust={0}
+                    streaks={2}
+                    dots={0.35}
+                    pulse={1.5}
+                    seed={3}
+                    speed={1.5}
+                    mouseInteraction={true}
+                    theme="dark"
+                    paused={transitionPhase !== "revealing" && transitionPhase !== "inside"}
+                    zIndex={0}
+                  />
+                </div>
+                <MagicalFoliage variant="full" zIndex={1} />
+              </>
             )}
 
-            {/* Minimal Floating Doors Back Button (Bar Removed) */}
+            {/* Minimal Floating Doors Back Button (GPU-only opacity + transform) */}
             <motion.div
               className="pointer-events-none shrink-0 px-6 sm:px-12 pt-2 pb-1 flex items-center relative z-20"
-              initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
-              animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 20, filter: transitionPhase === "revealing" || transitionPhase === "inside" ? "blur(0px)" : "blur(8px)" }}
-              transition={{ duration: reducedMotion ? 0.22 : 0.42, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 3, ease: "easeOut" }}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{
+                opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0,
+                y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18,
+              }}
+              transition={{ duration: reducedMotion ? 0.22 : 0.42, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 3, ease: [0.22, 1, 0.36, 1] }}
             >
               <button
                 onClick={handleBackToDoors}
-                className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/70 backdrop-blur-md hover:border-amber-500/50 hover:bg-amber-500/15 px-3.5 py-1.5 font-mono text-xs font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.6)] transition-all hover:scale-105 active:scale-95 cursor-pointer group"
+                className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/75 backdrop-blur-md hover:border-amber-500/50 hover:bg-amber-500/15 px-3.5 py-1.5 font-mono text-xs font-bold text-white shadow-[0_4px_14px_rgba(0,0,0,0.6)] transition-[transform,colors] duration-200 hover:scale-105 active:scale-95 cursor-pointer group"
               >
                 <ArrowLeft className="w-3.5 h-3.5 text-[#F59E0B] group-hover:-translate-x-0.5 transition-transform" />
                 <span>Doors</span>
               </button>
             </motion.div>
 
-            {/* Split Screen Container: Balanced Center Split with Clean Breathing Gap */}
+            {activeCategory.id !== "experience" ? (
+              <div className="flex-1 min-h-0 flex flex-col items-center justify-end px-4 sm:px-10 lg:px-20 pb-0 pt-2 sm:pt-4 relative z-10 overflow-hidden">
+                {/* Big Hero Title with Sand-Wind Blur Dissolve Transition */}
+                <div className="w-full max-w-6xl xl:max-w-7xl flex-1 min-h-0 flex flex-col justify-center items-start text-left pl-0 sm:pl-[16%] lg:pl-[18%] pr-1 pb-2 relative z-20">
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    <motion.div
+                      key={currentMilestone.id}
+                      initial="hidden"
+                      animate="visible"
+                      exit="exit"
+                      className="flex flex-col items-start text-left gap-2.5"
+                    >
+                      {(() => {
+                        const parenIdx = currentMilestone.role.indexOf(" (");
+                        const cleanTitle =
+                          parenIdx !== -1
+                            ? currentMilestone.role.slice(0, parenIdx)
+                            : currentMilestone.role;
+                        const isLongTitle = cleanTitle.length > 28;
+                        const isVeryLongTitle = cleanTitle.length > 42;
+                        const sizeClass = isVeryLongTitle
+                          ? "text-xl sm:text-2xl lg:text-[28px] xl:text-[34px]"
+                          : isLongTitle
+                          ? "text-2xl sm:text-3xl lg:text-[36px] xl:text-[42px]"
+                          : "text-3xl sm:text-5xl lg:text-[54px] xl:text-[60px]";
+
+                        const renderSandChars = (text: string, baseDelay = 0) => {
+                          let charIndex = 0;
+                          return text.split(" ").map((word, wIdx, arr) => (
+                            <span key={`${word}-${wIdx}`} className="inline-flex whitespace-nowrap">
+                              {word.split("").map((ch, cIdx) => {
+                                const idx = charIndex++;
+                                return (
+                                  <motion.span
+                                    key={`${ch}-${cIdx}`}
+                                    className="inline-block"
+                                    variants={{
+                                      hidden: {
+                                        opacity: 0,
+                                        x: 14,
+                                        y: -6,
+                                        scale: 1.1,
+                                      },
+                                      visible: {
+                                        opacity: 1,
+                                        x: 0,
+                                        y: 0,
+                                        scale: 1,
+                                        transition: {
+                                          duration: 0.32,
+                                          delay: baseDelay + idx * 0.014,
+                                          ease: [0.22, 1, 0.36, 1],
+                                        },
+                                      },
+                                      exit: {
+                                        opacity: 0,
+                                        x: -18,
+                                        y: -8,
+                                        scale: 0.92,
+                                        transition: {
+                                          duration: 0.2,
+                                          delay: idx * 0.007,
+                                          ease: [0.4, 0, 1, 1],
+                                        },
+                                      },
+                                    }}
+                                  >
+                                    {ch}
+                                  </motion.span>
+                                );
+                              })}
+                              {wIdx < arr.length - 1 && <span>&nbsp;</span>}
+                            </span>
+                          ));
+                        };
+
+                        const firstSpace = cleanTitle.indexOf(" ");
+                        return (
+                          <h3
+                            className={`flex flex-wrap items-center justify-start gap-x-3 gap-y-2 ${sizeClass} font-black tracking-tight text-white uppercase leading-none drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)]`}
+                          >
+                            {firstSpace !== -1 ? (
+                              <>
+                                <span className="inline-flex flex-wrap">
+                                  {renderSandChars(cleanTitle.slice(0, firstSpace), 0)}
+                                </span>
+                                <motion.span
+                                  variants={{
+                                    hidden: {
+                                      opacity: 0,
+                                      x: 14,
+                                      scale: 0.94,
+                                    },
+                                    visible: {
+                                      opacity: 1,
+                                      x: 0,
+                                      scale: 1,
+                                      transition: {
+                                        duration: 0.32,
+                                        delay: 0.05,
+                                        ease: [0.22, 1, 0.36, 1],
+                                      },
+                                    },
+                                    exit: {
+                                      opacity: 0,
+                                      x: -18,
+                                      scale: 0.95,
+                                      transition: {
+                                        duration: 0.2,
+                                        ease: [0.4, 0, 1, 1],
+                                      },
+                                    },
+                                  }}
+                                  className="inline-flex flex-wrap rounded-full bg-[#ff5a1f] px-4 sm:px-5 py-1 text-white shadow-[0_6px_24px_rgba(255,90,31,0.45)]"
+                                >
+                                  {renderSandChars(cleanTitle.slice(firstSpace + 1), 0.08)}
+                                </motion.span>
+                              </>
+                            ) : (
+                              <motion.span
+                                variants={{
+                                  hidden: {
+                                    opacity: 0,
+                                    x: 14,
+                                    scale: 0.94,
+                                  },
+                                  visible: {
+                                    opacity: 1,
+                                    x: 0,
+                                    scale: 1,
+                                    transition: {
+                                      duration: 0.32,
+                                      ease: [0.22, 1, 0.36, 1],
+                                    },
+                                  },
+                                  exit: {
+                                    opacity: 0,
+                                    x: -18,
+                                    scale: 0.95,
+                                    transition: {
+                                      duration: 0.2,
+                                      ease: [0.4, 0, 1, 1],
+                                    },
+                                  },
+                                }}
+                                className="inline-flex flex-wrap rounded-full bg-[#ff5a1f] px-4 sm:px-5 py-1 text-white shadow-[0_6px_24px_rgba(255,90,31,0.45)]"
+                              >
+                                {renderSandChars(cleanTitle, 0.04)}
+                              </motion.span>
+                            )}
+                          </h3>
+                        );
+                      })()}
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                {/* Single Centered Wider & Equal-Height 2-Card Showcase */}
+                <div
+                  ref={leftCardRef}
+                  className="relative w-full max-w-6xl xl:max-w-7xl rounded-t-2xl rounded-b-none bg-[#0f0f0f]/95 px-6 pt-6 pb-6 sm:px-8 sm:pt-8 sm:pb-8 shadow-[0_24px_60px_rgba(0,0,0,0.92)] backdrop-blur-xl"
+                >
+                    {/* Floating Left / Right Arrows positioned outside card edges */}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateActiveMilestoneIndex(
+                        (activeMilestoneIndex - 1 + milestones.length) % milestones.length
+                      )
+                    }
+                    className="hidden lg:inline-flex absolute -left-14 top-1/2 -translate-y-1/2 z-30 h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 backdrop-blur-md hover:border-orange-500/40 hover:bg-orange-500/20 hover:text-orange-300 transition-[transform,colors] duration-200 active:scale-95 cursor-pointer"
+                    aria-label="Previous item"
+                  >
+                    <ArrowLeft className="w-4 h-4" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      updateActiveMilestoneIndex((activeMilestoneIndex + 1) % milestones.length)
+                    }
+                    className="hidden lg:inline-flex absolute -right-14 top-1/2 -translate-y-1/2 z-30 h-10 w-10 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 backdrop-blur-md hover:border-orange-500/40 hover:bg-orange-500/20 hover:text-orange-300 transition-[transform,colors] duration-200 active:scale-95 cursor-pointer"
+                    aria-label="Next item"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+
+                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+                    {/* Left Side: Clean Image with GPU-Composited Wipe + Scale Transition */}
+                    <div className="lg:col-span-5 flex">
+                      <div className="relative aspect-[16/10] lg:aspect-auto lg:h-[310px] xl:h-[330px] w-full overflow-hidden rounded-xl bg-black border border-white/10">
+                        <AnimatePresence mode="popLayout" initial={false}>
+                          <motion.img
+                            key={currentMilestone.id}
+                            src={
+                              currentMilestone.image
+                                ? asset(currentMilestone.image)
+                                : asset("/images/projects/hrms-preview.jpg")
+                            }
+                            alt={currentMilestone.role}
+                            initial={{
+                              opacity: 0,
+                              scale: 1.08,
+                              clipPath: "inset(0% 0% 0% 100%)",
+                            }}
+                            animate={{
+                              opacity: 1,
+                              scale: 1,
+                              clipPath: "inset(0% 0% 0% 0%)",
+                            }}
+                            exit={{
+                              opacity: 0,
+                              scale: 0.95,
+                              x: -24,
+                            }}
+                            transition={{ duration: 0.48, ease: [0.22, 1, 0.36, 1] }}
+                            style={{ backfaceVisibility: "hidden" }}
+                            className="absolute inset-0 h-full w-full object-cover object-center"
+                          />
+                        </AnimatePresence>
+                      </div>
+                    </div>
+
+                    {/* Right Side: Full-Height Points Box (Left) & Full-Height Description Box (Right) */}
+                    <div className="lg:col-span-7 flex">
+                      <AnimatePresence mode="wait">
+                        <motion.div
+                          key={currentMilestone.id}
+                          initial={{ opacity: 0, y: 10 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          exit={{ opacity: 0, y: -10 }}
+                          transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                          className={`w-full lg:h-[310px] xl:h-[330px] ${
+                            currentMilestone.description
+                              ? "grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-5 items-stretch"
+                              : "flex flex-col justify-between"
+                          }`}
+                        >
+                          <div
+                            className={
+                              currentMilestone.description
+                                ? "md:col-span-5 h-full flex flex-col justify-between gap-2"
+                                : "h-full flex flex-col justify-between gap-2.5 flex-1"
+                            }
+                          >
+                            <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#ff7b3b] px-1">
+                              Key Features
+                            </div>
+                            <ul className="flex-1 flex flex-col justify-between gap-2">
+                              {currentMilestone.bullets.map((bullet, idx) => (
+                                <li
+                                  key={idx}
+                                  className="flex-1 flex items-center gap-3 rounded-xl border border-white/[0.07] bg-white/[0.03] px-3.5 py-2 text-xs sm:text-[13px] lg:text-sm font-medium text-neutral-100"
+                                >
+                                  <span className="h-2 w-2 shrink-0 rounded-full bg-[#ff5a1f] shadow-[0_0_8px_rgba(255,90,31,0.75)]" />
+                                  <span className="leading-snug">{bullet}</span>
+                                </li>
+                              ))}
+                            </ul>
+                            {!currentMilestone.description && (
+                              <div className="flex flex-wrap items-center gap-3 pt-2">
+                                <SpecularButton
+                                  href={
+                                    activeCategory.id === "certificates"
+                                      ? "https://www.linkedin.com/in/tejaswi-sen/"
+                                      : currentMilestone.githubUrl || "https://github.com/tejaswiiiiiisen"
+                                  }
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  size="sm"
+                                  radius={999}
+                                  tint="#ffffff"
+                                  tintOpacity={0.04}
+                                  textColor="#e5e5e5"
+                                  lineColor="#ffffff"
+                                  baseColor="#525252"
+                                  intensity={1}
+                                  idleIntensity={0.35}
+                                  shineSize={10}
+                                  shineFade={34}
+                                  thickness={1.2}
+                                  glow={1}
+                                  followMouse
+                                  proximity={250}
+                                  className="px-5 py-2 text-xs font-mono font-bold"
+                                >
+                                  {activeCategory.id === "certificates" ? (
+                                    <Briefcase className="w-3.5 h-3.5 text-amber-400" />
+                                  ) : (
+                                    <Github className="w-3.5 h-3.5" />
+                                  )}
+                                  <span>{activeCategory.id === "certificates" ? "LinkedIn" : "GitHub"}</span>
+                                </SpecularButton>
+                                {(currentMilestone.liveUrl || currentMilestone.image) && (
+                                  <SpecularButton
+                                    href={
+                                      activeCategory.id === "certificates"
+                                        ? currentMilestone.image ? asset(currentMilestone.image) : "#"
+                                        : currentMilestone.liveUrl || currentMilestone.githubUrl || "#"
+                                    }
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    size="sm"
+                                    radius={999}
+                                    tint="#ff5a1f"
+                                    tintOpacity={0.14}
+                                    textColor="#fcd34d"
+                                    lineColor="#ff7b3b"
+                                    baseColor="#92400e"
+                                    intensity={1.1}
+                                    idleIntensity={0.4}
+                                    shineSize={12}
+                                    shineFade={34}
+                                    thickness={1.2}
+                                    glow={1}
+                                    followMouse
+                                    proximity={250}
+                                    className="px-5 py-2 text-xs font-mono font-bold"
+                                  >
+                                    <span>{activeCategory.id === "certificates" ? "View Certificate" : "Visit Now"}</span>
+                                    <ArrowUpRight className="w-3.5 h-3.5" />
+                                  </SpecularButton>
+                                )}
+                              </div>
+                            )}
+                          </div>
+
+                          {currentMilestone.description && (
+                            <div className="md:col-span-7 h-full flex flex-col justify-between gap-2">
+                              <div className="text-[11px] font-mono uppercase tracking-[0.22em] text-[#ff7b3b] px-1">
+                                Project Overview
+                              </div>
+                              <div className="flex-1 rounded-xl border border-white/[0.07] bg-white/[0.03] p-4 sm:p-5 flex flex-col justify-between gap-3">
+                                <p className="text-xs sm:text-[13px] lg:text-[14px] leading-[1.65] text-neutral-200">
+                                  {currentMilestone.description}
+                                </p>
+                                <div className="flex flex-wrap items-center gap-3 pt-1">
+                                  <SpecularButton
+                                    href={
+                                      activeCategory.id === "certificates"
+                                        ? "https://www.linkedin.com/in/tejaswi-sen/"
+                                        : currentMilestone.githubUrl || "https://github.com/tejaswiiiiiisen"
+                                    }
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    size="sm"
+                                    radius={999}
+                                    tint="#ffffff"
+                                    tintOpacity={0.04}
+                                    textColor="#e5e5e5"
+                                    lineColor="#ffffff"
+                                    baseColor="#525252"
+                                    intensity={1}
+                                    idleIntensity={0.35}
+                                    shineSize={10}
+                                    shineFade={34}
+                                    thickness={1.2}
+                                    glow={1}
+                                    followMouse
+                                    proximity={250}
+                                    className="px-5 py-2 text-xs font-mono font-bold"
+                                  >
+                                    {activeCategory.id === "certificates" ? (
+                                      <Briefcase className="w-3.5 h-3.5 text-amber-400" />
+                                    ) : (
+                                      <Github className="w-3.5 h-3.5" />
+                                    )}
+                                    <span>{activeCategory.id === "certificates" ? "LinkedIn" : "GitHub"}</span>
+                                  </SpecularButton>
+                                  {(currentMilestone.liveUrl || currentMilestone.image) && (
+                                    <SpecularButton
+                                      href={
+                                        activeCategory.id === "certificates"
+                                          ? currentMilestone.image ? asset(currentMilestone.image) : "#"
+                                          : currentMilestone.liveUrl || currentMilestone.githubUrl || "#"
+                                      }
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      size="sm"
+                                      radius={999}
+                                      tint="#ff5a1f"
+                                      tintOpacity={0.14}
+                                      textColor="#fcd34d"
+                                      lineColor="#ff7b3b"
+                                      baseColor="#92400e"
+                                      intensity={1.1}
+                                      idleIntensity={0.4}
+                                      shineSize={12}
+                                      shineFade={34}
+                                      thickness={1.2}
+                                      glow={1}
+                                      followMouse
+                                      proximity={250}
+                                      className="px-5 py-2 text-xs font-mono font-bold"
+                                    >
+                                      <span>{activeCategory.id === "certificates" ? "View Certificate" : "Visit Now"}</span>
+                                      <ArrowUpRight className="w-3.5 h-3.5" />
+                                    </SpecularButton>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          )}
+                        </motion.div>
+                      </AnimatePresence>
+                    </div>
+                  </div>
+                  {/* Bottom Slider / Progress Indicator inside card */}
+                  {milestones.length > 1 && (
+                    <div className="mt-6 flex items-center justify-center gap-2 z-20">
+                      {milestones.map((m, idx) => {
+                        const isActive = idx === activeMilestoneIndex;
+                        return (
+                          <button
+                            key={m.id}
+                            type="button"
+                            onClick={() => updateActiveMilestoneIndex(idx)}
+                            aria-label={`View ${m.role}`}
+                            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                              isActive
+                                ? "w-8 bg-gradient-to-r from-[#ff5a1f] to-amber-400 shadow-[0_0_10px_rgba(255,90,31,0.65)]"
+                                : "w-2 bg-white/20 hover:bg-white/40"
+                            }`}
+                          />
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : (
+            /* Split Screen Container: Experience (50/50 Balanced Center Split) */
             <div className="flex-1 min-h-0 grid grid-cols-1 lg:grid-cols-2 lg:grid-rows-1 lg:gap-8 xl:gap-12 overflow-hidden relative">
               
               {/* =====================================================================
-                 LEFT COLUMN: 100% STATIC, LOWERED FOR LASER HEADROOM (z-10)
+                 LEFT COLUMN: EXPERIENCE PHOTO CARD
                  ===================================================================== */}
               <motion.div
-                className={`h-full min-h-0 overflow-hidden flex flex-col p-3 sm:p-4 lg:p-6 border-r border-white/10 select-none relative z-10 ${
-                  activeCategory.id === "experience"
-                    ? "justify-center bg-[#121214]"
-                    : "justify-end lg:pr-8 xl:pr-10 bg-transparent"
-                }`}
+                className="h-full min-h-0 overflow-hidden flex flex-col justify-center bg-[#121214] p-3 sm:p-4 lg:p-6 border-r border-white/10 select-none relative z-10"
                 initial={{ opacity: 0, y: 18, scale: 0.96 }}
                 animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18, scale: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0.96 }}
                 transition={{ duration: reducedMotion ? 0.22 : 0.46, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger, ease: "easeOut" }}
               >
-                {activeCategory.id === "experience" ? (
-                  /* Left Card (Simplified): Immersive Full Photograph Card (Replacing previous signboard/indicators) */
-                  <div className="relative w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-500/30 bg-[#0E0E12] shadow-[0_0_35px_rgba(245,158,11,0.22),0_20px_50px_rgba(0,0,0,0.95)] flex flex-col justify-between group p-2.5 sm:p-3.5">
+                {/* Left Card (Simplified): Immersive Full Photograph Card */}
+                <div className="relative w-full h-full rounded-2xl sm:rounded-3xl overflow-hidden border border-amber-500/30 bg-[#0E0E12] shadow-[0_0_35px_rgba(245,158,11,0.22),0_20px_50px_rgba(0,0,0,0.95)] flex flex-col justify-between group p-2.5 sm:p-3.5">
                     <div className="relative w-full h-full rounded-xl sm:rounded-2xl overflow-hidden bg-black flex items-center justify-center">
                       <img
                         src={asset("/images/experience/macenza-internship-ceremony.jpg")}
@@ -1226,148 +1777,15 @@ export default function DoorsPortal() {
                       <div className="pointer-events-none absolute -inset-1 rounded-2xl bg-gradient-to-tr from-amber-500/15 via-transparent to-amber-500/15 blur-sm" />
                     </div>
                   </div>
-                ) : (
-                  /* Clean Matte-Black Card Container (for Projects, Certificates) */
-                  <div className="relative mt-20 sm:mt-24 w-full flex items-end justify-center">
-                    <div
-                      ref={leftCardRef}
-                      className="relative w-full rounded-2xl sm:rounded-3xl border border-white/15 bg-[#0c0c10] p-5 sm:p-6 flex flex-col justify-between gap-3.5 overflow-hidden select-none shadow-[0_20px_50px_rgba(0,0,0,0.9)]"
-                    >
-                      {/* Clean Timeline Header */}
-                      <div className="flex items-center justify-between gap-3 pb-2.5 border-b border-white/10">
-                        <h2 className="text-xl sm:text-2xl font-black tracking-tight text-white leading-tight">
-                          Let&apos;s go <span className="text-amber-400">back in time.</span>
-                        </h2>
-                      </div>
-
-                      {/* Center Section: Active Title, Description & 2 Action Buttons */}
-                      <div className="py-0.5">
-                        <AnimatePresence mode="wait">
-                          <motion.div
-                            key={currentMilestone.id}
-                            initial={{ opacity: 0, y: 12 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            exit={{ opacity: 0, y: -12 }}
-                            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-                            className="w-full space-y-2.5"
-                          >
-                            {(() => {
-                              const parenIdx = currentMilestone.role.indexOf("(");
-                              const primaryTitle =
-                                parenIdx > 0
-                                  ? currentMilestone.role.slice(0, parenIdx).trim()
-                                  : currentMilestone.role;
-                              const secondaryTitle =
-                                parenIdx > 0
-                                  ? currentMilestone.role.slice(parenIdx).trim()
-                                  : null;
-                              return (
-                                <h3 className="tracking-tight leading-tight">
-                                  <span className="block text-2xl sm:text-3xl font-black text-white">
-                                    {primaryTitle}
-                                  </span>
-                                  {secondaryTitle && (
-                                    <span className="mt-0.5 block text-sm sm:text-base font-medium text-neutral-300">
-                                      {secondaryTitle}
-                                    </span>
-                                  )}
-                                </h3>
-                              );
-                            })()}
-
-                            <p className="text-[11px] font-mono text-amber-400/85 uppercase tracking-[0.14em] truncate">
-                              {currentMilestone.company}
-                            </p>
-
-                            {/* Clear Description of Selected Image/Project */}
-                            <p className="text-xs sm:text-[13px] text-neutral-300 leading-relaxed line-clamp-4">
-                              {currentMilestone.bullets.slice(0, 2).join(" ")}
-                            </p>
-
-                            {/* 2 Action Buttons: GitHub + Visit Now (or LinkedIn + View Certificate) */}
-                            <div className="pt-1 flex flex-wrap items-center gap-2.5">
-                              <a
-                                href={
-                                  activeCategory.id === "certificates"
-                                    ? "https://www.linkedin.com/in/tejaswi-sen/"
-                                    : currentMilestone.githubUrl || "https://github.com/tejaswiiiiiisen"
-                                }
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] hover:border-amber-500/40 hover:bg-amber-500/15 px-4 py-2 text-xs font-mono font-bold text-neutral-200 hover:text-amber-300 transition-all"
-                              >
-                                {activeCategory.id === "certificates" ? (
-                                  <Briefcase className="w-3.5 h-3.5 text-amber-400" />
-                                ) : (
-                                  <Github className="w-3.5 h-3.5" />
-                                )}
-                                <span>{activeCategory.id === "certificates" ? "LinkedIn" : "GitHub"}</span>
-                              </a>
-                              {(currentMilestone.liveUrl || currentMilestone.image) && (
-                                <a
-                                  href={
-                                    activeCategory.id === "certificates"
-                                      ? currentMilestone.image ? asset(currentMilestone.image) : "#"
-                                      : currentMilestone.liveUrl || currentMilestone.githubUrl || "#"
-                                  }
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="inline-flex items-center gap-2 rounded-full border border-amber-500/40 bg-amber-500/15 hover:bg-amber-500 text-amber-300 hover:text-black px-4 py-2 text-xs font-mono font-bold transition-all"
-                                >
-                                  <span>{activeCategory.id === "certificates" ? "View Certificate" : "Visit Now"}</span>
-                                  <ArrowUpRight className="w-3.5 h-3.5" />
-                                </a>
-                              )}
-                            </div>
-                          </motion.div>
-                        </AnimatePresence>
-
-                        {/* Bottom Multi-Segment Navigation Track */}
-                        <div className="mt-3.5 pt-3 border-t border-white/10 flex items-center gap-3">
-                          <span className="font-mono text-xs font-bold text-amber-400 shrink-0">
-                            {currentMilestone.stepNumber}
-                          </span>
-
-                          <div className="flex flex-1 items-center gap-1 sm:gap-1.5">
-                            {milestones.map((m, sI) => {
-                              const isActiveSegment = sI === activeMilestoneIndex;
-                              const isPassedSegment = sI < activeMilestoneIndex;
-
-                              return (
-                                <button
-                                  key={m.id}
-                                  onClick={() => scrollToMilestone(sI)}
-                                  className="flex-1 h-1.5 rounded-full cursor-pointer transition-all duration-300 focus:outline-none"
-                                  style={{
-                                    backgroundColor: isActiveSegment
-                                      ? "#F59E0B"
-                                      : isPassedSegment
-                                      ? "#B45309"
-                                      : "rgba(39, 39, 42, 0.7)",
-                                  }}
-                                  title={`Jump to ${m.role}`}
-                                />
-                              );
-                            })}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                </div>
-              )}
               </motion.div>
 
               {/* =====================================================================
-                 RIGHT COLUMN: FLEXCAROUSEL FOR PROJECTS & CERTIFICATES, TIMELINE FOR EXPERIENCE
+                 RIGHT COLUMN: EXPERIENCE TIMELINE
                  ===================================================================== */}
               <motion.div
                 ref={rightScrollContainerRef}
                 data-lenis-prevent
-                className={`h-full min-h-0 relative z-10 ${
-                  activeCategory.id === "experience"
-                    ? "overflow-y-auto overscroll-contain pl-4 sm:pl-6 lg:pl-8 pr-3 sm:pr-5 lg:pr-6"
-                    : "flex flex-col justify-between overflow-hidden px-2 sm:px-4"
-                }`}
+                className="h-full min-h-0 overflow-y-auto overscroll-contain pl-4 sm:pl-6 lg:pl-8 pr-3 sm:pr-5 lg:pr-6 relative z-10"
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: transitionPhase === "revealing" || transitionPhase === "inside" ? 1 : 0, y: transitionPhase === "revealing" || transitionPhase === "inside" ? 0 : 18 }}
                 transition={{ duration: reducedMotion ? 0.22 : 0.46, delay: reducedMotion ? 0 : DOOR_TRANSITION_TIMING.revealStagger * 2, ease: "easeOut" }}
@@ -1377,66 +1795,7 @@ export default function DoorsPortal() {
                   overscrollBehavior: "contain",
                 }}
               >
-                {activeCategory.id !== "experience" ? (
-                  <div className="flex h-full min-h-0 flex-col py-2">
-                    {/* Interactive ParticleText for Active Project / Certificate */}
-                    <div className="shrink-0 h-[88px] sm:h-[104px] w-full text-white">
-                      <ParticleText
-                        text={(() => {
-                          const p = currentMilestone.role.indexOf("(");
-                          return p > 0
-                            ? currentMilestone.role.slice(0, p).trim()
-                            : currentMilestone.role;
-                        })()}
-                        particleSize={2}
-                        density={4}
-                        color="currentColor"
-                        highlightColor="#ff5a36"
-                        highlightMode="motion"
-                        shape="circle"
-                        intro="gather"
-                        scatter={180}
-                        gatherDuration={1600}
-                        stagger={420}
-                        clickBurst
-                        burstStrength={1}
-                        pointerRepel={40}
-                        repelRadius={120}
-                        idleDrift={0.7}
-                        trigger="hover"
-                        fontSize="clamp(1.85rem, 3.8vw, 3.25rem)"
-                        fontWeight={800}
-                        fontFamily="inherit"
-                        glow
-                      />
-                    </div>
-
-                    {/* Interactive WebGL2 Liquid-Glass FlexCarousel */}
-                    <div className="relative flex-1 min-h-[300px] w-full">
-                      <FlexCarousel
-                        key={activeCategory.id}
-                        items={milestones.map((m) => ({
-                          src: m.image ? asset(m.image) : asset("/images/projects/hrms-preview.jpg"),
-                          alt: m.role,
-                          title: m.role,
-                          subtitle: m.company,
-                        }))}
-                        preset="liquid"
-                        intro="rise"
-                        fit="square"
-                        cardHeight={0.68}
-                        gap={16}
-                        radius={18}
-                        squeeze={0.2}
-                        focusOnClick
-                        captions={false}
-                        activeIndex={activeMilestoneIndex}
-                        onChange={(idx) => updateActiveMilestoneIndex(idx)}
-                      />
-                    </div>
-                  </div>
-                ) : (
-                /* Continuous Vertical Timeline Track Line - Experience */
+                {/* Continuous Vertical Timeline Track Line - Experience */}
                 <div className="relative border-l border-white/10 pl-3 sm:pl-3.5 py-[22vh] space-y-12 sm:space-y-14 w-full">
                   {milestones.map((milestone, idx) => {
                     const isActive = idx === activeMilestoneIndex;
@@ -1453,7 +1812,7 @@ export default function DoorsPortal() {
                         ref={(el) => {
                           cardRefs.current[milestone.id] = el;
                         }}
-                        className="relative transition-all duration-500 ease-out w-full"
+                        className="relative transition-[transform,opacity] duration-500 ease-out w-full"
                         style={{
                           opacity: isActive ? 1 : 0.2,
                           transform: isActive ? "scale(1)" : "scale(0.98)",
@@ -1502,7 +1861,7 @@ export default function DoorsPortal() {
 
                         {/* Pixel-Precise Card Design matching reference structure */}
                         <div
-                          className={`relative rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-9 backdrop-blur-xl transition-all overflow-hidden ${
+                          className={`relative rounded-2xl sm:rounded-3xl p-6 sm:p-8 lg:p-9 transition-colors overflow-hidden ${
                             activeCategory.id === "experience"
                               ? "border border-amber-500/35 bg-gradient-to-br from-[#181822] via-[#121217] to-[#0A0A0E] shadow-[0_0_40px_rgba(245,158,11,0.18),0_20px_50px_rgba(0,0,0,0.95)] ring-1 ring-amber-400/25"
                               : "border border-white/10 bg-[#161619] shadow-[0_16px_40px_rgba(0,0,0,0.85)] hover:border-white/20"
@@ -1685,9 +2044,9 @@ export default function DoorsPortal() {
                     );
                   })}
                 </div>
-                )}
               </motion.div>
             </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
